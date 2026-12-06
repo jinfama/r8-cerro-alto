@@ -430,10 +430,14 @@ dialog.pr-ventana::backdrop { background: rgba(17, 17, 17, .45); }
   .pc-nom b { font-size: 15.5px; }
   .pc-filas { grid-template-columns: 1fr; }
   .pr-raiz.es { display: block; }
-  .pr-indice { flex-direction: row; overflow-x: auto; }
-  .pr-prod { min-width: 220px; border-right: 1px solid #262626; border-bottom: 0; }
+  /* móvil: el producto entero arriba y las partes del estudio en tres columnas, sin tira lateral que lo corte */
+  .pr-indice { flex-direction: row; flex-wrap: wrap; overflow: visible; }
+  .pr-prod { flex: 1 0 100%; border-right: 0; border-bottom: 1px solid #262626; }
   .pr-prod h1 { font-size: 21px; }
-  .pr-indice button { min-width: 150px; border-right: 1px solid #262626; border-bottom: 0; }
+  .pr-indice button { flex: 1 0 33.33%; max-width: 33.34%; min-width: 0; min-height: 42px; padding: 7px 8px 6px 10px;
+    grid-template-columns: 18px minmax(0, 1fr); align-items: center; border-right: 1px solid #262626; border-bottom: 1px solid #262626; }
+  .pr-indice button small { display: none; }
+  .pr-indice button b { font-size: 13.5px; }
   .pr-indice .pr-aviso { display: none; }
   .pr-cadena { padding: 8px 12px; }
   .cd-g { width: 74px; }

@@ -189,3 +189,12 @@ a:hover { color: var(--naranja); }
 .ayuda-btn { width: 20px; height: 20px; border: var(--ui-borde) solid var(--tinta); border-radius: 0; background: var(--panel);
   font: 700 12px/1 var(--mono); cursor: pointer; padding: 0; }
 .ayuda-btn:hover { background: var(--naranja); border-color: var(--naranja); color: #fff; }
+
+/* móvil y pantallas táctiles: controles de 32 px de alto como mínimo, que se puedan tocar con el dedo sin acertar al de al
+   lado (Juan, 6-dic-2026: «mira las pantallas de móvil … para que sea funcional, los botones que no se solapen») */
+@media (max-width: 640px), (pointer: coarse) {
+  .btn, .boton, .seg > button, .seg > a, .cd-p, .pastillas > button, [role="tab"] { min-height: 32px; }
+  .ayuda-btn { width: 28px; height: 28px; }
+  a.enl-s { display: inline-block; white-space: nowrap; margin-top: 6px; }
+  .pr-volver { display: inline-block; padding: 8px 0; }
+}
