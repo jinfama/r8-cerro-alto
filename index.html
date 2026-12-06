@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VETA · Atlas histórico de la extracción</title>
+<meta name="description" content="Las venas abiertas: lo que sale de la tierra de unos países y llega a otros, recurso a recurso, desde 1850.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/veta.css">
+<link rel="stylesheet" href="css/portada.css">
+<script src="vendor/d3.v7.min.js"></script>
+<script type="importmap">
+  { "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/jsm/" } }
+</script>
+</head>
+<body class="portada">
+<section class="hero" id="hero">
+  <div class="lienzo" id="lienzo">
+    <div id="venas" role="img" aria-label="Las venas abiertas: bajo el suelo, una raíz roja por cada exportador neto del recurso; sobre el suelo, una rama por cada importador neto. Gira y acerca con el ratón; pasa por una vena para ver su cifra.">
+      <div id="rotulos" aria-hidden="true"></div>
+    </div>
+
+    <div class="hud hud-izq">
+      <p class="lema">Las venas abiertas</p>
+      <p class="sublema">Lo que sale de la tierra de unos países y llega, hecho prosperidad, a otros.</p>
+      <div class="recurso">
+        <div class="rec-grupo" id="rec-grupo"></div>
+        <h1 id="rec-nombre">&nbsp;</h1>
+        <div class="rec-detalle" id="rec-detalle"></div>
+      </div>
+      <div class="anio mono" id="anio">&nbsp;</div>
+      <div class="cifras">
+        <div class="cf sale"><i></i><span><b>Sale</b> de <em id="sale-n"></em></span><b class="mono" id="sale-v">—</b></div>
+        <div class="cf llega"><i></i><span><b>Llega</b> a <em id="llega-n"></em></span><b class="mono" id="llega-v">—</b></div>
+        <div class="cf mundo"><i></i><span id="mundo-n"></span><b class="mono" id="mundo-v">—</b></div>
+      </div>
+      <p class="rec-nota" id="rec-nota"></p>
+      <p class="sombra">Ninguna cifra de estas bases mide lo que costó abrir cada vena.</p>
+    </div>
+  </div>
+
+  <aside class="hud hud-der" id="lectura" aria-label="Lectura del año">
+    <div class="lista">
+      <h3 id="top-x-t">Raíces · lo que sale</h3>
+      <ol id="top-x"></ol>
+    </div>
+    <div class="lista">
+      <h3 id="top-m-t">Ramas · lo que llega</h3>
+      <ol id="top-m"></ol>
+    </div>
+    <div class="escala" id="escala" role="group" aria-label="Escala del grosor">
+      <span>Grosor</span>
+      <span class="seg"><button data-e="fija" title="La misma escala en todos los años: se ve crecer el comercio">escala fija</button><button data-e="anual" title="El tronco siempre igual de grueso: se ve el reparto de cada año">reparto del año</button></span>
+    </div>
+
+    <div class="clave">
+      <h3>Explicación de los signos</h3>
+      <p class="metafora">La forma es una metáfora; los grosores son las cifras.</p>
+      <ul>
+        <li><i class="sw raiz"></i><span><b>Raíz</b>, bajo el suelo: un exportador neto (exportaciones − importaciones)</span></li>
+        <li><i class="sw rama"></i><span><b>Rama</b>, sobre el suelo: un importador neto</span></li>
+        <li><i class="sw apagada"></i><span>Apagada: cifra estimada por la base</span></li>
+        <li><i class="sw trazos"></i><span>A trazos: la base solo trae una de las dos cifras (va la bruta)</span></li>
+      </ul>
+      <details>
+        <summary>Más sobre cómo se lee</summary>
+        <p>El área de la sección de cada vena es proporcional a su cifra, como un caudal que corre a velocidad fija; el
+          tronco suma las raíces por debajo del suelo y las ramas por encima. Las gotas corren a la misma velocidad en
+          todas las venas: cuantas más, más volumen. Las exportaciones y las importaciones son del mismo producto y en
+          la misma unidad.</p>
+        <p>Cada sector del círculo del suelo es una región del mundo; los territorios pequeños de cada región van juntos
+          en una vena («resto»). Las venas no dicen quién vende a quién: la base no trae el comercio por pares de países.</p>
+        <p>Cada recurso empieza en el primer año con al menos dos exportadores y dos importadores con cifra, y se para en
+          el último año en que la base tiene cifras de casi todos los territorios.</p>
+        <p>El tronco, el corazón, el latido, los estratos de tierra, el suelo, la longitud y la curva de cada vena y el
+          sombreado son decorado.</p>
+      </details>
+    </div>
+  </aside>
+
+  <div class="hud hud-abajo">
+    <div class="recursos" id="recursos" role="group" aria-label="Recurso"></div>
+    <div class="linea-tiempo">
+      <button class="btn play" id="play" aria-label="Pausa">❚❚</button>
+      <svg id="linea" role="img" aria-label="Lo que sale y lo que llega cada año"></svg>
+      <p class="linea-clave"><span class="s"></span>sale <span class="l"></span>llega</p>
+      <div class="escala estilo" id="estilo" role="group" aria-label="Estética de la portada">
+        <span>Estética</span>
+        <span class="seg"><button data-s="a" title="Tinta y hueso">A</button><button data-s="b" title="Nocturno sobrio">B</button><button data-s="c" title="Grabado contemporáneo">C</button></span>
+      </div>
+    </div>
+  </div>
+  <a class="bajar" href="#entrar" aria-label="Bajar">▾</a>
+</section>
+
+<section class="entrar" id="entrar">
+  <div class="envoltura">
+    <p class="antetitulo">Tres bases históricas, un atlas</p>
+    <h2 class="titular">Extracción, comercio y consumo de cada recurso, país a país, desde 1850</h2>
+    <p class="entradilla" id="cifras-dentro"></p>
+    <div class="puertas">
+      <a class="puerta" href="series.html"><span class="n">01</span><b>Series</b>
+        <em>Todos los productos, sus categorías y las cuentas MFA, con las opciones de dibujo de CHE.</em></a>
+      <a class="puerta" href="pais.html"><span class="n">02</span><b>Países</b>
+        <em>La ficha y la wiki de cada país y de cada entidad histórica, frente al mundo.</em></a>
+      <a class="puerta" href="producto.html"><span class="n">03</span><b>Productos</b>
+        <em>El estudio de cada recurso: quién lo extrajo, cuándo, a dónde fue y con qué cifras.</em></a>
+      <a class="puerta" href="analisis.html"><span class="n">04</span><b>Análisis</b>
+        <em>Extractivismo según Gudynas, fronteras de la mercancía, materiales críticos y desacoplamiento.</em></a>
+      <a class="puerta" href="metodo.html"><span class="n">05</span><b>Método</b>
+        <em>Las bases, sus versiones, el estado de cada cifra y lo que todavía falta.</em></a>
+    </div>
+  </div>
+</section>
+<script type="module" src="js/portada.js"></script>
+</body>
+</html>

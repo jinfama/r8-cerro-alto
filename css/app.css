@@ -1,0 +1,40 @@
+/* Disposición de aplicación a pantalla completa (series, análisis, productos): sin scroll de página en escritorio.
+   Menú a la izquierda, gráfica del alto disponible en el centro, opciones a la derecha. Como en CHE. */
+body.app { height: 100vh; overflow: hidden; display: flex; flex-direction: column; background: var(--papel); }
+body.app > .cab { position: relative; flex: none; }
+.ap-cuerpo { flex: 1; min-height: 0; display: grid; grid-template-columns: 250px minmax(0, 1fr) 320px; }
+.ap-menu { background: #111111; color: #e9e6df; overflow-y: auto; }
+.ap-menu a, .ap-menu button { display: block; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid #1f2830;
+  color: inherit; text-decoration: none; padding: 14px 16px 13px; cursor: pointer; }
+.ap-menu a b, .ap-menu button b { display: block; font-family: var(--display); font-size: 17px; font-weight: 700; color: #fff; }
+.ap-menu a span, .ap-menu button span { display: block; font-size: 12.5px; color: #93a0ac; margin-top: 3px; line-height: 1.35; }
+.ap-menu .activo { background: #1d1d1d; box-shadow: inset 4px 0 0 var(--naranja); }
+.ap-menu .activo span { color: #c9c5bd; }
+.ap-menu .grupo { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: #6f7b87;
+  padding: 16px 16px 6px; }
+.ap-centro { min-width: 0; min-height: 0; display: flex; flex-direction: column; padding: 16px 22px 12px; gap: 8px; }
+.ap-titulo { flex: none; }
+.ap-titulo .antetitulo { margin: 0; }
+.ap-titulo h1 { font-family: var(--display); font-weight: 700; font-size: clamp(22px, 2.1vw, 34px); line-height: 1.1; margin: 2px 0 0;
+  letter-spacing: -.01em; }
+.ap-titulo p { margin: 4px 0 0; color: var(--gris); font-size: 13.5px; }
+.ap-grafica { flex: 1; min-height: 0; position: relative; background: var(--panel); border: 1px solid var(--linea); }
+.ap-pie { flex: none; font-size: 12px; color: var(--gris); }
+.ap-opciones { border-left: 1px solid var(--linea); background: #fbfaf6; overflow-y: auto; padding: 14px 16px 30px; }
+.ap-opciones h4 { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--gris);
+  margin: 18px 0 8px; }
+.ap-opciones h4:first-child { margin-top: 0; }
+.ap-opciones label { display: flex; gap: 7px; align-items: center; font-size: 13.5px; padding: 3px 0; cursor: pointer; }
+.ap-opciones select, .ap-opciones input[type=search] { width: 100%; }
+
+@media (max-width: 1100px) {
+  .ap-cuerpo { grid-template-columns: 210px minmax(0, 1fr) 280px; }
+}
+@media (max-width: 860px) {
+  body.app { height: auto; overflow: auto; }
+  .ap-cuerpo { grid-template-columns: 1fr; }
+  .ap-menu { display: flex; overflow-x: auto; }
+  .ap-menu a, .ap-menu button { min-width: 180px; border-right: 1px solid #1f2830; }
+  .ap-grafica { height: 70vh; flex: none; }
+  .ap-opciones { border-left: 0; border-top: 1px solid var(--linea); }
+}

@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VETA · Metodología</title>
+<meta name="description" content="Metodología de VETA: lo común a las tres bases (fuentes, armonización, elección de fuentes, relleno de huecos, ceros), un globo para entrar en cada país y descargar sus datos, y cómo se hicieron las series de cada familia.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/veta.css">
+<link rel="stylesheet" href="css/pais.css">
+<link rel="stylesheet" href="css/metodo.css">
+<link rel="stylesheet" href="css/metodo_fosiles.css">
+<link rel="stylesheet" href="css/metodo_biomin.css">
+<script src="vendor/d3.v7.min.js"></script>
+<script src="vendor/topojson-client.min.js"></script>
+<script>
+  // «Qué es VETA» vive ahora en la página «Acerca de» (Juan, 6-dic-2026): los enlaces viejos se reenvían allí
+  if (location.hash === '#que-es') location.replace('acerca.html#que-es');
+</script>
+</head>
+<body class="metodo">
+
+<main class="envoltura">
+
+  <section class="vista mg" id="general" data-vista="general">
+    <div class="mg-rejilla">
+      <div class="mg-reglas">
+        <p class="mg-ante">Metodología · lo común a las tres bases</p>
+        <h1 class="mg-t">Cómo se hacen <b>las cifras</b></h1>
+        <p class="mg-entra">Las tres bases de VETA (combustibles fósiles, agricultura y minerales) siguen los mismos
+          pasos con reglas propias. Aquí, en corto; en cada paso, «cómo lo hace cada base» con su metodología.</p>
+        <ol class="reglas" id="reglas">
+          <li class="regla">
+            <svg class="regla-g" viewBox="0 0 120 56" aria-hidden="true"><g fill="#fff" stroke="#111" stroke-width="1.5"><rect x="4" y="12" width="22" height="30"/><rect x="10" y="8" width="22" height="30"/><rect x="16" y="4" width="22" height="30"/></g><g stroke="#a6a39c" stroke-width="1"><path d="M20 12h14M20 17h14M20 22h10"/></g><path d="M46 22h20" stroke="#111" stroke-width="1.5" marker-end="url(#rg-f)"/><g fill="#fff" stroke="#111" stroke-width="1.5"><rect x="74" y="8" width="42" height="34"/></g><g stroke="#111" stroke-width="1"><path d="M74 17h42M74 26h42M74 34h42M88 8v34M102 8v34"/></g><defs><marker id="rg-f" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L6 3L0 6z" fill="#111"/></marker></defs></svg>
+            <div><h2>Fuentes</h2>
+              <p>Cada cifra sale de una fuente con nombre: anuarios, compilaciones internacionales y estadísticas
+                nacionales. La base guarda su fuente y su edición y, a menudo, la página. Una cifra «de fuente» puede
+                ser la de una compilación (la ONU, el BGS, Mitchell, FAOSTAT), no la estadística nacional original.</p>
+              <details class="regla-bases"><summary>Cómo lo hace cada base</summary><dl>
+                <dt>Fósiles</dt><dd>Compilaciones internacionales (ONU, AIE, Energy Institute, EIA, Imperial Institute y
+                  BGS, UN Comtrade), compilaciones históricas y estadísticas nacionales; cada fuente tiene ficha en el
+                  registro de la base. <cite>Metodología de la base de fósiles, v2.1, §5.</cite></dd>
+                <dt>Agricultura</dt><dd>Desde 1961 manda FAOSTAT; antes, los anuarios del Instituto Internacional de
+                  Agricultura y de la FAO, luego compilaciones como la de Mitchell y al final las estadísticas
+                  nacionales; las series nacionales largas ya depuradas por otros investigadores pasan delante.
+                  <cite>Metodología de la base agraria, §4 y paso 3.</cite></dd>
+                <dt>Minerales</dt><dd>En producción manda el BGS desde 1970, con USGS y World Mining Data para sus
+                  huecos; antes de 1970, los anuarios del BGS (1913-1969) y, donde no llegan, Mitchell. Las estadísticas
+                  nacionales solo entran donde las compilaciones no traen cifra. <cite>Metodología de la base de
+                  minerales, v2.2, §5 y paso 4.</cite></dd></dl></details></div>
+          </li>
+          <li class="regla">
+            <svg class="regla-g" viewBox="0 0 120 56" aria-hidden="true"><rect x="4" y="10" width="40" height="34" fill="#fff" stroke="#111" stroke-width="1.5"/><text x="24" y="31" text-anchor="middle" font-size="9" font-family="IBM Plex Mono, monospace">URSS</text><path d="M50 27h12" stroke="#111" stroke-width="1.5" marker-end="url(#rg-f)"/><g fill="#fff" stroke="#111" stroke-width="1.5" stroke-dasharray="3 2"><rect x="70" y="6" width="22" height="20"/><rect x="94" y="6" width="22" height="20"/><rect x="70" y="28" width="46" height="20"/></g><g font-size="7" font-family="IBM Plex Mono, monospace" text-anchor="middle" fill="#5d5d5d"><text x="81" y="19">RUS</text><text x="105" y="19">UKR</text><text x="93" y="41">KAZ…</text></g></svg>
+            <div><h2>Unidades y fronteras</h2>
+              <p>Cada cifra entra como se imprimió, con su unidad, y se pasa a la unidad común de su base. Las fronteras
+                cambian: fósiles y agricultura lo llevan todo a los países de hoy y reparten las entidades disueltas
+                entre sus sucesores (cifras estimadas); minerales conserva la URSS, Yugoslavia o la India británica tal
+                como existieron.</p>
+              <details class="regla-bases"><summary>Cómo lo hace cada base</summary><dl>
+                <dt>Fósiles</dt><dd>Cada cifra impresa entra con su fuente, su página y su unidad, en el territorio que
+                  existía ese año, y se pasa a energía con el poder calorífico de la propia fuente o, si no lo da, con el
+                  factor de la ONU para ese país y año. Para las fronteras de hoy se suman los estados que se unen y una
+                  entidad disuelta se reparte con la cuota de cada sucesor en su primer año con dato propio, nunca con
+                  la población; lo que no cabe en ningún país de hoy queda «sin asignar». <cite>Metodología de la base de
+                  fósiles, v2.1, §6, pasos 2 y 10.</cite></dd>
+                <dt>Agricultura</dt><dd>Cada cultivo va en toneladas del producto que define FAOSTAT; las unidades de
+                  volumen se pasan a toneladas. Las unidades históricas (Imperio ruso, URSS, Yugoslavia, India
+                  británica…) se reparten entre sus sucesores con la cuota de sus primeros años con dato propio, y esas
+                  cifras son estimadas. <cite>Metodología de la base agraria, §2.1 y §2.3.</cite></dd>
+                <dt>Minerales</dt><dd>Cada producto es un nodo (mineral, etapa y base física, con una sola unidad) y
+                  solo se suman cifras del mismo nodo. Los territorios van como los publicaron las fuentes y nunca se
+                  reparten entre países de hoy. <cite>Metodología de la base de minerales, v2.2, §1, §3.1 y
+                  §3.3.</cite></dd></dl></details></div>
+          </li>
+          <li class="regla">
+            <svg class="regla-g" viewBox="0 0 120 56" aria-hidden="true"><g font-size="7" font-family="IBM Plex Mono, monospace" fill="#5d5d5d"><text x="4" y="12">fuente A</text><text x="4" y="30">fuente B</text><text x="4" y="48">fuente C</text></g><g stroke="#111" stroke-width="1.5"><circle cx="54" cy="10" r="5" fill="#e8590c" stroke="#e8590c"/><circle cx="54" cy="28" r="5" fill="#fff"/><circle cx="54" cy="46" r="5" fill="#fff"/></g><path d="M62 10h22" stroke="#e8590c" stroke-width="2" marker-end="url(#rg-f)"/><rect x="90" y="2" width="26" height="16" fill="#fff" stroke="#111" stroke-width="1.5"/><text x="103" y="13" text-anchor="middle" font-size="7" font-family="IBM Plex Mono, monospace">serie</text><text x="64" y="36" font-size="7" fill="#5d5d5d" font-family="IBM Plex Sans, sans-serif">contraste</text></svg>
+            <div><h2>Elegir una cifra y empalmar</h2>
+              <p>Cuando varias fuentes dan cifra para el mismo país, producto y año, gana una, por un orden de fuentes
+                escrito de antemano; las demás se guardan como contraste y nunca se promedian. Al pasar de una fuente a
+                otra se mide el salto en los años que se solapan: si es pequeño, la nueva fuente se lleva al nivel de la
+                anterior con esa razón (empalme); si es grande, no se usa.</p>
+              <details class="regla-bases"><summary>Cómo lo hace cada base</summary><dl>
+                <dt>Fósiles</dt><dd>Una cifra por territorio, combustible, flujo y año, según el orden firmado de
+                  fuentes. En el cambio de fuente, hasta un 1 % de diferencia la cifra nueva entra tal cual; entre el 1 y
+                  el 20 % se reescala a la fuente que manda y queda marcada con su factor; por encima del 20 % no se usa.
+                  <cite>Metodología de la base de fósiles, v2.1, §6, paso 4.</cite></dd>
+                <dt>Agricultura</dt><dd>En cada casilla gana una sola fuente; las demás se guardan como alternativas. Una
+                  serie larga anterior a 1961 vale entera solo si empalma con FAOSTAT: su media de 1958-1960 debe quedar
+                  entre 0,8 y 1,25 veces la de 1961-1963. La base no reescala las cifras de cultivos. <cite>Metodología
+                  de la base agraria, paso 3.</cite></dd>
+                <dt>Minerales</dt><dd>Una tabla de precedencias elige una cifra por entidad, año, producto y flujo, y
+                  marca las discrepancias de más del 25 %. Cada serie toma el nivel de su mejor fuente; las demás se
+                  multiplican por la razón media de hasta cinco años de solape (si difieren un 1 % o menos se dejan;
+                  si más de un 20 %, o no hay solape, no se empalman). <cite>Metodología de la base de minerales, v2.2,
+                  §6, pasos 4 y 5.</cite></dd></dl></details></div>
+          </li>
+          <li class="regla">
+            <svg class="regla-g" viewBox="0 0 120 56" aria-hidden="true"><path d="M4 44 L22 36 L36 38 L48 28" fill="none" stroke="#111" stroke-width="2"/><path d="M48 28 L60 25 L72 22 L84 20" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="3 3"/><path d="M84 20 L100 14 L116 10" fill="none" stroke="#111" stroke-width="2"/><g fill="#111"><circle cx="48" cy="28" r="2.5"/><circle cx="84" cy="20" r="2.5"/></g><text x="66" y="40" text-anchor="middle" font-size="7" fill="#5d5d5d" font-family="IBM Plex Sans, sans-serif">hueco: método</text></svg>
+            <div><h2>Rellenar huecos</h2>
+              <p>Un hueco se rellena con un método declarado o se queda vacío. Los cortos, con una recta entre dos cifras
+                de la misma fuente; los largos siguen el movimiento de una serie guía (otra fuente, un flujo emparentado,
+                la región), atada a cifras observadas. Cada cifra rellenada lleva su método, y el visor la marca como
+                estimada.</p>
+              <details class="regla-bases"><summary>Cómo lo hace cada base</summary><dl>
+                <dt>Fósiles</dt><dd>Primero el comercio espejo (lo que declaran los socios), luego la cifra publicada de
+                  otra fuente, luego una recta dentro de la misma fuente para huecos de hasta tres años fuera de guerras
+                  y crisis; los huecos largos siguen la tendencia de una serie guía anclada. El PIB y la población nunca
+                  sirven de guía. <cite>Metodología de la base de fósiles, v2.1, §6, paso 7.</cite></dd>
+                <dt>Agricultura</dt><dd>Los huecos interiores cortos, con una recta entre dos cifras observadas. Antes
+                  del primer dato, una serie guía (exportaciones, otras series y, al final, la población) da el
+                  movimiento, nunca el nivel; la base avisa de que lo estimado con la población lejos del primer dato
+                  no debe leerse como dato. <cite>Metodología de la base agraria, pasos 6-11 y §6.3.</cite></dd>
+                <dt>Minerales</dt><dd>Los huecos de uno o dos años, con una recta entre cifras de la misma fuente; los de
+                  3 a 10 años, con una serie emparentada del mismo país o una recta de confianza baja. No extrapola
+                  después de la última cifra, y los huecos con años de guerra quedan vacíos. <cite>Metodología de la base
+                  de minerales, v2.2, §6, pasos 7 y 8.</cite></dd></dl></details></div>
+          </li>
+          <li class="regla">
+            <svg class="regla-g" viewBox="0 0 120 56" aria-hidden="true"><g fill="#fff" stroke="#111" stroke-width="1.5"><rect x="6" y="14" width="30" height="26"/><rect x="84" y="14" width="30" height="26" stroke-dasharray="3 2"/></g><text x="21" y="32" text-anchor="middle" font-size="12" font-family="IBM Plex Mono, monospace">0</text><text x="99" y="32" text-anchor="middle" font-size="12" font-family="IBM Plex Mono, monospace" fill="#a6a39c">—</text><g font-size="7" font-family="IBM Plex Sans, sans-serif" fill="#5d5d5d" text-anchor="middle"><text x="21" y="52">con prueba</text><text x="99" y="52">sin cifra</text></g><text x="60" y="31" text-anchor="middle" font-size="9" fill="#9e1b22" font-family="IBM Plex Mono, monospace">≠</text></svg>
+            <div><h2>Ceros</h2>
+              <p>Antes de rellenar, la base decide si una casilla vacía es un hueco o un cero. Solo escribe un cero con
+                prueba: un cero impreso, una lista completa sin ese producto o una fecha documentada (antes de que
+                llegara un cultivo, después de cerrar una mina). Un hueco nunca se convierte en cero.</p>
+              <details class="regla-bases"><summary>Cómo lo hace cada base</summary><dl>
+                <dt>Fósiles</dt><dd>«Primero se define 0 o NA»: un cero necesita un cero impreso, un balance de la ONU
+                  sin ese flujo en un año de lista completa o un hito fechado; un flujo que ninguna fuente da es un
+                  término que falta, nunca un cero. <cite>Metodología de la base de fósiles, v2.1, §6, paso 6.</cite></dd>
+                <dt>Agricultura</dt><dd>Sus ceros son ceros por regla con prueba: antes de la llegada del cultivo, ceros
+                  impresos mantenidos hacia atrás y completitud de FAOSTAT. Un hueco sin prueba queda vacío.
+                  <cite>Metodología de la base agraria, paso 7.</cite></dd>
+                <dt>Minerales</dt><dd>Un cero solo con lista declarada completa, cero impreso o inicio o cierre fechado;
+                  la producción ya no recibe ceros por no reporte. <cite>Metodología de la base de minerales, v2.2, §6,
+                  paso 10.</cite></dd></dl></details></div>
+          </li>
+          <li class="regla regla-visor">
+            <svg class="regla-g" viewBox="0 0 120 56" aria-hidden="true" id="regla-estados"></svg>
+            <div><h2>Lo que hace el visor</h2>
+              <p>VETA no estima nada: copia las series de cada base con el estado de cada cifra (de fuente, derivada,
+                estimada, cero por regla) y lo enseña siempre. Solo suma territorios, resta flujos, divide y ordena, y
+                cada vista dice qué ha hecho. <a href="#visor">La lista completa →</a></p></div>
+          </li>
+        </ol>
+      </div>
+
+      <aside class="mg-globo" aria-label="Elegir un país">
+        <p class="mg-globo-t">Entra en un país</p>
+        <p class="mg-globo-x">Su método base a base, sus fuentes y sus datos para descargar.</p>
+        <div class="mg-lienzo"><canvas id="globo" aria-label="Globo: pulsa un país para abrir su metodología"></canvas></div>
+        <div class="mh-sel" id="wk-sel" role="search" aria-label="Elegir territorio"></div>
+      </aside>
+    </div>
+
+    <div class="aviso-prov" role="note"><b>Provisional</b><span>Son cifras de trabajo de bases que aún no se han
+      publicado. Sirven para explorar y no deben citarse.</span></div>
+
+    <div class="mg-familias" aria-label="Cómo se hizo cada familia">
+      <p class="mg-familias-t">Cómo se hicieron las series del mundo, familia a familia</p>
+      <a class="familia-ir" style="--c:var(--fosiles)" href="metodo.html?familia=fosiles" data-familia="fosiles"><b>Combustibles fósiles</b><span>Qué está estimado, fronteras, y carbón, petróleo y gas: fuentes recogidas y elegidas, empalmes</span><i>→</i></a>
+      <a class="familia-ir" style="--c:var(--biomasa)" href="metodo.html?familia=biomasa" data-familia="biomasa"><b>Biomasa agraria</b><span>Qué está estimado, fronteras, fuentes y los cinco cultivos que más pesan</span><i>→</i></a>
+      <a class="familia-ir" style="--c:var(--metales)" href="metodo.html?familia=minerales" data-familia="minerales"><b>Minerales</b><span>Métodos por año, entidades históricas, fuentes y empalmes de tres productos</span><i>→</i></a>
+    </div>
+  </section>
+
+  <section class="vista mf" id="familia" data-vista="familia" hidden>
+    <a class="btn volver" href="metodo.html" data-volver>← Volver a la metodología general</a>
+    <div class="mf-cab"><p class="mg-ante" id="mf-ante"></p><h1 class="mg-t" id="mf-t"></h1></div>
+    <div class="mf-cuerpo" id="mf-cuerpo"></div>
+  </section>
+
+  <section class="vista w-pais" id="wiki" data-vista="pais" aria-label="Metodología de un país" hidden>
+    <div class="wp-barra">
+      <a class="btn volver" href="metodo.html" data-volver>← Volver a la metodología general</a>
+      <div class="wp-busca" id="wp-busca"></div>
+    </div>
+    <div class="wk-todos-caja" id="wk-todos"></div>
+    <div class="wk-ficha" id="wk-ficha"><p class="nota">Cargando…</p></div>
+  </section>
+
+  <div class="vista-general-solo">
+  <div class="m-todos">
+    <p class="m-todos-ante">Referencia</p>
+    <h2 class="m-todos-t">Las reglas comunes, en detalle</h2>
+    <p class="m-todos-x">Las tres bases, el estado de cada cifra, qué calcula el visor por su cuenta, por qué unas
+      cosas se suman y otras no, cómo se tratan las fronteras y qué falta todavía.</p>
+  </div>
+
+  <div class="m-rejilla">
+    <nav class="m-indice" aria-label="En esta página">
+      <a class="m-indice-wiki" href="#general">↑ Arriba</a>
+      <p>Referencia</p>
+      <ol>
+        <li><a href="#bases">Las tres bases</a></li>
+        <li><a href="#visor">Lo que calcula el visor</a></li>
+        <li><a href="#estados">Estados de cada cifra</a></li>
+        <li><a href="#familias">Familias y por qué no se suman los minerales</a></li>
+        <li><a href="#consumo">Consumo aparente</a></li>
+        <li><a href="#fronteras">Fronteras y entidades históricas</a></li>
+        <li><a href="#criticos">Materiales críticos</a></li>
+        <li><a href="#falta">Qué falta</a></li>
+        <li><a href="#replicar">Para replicar</a></li>
+        <li><a href="#provisional">Provisional</a></li>
+      </ol>
+      <a class="m-indice-acerca" href="acerca.html">Qué es VETA, equipo y publicaciones →</a>
+    </nav>
+
+    <article class="m-cuerpo">
+
+      <section class="m-sec" id="bases">
+        <p class="num">01</p>
+        <h2 class="sec">Las tres bases</h2>
+        <p>Cada base es un proyecto propio, con sus fuentes, sus reglas y su propia versión. VETA lee una versión
+          concreta de cada una, fijada por su huella digital, y no cambia ninguna cifra. Las cuentas de esta sección
+          salen de los datos cargados en el visor.</p>
+        <div class="bases" id="tarjetas"></div>
+      </section>
+
+      <section class="m-sec" id="visor">
+        <p class="num">02</p>
+        <h2 class="sec">Lo que calcula el visor</h2>
+        <p class="destacado">El visor no estima nada: copia las series de cada base tal como están, con el estado de
+          cada cifra.</p>
+        <p>Si una cifra falta en la base, falta en el visor. Si la base la estimó, el visor lo dice. Lo único que el
+          visor calcula por su cuenta son estas operaciones, y cada vista dice cuál usa:</p>
+        <ol class="lista" id="calculos"></ol>
+      </section>
+
+      <section class="m-sec" id="estados">
+        <p class="num">03</p>
+        <h2 class="sec">Estados de cada cifra</h2>
+        <p>Cada cifra de cada año lleva una marca que dice de dónde sale. Las tres bases usan vocabularios propios;
+          el visor los traduce a siete estados comunes, siempre igual. En las gráficas, cada estado tiene su color.</p>
+        <div class="estados" id="tabla-estados"></div>
+        <div class="glosarios" id="glosarios"></div>
+
+        <h3>Cuánto pesa lo estimado</h3>
+        <p>En los totales de familia, el visor guarda qué parte de cada año suma cifras estimadas por la base. En el
+          siglo XIX y antes de 1961 (cuando empieza FAOSTAT) la parte estimada es grande, sobre todo en agricultura.</p>
+        <div class="tabla-desliza"><table class="datos peso" id="peso"></table></div>
+        <p class="nota" id="peso-nota"></p>
+      </section>
+
+      <section class="m-sec" id="familias">
+        <p class="num">04</p>
+        <h2 class="sec">Familias y por qué no se suman los minerales</h2>
+        <p>Los recursos se agrupan en las cuatro familias de las cuentas de flujos de materiales (las del sistema
+          europeo EW-MFA). Cada una tiene su color en todo el visor.</p>
+        <div class="familias-lista" id="familias-lista"></div>
+        <p><b>Solo hay totales donde todo se mide igual.</b> La biomasa agraria se suma porque todos sus cultivos
+          primarios están en toneladas de peso en fresco. Los combustibles fósiles se suman porque los tres están en
+          petajulios. Sumar toneladas de mena con toneladas de metal sería mezclar cosas distintas.</p>
+        <p><b>Los minerales se enseñan material a material.</b> La base de minerales separa cada mineral por etapa
+          física (mena, contenido de mina, concentrado, refinado…) y prohíbe sumar etapas distintas. El hierro, por
+          ejemplo, solo tiene mena bruta antes de 1930 y contenido de hierro después: una suma de «metales» cambiaría
+          de medida a mitad de serie. El total en mena bruta llegará cuando la base de minerales añada su capa de
+          leyes de mena (el porcentaje de metal que tiene cada mena).</p>
+        <h3>La vista en toneladas de las cuentas de materiales es otra base</h3>
+        <p>En Series, el tema «Cuentas MFA» enseña las cuatro familias en toneladas. No sale de las tres bases:
+          sale de la <b>Global Material Flows Database</b> del Panel Internacional de Recursos de la ONU (IRP),
+          edición 2021, que cubre 1970-2019 y se distribuye con licencia CC BY 4.0. Tiene sus propias definiciones:</p>
+        <ul class="lista">
+          <li>Los metales se cuentan como <b>mena bruta</b>, antes de procesarla y concentrarla; donde las
+            estadísticas solo dan el contenido de metal, el IRP estima la mena con leyes de mena.</li>
+          <li>La biomasa incluye <b>residuos de cosecha, pastos y forrajes, madera y pesca</b>, que las bases de VETA
+            no tienen.</li>
+          <li>Los combustibles fósiles van en toneladas, no en energía.</li>
+          <li>El año 2019 es una proyección, no un dato. Las ediciones cambian series pasadas, así que no se
+            mezclan.</li>
+          <li>No es independiente de las fuentes de las bases: su biomasa sale sobre todo de FAOSTAT, su comercio de
+            fósiles de la base de energía de la ONU y su comercio de metales y minerales, de UN Comtrade procesado por
+            la Northeastern University.</li>
+        </ul>
+        <p>Por eso sirve para comparar, pero no es la misma medida. Un ejemplo con el total mundial:</p>
+        <div class="tabla-desliza"><table class="datos peso" id="comparar-irp"></table></div>
+      </section>
+
+      <section class="m-sec" id="consumo">
+        <p class="num">05</p>
+        <h2 class="sec">Consumo aparente</h2>
+        <p>El consumo aparente de un país es lo que extrae o produce, más lo que importa, menos lo que exporta. No
+          mide el uso final: es lo que queda disponible en el país. Puede salir negativo (por existencias,
+          reexportaciones o diferencias entre fuentes), y el visor lo enseña tal cual.</p>
+        <div class="dos">
+          <div class="tarjeta c-tarj" style="--c:var(--metales)">
+            <h4>Minerales: lo calcula la base</h4>
+            <p>Es una cifra derivada, nunca un relleno. Los negativos se conservan con su causa. Donde el comercio es
+              confidencial o la declaración está incompleta, la base no publica el consumo de ese año.</p>
+          </div>
+          <div class="tarjeta c-tarj" style="--c:var(--fosiles)">
+            <h4>Combustibles fósiles: lo calcula la base</h4>
+            <p>Lo calcula por identidad y, cuando los tiene, tiene en cuenta los búnkeres internacionales y la
+              variación de existencias. Si falta algún término, la base lo declara.</p>
+          </div>
+        </div>
+        <div class="tarjeta c-tarj" style="--c:var(--biomasa)">
+          <h4>Agricultura: lo calcula el visor</h4>
+          <p>La base agraria no publica consumo aparente. El visor lo calcula para cada cultivo primario como
+            <b>producción + importaciones − exportaciones</b>, con las cifras de la base y solo en los años en que los
+            tres términos tienen cifra. Si alguno de los tres está estimado, el consumo sale como estimado; si no, como
+            derivado. Usa el comercio del mismo producto (el trigo con el trigo): no incluye el comercio de sus
+            elaborados, como la harina o el aceite.</p>
+        </div>
+      </section>
+
+      <section class="m-sec" id="fronteras">
+        <p class="num">06</p>
+        <h2 class="sec">Fronteras y entidades históricas</h2>
+        <p>Cada base trata las fronteras a su manera, y el visor respeta la de cada una:</p>
+        <ul class="lista">
+          <li><b>Combustibles fósiles y agricultura</b> trabajan con los <b>países de hoy</b>. Cuando una entidad se
+            disolvió (la URSS, Yugoslavia, la India británica…), la propia base reparte sus cifras entre los países
+            que la sucedieron, con cuotas, y las marca como estimadas. En fósiles, lo que no puede asignarse a ningún
+            país de hoy queda «sin asignar»: no se dibuja en ningún país, pero cuenta en el total mundial.</li>
+          <li><b>Minerales</b> conserva las <b>entidades históricas</b> tal como existieron: la URSS, Yugoslavia,
+            Checoslovaquia, la India británica o la RFA son territorios propios, con su nombre, y nunca se reparten
+            entre los países de hoy. La base de minerales tiene además una capa auxiliar en fronteras de hoy, todavía
+            candidata, que VETA no usa.</li>
+        </ul>
+        <p>Por eso, en un mismo año, la URSS puede aparecer como un territorio en minerales y repartida entre Rusia,
+          Ucrania, Kazajistán y los demás en fósiles y agricultura. Las cifras de una y otra base no se suman.</p>
+        <h3>Dónde se dibujan en los mapas y en el globo</h3>
+        <p id="anclas-texto"></p>
+        <div class="chips" id="historicas"></div>
+        <p class="nota" id="agregados-nota"></p>
+      </section>
+
+      <section class="m-sec" id="criticos">
+        <p class="num">07</p>
+        <h2 class="sec">Materiales críticos</h2>
+        <p>La página de materiales críticos usa las listas del <b>Reglamento (UE) 2024/1252</b> del Parlamento Europeo
+          y del Consejo, de 11 de abril de 2024, sobre el suministro seguro y sostenible de materias primas críticas:
+          el anexo I (materias primas estratégicas) y el anexo II (materias primas críticas). Texto oficial:
+          <a href="https://eur-lex.europa.eu/eli/reg/2024/1252/oj" target="_blank" rel="noopener">eur-lex.europa.eu/eli/reg/2024/1252/oj</a>.</p>
+        <p>Las listas son de 2024. Aplicarlas a siglo y medio de producción sirve para mirar la historia de esos
+          materiales; no dice que entonces fueran críticos. Las cifras siguen siendo las de la base de minerales,
+          material a material y etapa a etapa.</p>
+      </section>
+
+      <section class="m-sec" id="falta">
+        <p class="num">08</p>
+        <h2 class="sec">Qué falta</h2>
+        <p>Lo que VETA todavía no puede enseñar, dicho sin rodeos:</p>
+        <ol class="falta" id="lista-falta">
+          <li><span><b>Residuos de cosecha, pastos y madera.</b> La base agraria no los tiene, así que la biomasa de
+            VETA es solo la de los cultivos primarios. Las cuentas del IRP sí los incluyen, y por eso su biomasa es
+            mucho mayor.</span></li>
+          <li><span><b>Mena bruta de los metales.</b> Para sumar metales hace falta pasar todo a mena con leyes de
+            mena; esa capa está prevista en la base de minerales.</span></li>
+          <li><span><b>Minerales de construcción.</b> La arena, la grava y la piedra casi no tienen estadística
+            histórica, así que su peso real no se ve.</span></li>
+          <li><span><b>Combustibles fósiles en toneladas.</b> La base de fósiles está solo en energía (petajulios),
+            así que los fósiles no pueden ponerse junto a los demás materiales en toneladas.</span></li>
+          <li><span><b>Comercio bilateral.</b> Quién exporta a quién todavía no se usa: el visor enseña solo
+            importaciones y exportaciones totales de cada país.</span></li>
+          <li><span><b>La serie larga de cuentas de materiales de Juan (1850-2024).</b> Es un panel anterior, ajustado
+            a las definiciones de las cuentas de materiales, que hay que copiar primero al nuevo árbol de datos antes
+            de que el visor pueda enseñarlo.</span></li>
+          <li id="falta-fichas"><span><b>Fichas escritas oficiales de minerales y fósiles.</b> De momento solo
+            existen las de la base agraria; las de minerales y fósiles las están preparando sus equipos.</span></li>
+        </ol>
+      </section>
+
+      <section class="m-sec" id="replicar">
+        <p class="num">09</p>
+        <h2 class="sec">Para replicar</h2>
+        <p>Todo lo que lee el visor está fijado por versión y por huella digital (sha256). Si un fichero cambia, la
+          construcción se detiene en lugar de mezclar versiones.</p>
+        <details class="replicar">
+          <summary>Entradas, versiones y cómo rehacer los datos</summary>
+          <div class="dentro">
+            <p class="nota" id="generado"></p>
+            <div class="tabla-desliza"><table class="datos entradas" id="entradas"></table></div>
+            <p>Para rehacer los datos del visor, desde la carpeta de la aplicación:</p>
+            <pre class="orden"><span class="c"># comprueba las huellas y rehace data/ entero (cada base en su propio proceso)</span>
+python -B build/build_veta.py</pre>
+            <p>Solo para pasar a otra versión de una base (cambiar la ruta en <code>build/entradas.py</code> y
+              volver a fijar las huellas):</p>
+            <pre class="orden">python -B build/make_pins.py</pre>
+            <p class="nota">Contrato de datos: <code>docs/DATOS.md</code>. Los cálculos del visor, los estados y las
+              familias de esta página se leen de <code>data/indice.json</code>, que escribe la construcción.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="m-sec" id="provisional">
+        <p class="num">10</p>
+        <h2 class="sec">Provisional</h2>
+        <div class="final-prov">
+          <p><b>No citar.</b> Las tres bases están en trabajo: unas versiones están selladas solo en local y otras
+            ratificadas pero sin sello, y ninguna se ha publicado todavía. Las cifras pueden cambiar con la versión
+            siguiente de cada base.</p>
+          <p>VETA es una herramienta para explorar: enseña las cifras de las bases, no las sustituye. Qué es, quién lo
+            hace y las publicaciones en que se apoya: <a href="acerca.html">Acerca de</a>.</p>
+        </div>
+      </section>
+
+    </article>
+  </div>
+  </div>
+</main>
+<script type="module" src="js/metodo.js"></script>
+</body>
+</html>

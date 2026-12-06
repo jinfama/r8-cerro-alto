@@ -1,0 +1,112 @@
+/* VETA · metodología de la biomasa agraria y de los minerales (js/metodo_biomin.js). Todas las clases llevan «bm-».
+   Sistema común de VETA (css/veta.css, bloque «Sistema común»; docs/BRIEF_DISENO_COMUN.md): interfaz en blanco, negro
+   (#111) y naranja (--naranja), con el rojo de sangre (--sangre) para avisos; grupos de botones con la clase común .seg
+   (cuadrados, borde de 1,5 px, el elegido con la línea naranja al margen, sin relleno). Nada de azul en la interfaz: las
+   tintas que quedan (familias, estados de VETA, fuentes y métodos) son codificación de datos. Tipografías: Fraunces en
+   títulos, IBM Plex Sans en texto e interfaz, IBM Plex Mono en cifras y ejes. */
+
+.bm { font-size: 15px; line-height: 1.55; color: var(--tinta); }
+.bm p { margin: 0 0 10px; max-width: 980px; }
+.bm-nota { font-size: 13px; color: var(--gris); }
+.bm-nw { white-space: nowrap; }
+.bm td.n, .bm b.n, .bm .n { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* cabecera de la parte de un país: una regla negra arriba, sin cajas */
+.bm-cab { border-top: var(--ui-borde) solid var(--tinta); padding: 12px 0 4px; margin: 26px 0 14px; }
+.bm-ante { font: 600 12px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gris); margin: 0 0 4px !important; }
+.bm-tit { font: 700 24px/1.15 var(--display); letter-spacing: -.01em; margin: 0 0 8px; }
+.bm-lede { font-size: 15.5px; color: #333; }
+.bm-h { font: 700 18px/1.2 var(--display); margin: 18px 0 6px; }
+.bm-h2 { font: 700 22px/1.2 var(--display); letter-spacing: -.01em; margin: 22px 0 8px; padding-top: 10px; border-top: var(--ui-borde) solid var(--tinta); }
+.bm-bloque { margin: 0 0 26px; }
+.bm a[data-wiki-terr] { color: inherit; text-decoration: underline; text-decoration-color: var(--naranja); text-underline-offset: 2px; }
+
+/* desplegable de un cultivo o producto: cuadrado, borde negro de 1,5 px; el abierto lleva la línea naranja al margen */
+details.bm-det { background: var(--panel); border: var(--ui-borde) solid var(--tinta); margin: 0 0 10px; scroll-margin-top: 70px; }
+details.bm-det[open] { box-shadow: inset 4px 0 0 var(--naranja); }
+details.bm-det > summary { cursor: pointer; padding: 10px 14px 10px 16px; display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; list-style: none; }
+details.bm-det > summary::-webkit-details-marker { display: none; }
+details.bm-det > summary::after { content: '+'; font: 600 15px var(--mono); margin-left: auto; }
+details.bm-det[open] > summary::after { content: '−'; }
+details.bm-det > summary:hover { background: #f3f1eb; }
+details.bm-det > summary i { width: 11px; height: 11px; display: inline-block; align-self: center; flex: none; }
+details.bm-det > summary b { font: 700 15px/1.2 var(--display); }
+details.bm-det > summary span { font-size: 13px; color: var(--gris); }
+.bm-det-cuerpo { padding: 2px 16px 16px 20px; border-top: 1px solid var(--linea); }
+h5.bm-sec { font: 600 16px/1.3 var(--display); margin: 20px 0 8px; display: flex; align-items: baseline; gap: 8px; }
+h5.bm-sec .bm-n { display: inline-grid; place-items: center; min-width: 20px; height: 20px; font: 600 12px var(--mono); border: var(--ui-borde) solid var(--tinta); background: var(--panel); flex: none; }
+
+/* controles: grupos .seg del sistema común */
+.bm-ctl { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 6px 0 8px; }
+.bm .seg { flex-wrap: wrap; }
+.bm .seg > button { cursor: pointer; }
+.bm .seg > button:hover:not([aria-pressed="true"]) { background: #f3f1eb; }
+
+/* gráficas: sobre blanco, con una regla fina, sin sombras */
+.bm-graf { margin: 10px 0 14px; background: var(--panel); border: 1px solid var(--linea); padding: 10px 12px 8px; }
+.bm-g-tit { font: 600 15px/1.3 var(--display); margin: 0 0 2px !important; }
+.bm-g-sub { font-size: 13px; color: var(--gris); margin: 0 0 6px !important; }
+.bm-lienzo { width: 100%; min-height: 40px; }
+.bm-lienzo svg { display: block; overflow: visible; }
+.bm-pie { font-size: 13px; color: var(--gris); margin: 6px 0 0 !important; }
+.bm-eje text { font: 11px var(--mono); fill: #5d5d5d; }
+.bm-rot { font-family: var(--sans); fill: #333; }
+.bm-max { font-family: var(--mono); fill: #7a766d; }
+.bm-ley { display: flex; flex-wrap: wrap; gap: 3px 16px; font-size: 13px; color: #333; margin: 2px 0 6px; }
+.bm-ley span { display: inline-flex; align-items: center; gap: 6px; }
+.bm-cuad { display: inline-block; width: 11px; height: 11px; margin-right: 6px; vertical-align: -1px; border: 1px solid rgba(0, 0, 0, .08); flex: none; }
+.bm-ley .bm-cuad { margin-right: 0; }
+.bm-cuad.bm-rayado { background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, .85) 0 1.5px, transparent 1.5px 4px) !important; }
+.bm-cuad.bm-rayado-o { background: repeating-linear-gradient(45deg, #fff 0 1.5px, #5f6873 1.5px 4px) !important; }
+.bm-cuad.bm-linea-trazos { border: 0; height: 0; width: 18px; border-top: 1.5px dashed var(--tinta); }
+.bm-tc { display: inline-block; width: 9px; height: 9px; margin-right: 6px; }
+
+/* barras de peso (HTML) */
+.bm-peso { display: grid; gap: 5px; margin: 8px 0 6px; max-width: 900px; }
+.bm-peso-f { display: grid; grid-template-columns: minmax(120px, 230px) 1fr 62px; gap: 2px 10px; align-items: center; font-size: 13.5px; }
+.bm-peso-l { overflow: hidden; line-height: 1.25; }
+.bm-peso-b { display: block; height: 12px; background: #f1eee7; }
+.bm-peso-b i { display: block; height: 100%; }
+.bm-peso-f b.n { font: 500 13px var(--mono); text-align: right; }
+.bm-peso-f small { grid-column: 2 / 4; font-size: 12px; color: var(--gris); margin-top: -2px; }
+
+/* cifras clave del mundo: regla negra arriba, cifra en mono */
+.bm-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 12px 0 14px; }
+.bm-kpi { border-top: var(--ui-borde) solid var(--tinta); padding: 8px 0 0; }
+.bm-kpi b { display: block; font: 600 26px/1.1 var(--mono); color: var(--tinta); }
+.bm-kpi span { font-size: 13px; color: #333; }
+
+/* entidades históricas: fichas cuadradas con borde (enlace a su wiki) */
+.bm-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; align-items: center; }
+.bm-chips a { display: inline-flex; align-items: baseline; gap: 6px; border: var(--ui-borde) solid var(--tinta); background: var(--panel); padding: 3px 8px; font-size: var(--ui-fs-s); text-decoration: none; color: var(--tinta); }
+.bm .bm-chips a[data-wiki-terr] { text-decoration: none; }
+.bm-chips a:hover { box-shadow: inset 4px 0 0 var(--naranja); padding-left: 11px; }
+.bm-chips small { font-family: var(--mono); color: var(--gris); font-size: 11px; }
+
+/* tablas */
+.bm-tabla { overflow-x: auto; margin: 6px 0 8px; max-width: 100%; }
+table.bm-t { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--panel); }
+table.bm-t th { text-align: left; font: 600 12px/1.3 var(--sans); text-transform: uppercase; letter-spacing: .04em; color: var(--gris); border-bottom: var(--ui-borde) solid var(--tinta); padding: 6px 8px; vertical-align: bottom; }
+table.bm-t td { border-bottom: 1px solid var(--linea-suave); padding: 6px 8px; vertical-align: top; }
+table.bm-t td.n { text-align: right; white-space: nowrap; }
+table.bm-t th.n { text-align: right; }
+table.bm-t td.n small { color: var(--gris); font-size: 12px; }
+table.bm-t td.bm-anios { font-family: var(--mono); font-size: 12.5px; min-width: 96px; }
+
+/* móvil: las tablas se apilan, una ficha por fila, con el título de cada columna delante de su celda */
+@media (max-width: 600px) {
+  .bm-tit { font-size: 21px; }
+  .bm-h2 { font-size: 20px; }
+  .bm-det-cuerpo { padding: 2px 10px 12px 12px; }
+  details.bm-det > summary { padding: 9px 10px 9px 12px; }
+  table.bm-t thead { display: none; }
+  table.bm-t, table.bm-t tbody, table.bm-t tr, table.bm-t td { display: block; width: 100%; }
+  table.bm-t tr { border-bottom: 1px solid var(--linea); padding: 6px 0; }
+  table.bm-t td { border: 0; padding: 2px 8px; text-align: left !important; white-space: normal !important; }
+  table.bm-t td:first-child { font-weight: 600; }
+  table.bm-t td[data-l]::before { content: attr(data-l) ': '; font: 600 12px var(--sans); text-transform: uppercase; letter-spacing: .04em; color: var(--gris); }
+  .bm-peso-f { grid-template-columns: 1fr 56px; }
+  .bm-peso-l { grid-column: 1 / 3; white-space: normal; }
+  .bm-peso-f small { grid-column: 1 / 3; }
+  .bm-kpi b { font-size: 22px; }
+}

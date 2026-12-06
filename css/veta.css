@@ -1,0 +1,191 @@
+/* VETA · Atlas histórico de la extracción — sistema de diseño.
+   Tierra oscura, cifras en mono y cuatro tintas fijas para las familias de materiales (las del EW-MFA):
+   biomasa, minerales metálicos, minerales no metálicos y combustibles fósiles. Las tintas siguen a la familia,
+   nunca al orden; el resto de la página es tinta y papel. Bordes rectos, sin degradados decorativos. */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700;9..144,900&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --display: 'Fraunces', 'Libertinus Serif', Georgia, serif;
+  --sans: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', 'Cascadia Mono', Consolas, monospace;
+
+  /* superficies */
+  --noche: #07090b;      /* fondo del globo */
+  --roca: #0f1317;       /* paneles oscuros */
+  --roca-2: #161c22;
+  --veta-linea: #26303a;
+  --papel: #f4f1ea;      /* páginas de lectura */
+  --panel: #ffffff;
+  --tinta: #14181d;
+  --gris: #5f6873;
+  --gris-claro: #a3abb4;
+  --linea: #dcd7cc;
+  --linea-suave: #ebe7de;
+
+  /* familias de materiales (validadas con el comprobador de paletas; ver docs/DISENO.md) */
+  --biomasa: #1f9a72;
+  --metales: #cf3f47;
+  --minerales: #c08f1f;
+  --fosiles: #3a62c8;
+  /* en oscuro, un paso más claro de las mismas tintas */
+  --biomasa-o: #2bb187;
+  --metales-o: #e8484f;
+  --minerales-o: #bf962c;
+  --fosiles-o: #5b86f0;
+
+  /* acento y procedencia */
+  --acento: #ee7a40;
+  --obs: #14181d;        /* observado en fuente */
+  --est: #a3abb4;        /* estimado por la base */
+  --aviso: #8f6205;
+
+  --fs-eje: clamp(11px, calc(0.35vw + 6px), 15px);
+  --sombra: 0 1px 0 rgba(0, 0, 0, .04), 0 8px 24px -12px rgba(0, 0, 0, .18);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: var(--sans); color: var(--tinta); background: var(--papel); font-size: 16px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.mono, .n { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* ───────── cabecera común ───────── */
+.cab { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 28px; padding: 0 28px; height: 58px;
+  background: rgba(7, 9, 11, .92); backdrop-filter: blur(8px); color: #e9edf1; border-bottom: 1px solid #1d252d; }
+.cab.flotante { position: fixed; left: 0; right: 0; background: linear-gradient(rgba(7,9,11,.85), rgba(7,9,11,0)); border: 0; }
+.marca { display: flex; align-items: baseline; gap: 10px; text-decoration: none; }
+.marca b { font-family: var(--display); font-weight: 900; font-size: 25px; letter-spacing: .14em; }
+.marca span { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: #8b96a1; text-transform: uppercase; }
+.cab nav { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
+.cab nav a { text-decoration: none; font-size: 14px; padding: 7px 12px; color: #c4ccd4; border-bottom: 2px solid transparent; }
+.cab nav a:hover { color: #fff; }
+.cab nav a.activa { color: #fff; border-bottom-color: var(--acento); }
+.provisional { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: #e2bd45;
+  border: 1px solid #5a4a16; padding: 3px 7px; white-space: nowrap; }
+
+/* ───────── páginas de lectura ───────── */
+.envoltura { max-width: 1320px; margin: 0 auto; padding: 0 28px; }
+.titular { font-family: var(--display); font-weight: 700; font-size: clamp(34px, 4vw, 58px); line-height: 1.02; letter-spacing: -.02em; margin: 0; }
+.antetitulo { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--gris); }
+.entradilla { font-size: 19px; color: #39414a; max-width: 760px; }
+h2.sec { font-family: var(--display); font-weight: 700; font-size: 30px; letter-spacing: -.01em; margin: 0 0 6px; }
+h3 { font-family: var(--sans); font-weight: 600; font-size: 17px; margin: 0 0 8px; }
+.nota { font-size: 13px; color: var(--gris); }
+.tarjeta { background: var(--panel); border: 1px solid var(--linea); box-shadow: var(--sombra); padding: 20px 22px; }
+.rejilla { display: grid; gap: 20px; }
+.r2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.r3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.r4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 980px) {
+  .r2, .r3, .r4 { grid-template-columns: 1fr; }
+  .cab { flex-wrap: wrap; height: auto; padding: 8px 16px 0; gap: 4px 12px; }
+  .cab nav { order: 3; width: 100%; margin-left: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .cab nav a { padding: 6px 9px 8px; font-size: 13px; white-space: nowrap; }
+  .marca span { display: none; }
+  .provisional { margin-left: auto; font-size: 9.5px; }
+  .envoltura { padding: 0 16px; }
+}
+
+/* cifras grandes */
+.cifra { display: flex; flex-direction: column; gap: 2px; }
+.cifra .v { font-family: var(--mono); font-size: 30px; font-weight: 500; letter-spacing: -.02em; }
+.cifra .u { font-family: var(--mono); font-size: 13px; color: var(--gris); }
+.cifra .t { font-size: 13px; color: var(--gris); }
+
+/* chips de familia */
+.familia { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; }
+.familia i { width: 11px; height: 11px; display: inline-block; }
+.f-biomasa { --c: var(--biomasa); } .f-metales { --c: var(--metales); } .f-minerales { --c: var(--minerales); } .f-fosiles { --c: var(--fosiles); }
+.familia i { background: var(--c); }
+
+/* controles */
+.botonera { display: flex; flex-wrap: wrap; gap: 6px; }
+.boton { border: 1px solid var(--linea); background: var(--panel); padding: 6px 12px; font-size: 14px; }
+.boton:hover { border-color: var(--tinta); }
+.boton.activo { background: var(--tinta); color: #fff; border-color: var(--tinta); }
+select, input[type=search] { font: inherit; font-size: 14px; padding: 7px 10px; border: 1px solid var(--linea); background: var(--panel); color: var(--tinta); }
+input[type=range] { accent-color: var(--acento); }
+
+/* gráficas */
+svg text { font-family: var(--mono); }
+.eje text { font-size: var(--fs-eje); fill: #5f6873; }
+.eje line, .eje path { stroke: #c9c4b8; }
+.rejilla-g line { stroke: #ebe7de; }
+.tip { position: fixed; z-index: 50; pointer-events: none; background: #14181d; color: #f1f3f5; padding: 9px 12px; font-size: 13px;
+  line-height: 1.45; max-width: 320px; box-shadow: 0 8px 24px rgba(0,0,0,.3); display: none; }
+.tip b { font-weight: 600; }
+.tip .n { color: #fff; }
+.tip .gris { color: #9aa4ae; }
+
+/* tabla */
+table.datos { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.datos th { text-align: left; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--gris);
+  border-bottom: 1px solid var(--tinta); padding: 7px 8px; }
+table.datos td { border-bottom: 1px solid var(--linea-suave); padding: 7px 8px; vertical-align: middle; }
+table.datos td.n, table.datos th.n { text-align: right; font-family: var(--mono); white-space: nowrap; }
+table.datos tr:hover td { background: #faf8f3; }
+
+.pie { margin-top: 80px; padding: 34px 0 50px; border-top: 1px solid var(--linea); font-size: 13px; color: var(--gris); }
+
+
+/* ═════════ Sistema común de VETA (Juan, 6-dic-2026): blanco, negro y naranja, más un rojo de sangre como tono adicional.
+   Botones siempre cuadrados, borde semigrueso; el seleccionado se marca con una línea naranja en el margen, no con
+   relleno (así no se parece a CHE). Textos de botón contenidos. Las tintas de datos de las familias no cambian. ═════════ */
+:root {
+  --papel: #fbfaf6;
+  --panel: #ffffff;
+  --tinta: #111111;
+  --gris: #5d5d5d;
+  --gris-claro: #a6a39c;
+  --linea: #d8d5cd;
+  --linea-suave: #ebe8e1;
+  --naranja: #e8590c;          /* acento: selección, enlaces, foco, cursor */
+  --naranja-claro: #fde9dc;
+  --sangre: #9e1b22;           /* tono adicional: avisos, lo que bloquea, la marca de la casa */
+  --acento: var(--naranja);
+  --ui-borde: 1.5px;
+  --ui-fs: 13px;
+  --ui-fs-s: 12px;
+}
+a { color: inherit; text-decoration-color: var(--naranja); text-underline-offset: 2px; }
+a:hover { color: var(--naranja); }
+
+/* botón cuadrado */
+.btn, .boton {
+  display: inline-flex; align-items: center; gap: 6px; border: var(--ui-borde) solid var(--tinta); border-radius: 0;
+  background: var(--panel); color: var(--tinta); padding: 5px 10px; font: 500 var(--ui-fs)/1.2 var(--sans); cursor: pointer;
+}
+.btn:hover:not(:disabled), .boton:hover:not(:disabled) { background: #f3f1eb; }
+.btn[aria-pressed="true"], .btn.activo, .boton.activo, .boton[aria-pressed="true"] {
+  background: var(--panel); color: var(--tinta); font-weight: 650; box-shadow: inset 4px 0 0 var(--naranja); padding-left: 13px;
+}
+.btn:disabled, .boton:disabled { opacity: .38; cursor: not-allowed; }
+.btn:focus-visible, .boton:focus-visible, button:focus-visible { outline: 2px solid var(--naranja); outline-offset: 1px; }
+
+/* grupo de botones pegados (segmentado) */
+.btn-grupo, .seg { display: inline-flex; border: var(--ui-borde) solid var(--tinta); }
+.btn-grupo > button, .seg > button {
+  border: 0; border-right: var(--ui-borde) solid var(--tinta); border-radius: 0; background: var(--panel);
+  padding: 5px 10px; font: 500 var(--ui-fs)/1.2 var(--sans); color: var(--tinta);
+}
+.btn-grupo > button:last-child, .seg > button:last-child { border-right: 0; }
+.btn-grupo > button[aria-pressed="true"], .btn-grupo > button.activo,
+.seg > button[aria-pressed="true"], .seg > button.activo {
+  background: var(--panel); color: var(--tinta); font-weight: 650; box-shadow: inset 4px 0 0 var(--naranja);
+}
+
+/* elementos de menú en las barras oscuras (temas, análisis, paneles): activo = línea naranja, sin bloque de color */
+.menu-item { display: block; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid #262626;
+  color: #e9e6df; padding: 12px 16px; cursor: pointer; text-decoration: none; }
+.menu-item b { display: block; font: 700 15px/1.2 var(--display); color: #fff; }
+.menu-item span, .menu-item small { display: block; font-size: 12px; color: #9a968e; margin-top: 3px; line-height: 1.35; }
+.menu-item:hover { background: #1b1b1b; }
+.menu-item[aria-pressed="true"], .menu-item.activo { background: #1d1d1d; box-shadow: inset 4px 0 0 var(--naranja); }
+
+/* ventanas flotantes de ayuda («?») y modales */
+.ayuda-btn { width: 20px; height: 20px; border: var(--ui-borde) solid var(--tinta); border-radius: 0; background: var(--panel);
+  font: 700 12px/1 var(--mono); cursor: pointer; padding: 0; }
+.ayuda-btn:hover { background: var(--naranja); border-color: var(--naranja); color: #fff; }
