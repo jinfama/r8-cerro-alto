@@ -354,7 +354,11 @@ export async function pintarWiki(caja, tid, op = {}) {
       d.innerHTML = '<p class="nota">Cargando…</p>';
       const txt = await leerTexto(`data/fichas/agricultura/${tid}.es.md`);
       if (!txt) { d.innerHTML = '<div class="w-pend">No se pudo leer la ficha.</div>'; return null; }
-      montarFicha(d, txt, { limpiar: true, abiertas: abiertas.agr, aviso: `<p class="w-aviso"><b>Ficha de la base agraria</b>, material suplementario de su documento metodológico, tal como la genera su programa (sin rutas de archivo ni códigos internos de tarea). Las clases T1-T6 van de lo impreso (T1) a lo estimado sin ancla (T6).</p>` });
+      // la marca de borrador de la ficha (cabecera que el lector de fichas no enseña) va arriba, tal cual: tiene que verse
+      // (firma de Juan VETA-FICHAS-PAIS-0612 B; aviso de la base agraria, 6-dic-2026: «esa marca tiene que verse en la beta»)
+      const marca = (txt.match(/^>\s*(\*\*Borrador sin revisar por el autor\.\*\*[^\n]*)$/m) || [])[1];
+      const avisoMarca = marca ? `<p class="w-aviso borrador">${esc(marca).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')}</p>` : '';
+      montarFicha(d, txt, { limpiar: true, abiertas: abiertas.agr, aviso: `${avisoMarca}<p class="w-aviso"><b>Ficha de la base agraria</b>, material suplementario de su documento metodológico, tal como la genera su programa (sin rutas de archivo ni códigos internos de tarea). Las clases T1-T6 van de lo impreso (T1) a lo estimado sin ancla (T6).</p>` });
       return null;
     }
     if (k === 'fos') {

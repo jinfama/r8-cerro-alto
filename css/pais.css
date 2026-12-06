@@ -262,6 +262,8 @@ table.datos tr.oculta { display: none; }
 .w-aviso { border-left: 3px solid var(--tinta); background: #f3f1eb; padding: 9px 14px; font-size: 13.5px; margin: 0 0 14px; }
 .w-aviso.proto { border-left-color: var(--sangre); background: #f8eded; color: #4a1216; }
 .w-aviso.proto b { color: var(--sangre); }
+.w-aviso.borrador { border-left: 4px solid var(--sangre); background: #f8eded; color: #4a1216; }
+.w-aviso.borrador b { color: var(--sangre); }
 .md-marco { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 26px; align-items: start; }
 .md-indice { position: sticky; top: calc(var(--cab-h, 58px) + 60px); max-height: calc(100vh - var(--cab-h, 58px) - 80px); overflow-y: auto; font-size: 13px;
   border-right: 1px solid var(--linea); padding-right: 12px; scrollbar-width: thin; }

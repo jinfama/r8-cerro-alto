@@ -1,0 +1,75 @@
+/* VETA · análisis «Comparar países» (js/analisis/comparar.js, analisis.html?a=comparar). Lo inyecta el módulo; va encima de
+   css/analisis.css (clases comunes .an-graf, .g-plot, .leyenda, .an-mandos, .an-opc…) y solo añade lo propio: el «?» del
+   título, la barra de años con su tirador cuadrado, la leyenda compacta y la escala de cada eje. Sistema común de VETA:
+   botones cuadrados con borde de 1,5 px; seleccionado = línea naranja de 4 px a la izquierda; nada de azul en la interfaz
+   (los colores de región son tintas de datos). */
+
+/* título corto, con el «?» al lado */
+.ap-titulo .cp-h1 { display: flex; align-items: center; gap: 10px; }
+.ap-titulo .cp-h1 .ayuda-btn { flex: none; }
+
+/* gráfica */
+.cp-graf .g-plot { touch-action: manipulation; }
+.cp-graf svg .cp-marca { font-family: var(--display); font-weight: 700; fill: rgba(17, 17, 17, .065); pointer-events: none;
+  font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.cp-graf svg .rotulo.fuerte { font-weight: 600; }
+.cp-graf svg .etq-pais { font-weight: 700; }
+.cp-graf svg .cp-ini { font: 500 calc(var(--fs-eje) * .85) var(--mono); fill: var(--gris); paint-order: stroke; stroke: #fff; stroke-width: 3px;
+  stroke-linejoin: round; pointer-events: none; }
+
+/* leyenda: regiones, lo estimado y el tamaño; debajo, lo que no sale ese año */
+.cp-ley { gap: .15em .95em; }
+.cp-ley .cp-reg-act { font-weight: 650; box-shadow: inset 4px 0 0 var(--naranja); padding-left: 8px; }
+.cp-ley svg.cp-ref { flex: none; vertical-align: middle; }
+.cp-cuenta { margin: .2em 0 0; font-size: calc(var(--fs-ley) - 2px); line-height: 1.35; color: var(--gris); min-height: 1.35em; }
+.cp-cuenta b { font-family: var(--mono); color: var(--tinta); font-weight: 600; }
+
+/* barra de años: ▶, ‹ año ›, y el tirador entre el primer y el último año (siempre rotulados) */
+.cp-mandos { gap: .5em; flex-wrap: nowrap; }
+.cp-mandos .anio-grande { min-width: 2.4em; text-align: center; }
+.cp-mandos .paso { flex: none; width: 32px; height: 30px; padding: 0; justify-content: center; font-size: 17px; line-height: 1; }
+.cp-tiempo { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: .5em; margin-left: .3em; }
+.cp-tiempo .extremo { flex: none; }
+.cp-rango { flex: 1 1 auto; min-width: 60px; width: 100%; height: 30px; margin: 0; padding: 0; background: none; cursor: pointer;
+  -webkit-appearance: none; appearance: none; }
+.cp-rango:focus-visible { outline: 2px solid var(--naranja); outline-offset: 2px; }
+.cp-rango::-webkit-slider-runnable-track { height: 4px; border: 0;
+  background: linear-gradient(to right, var(--tinta) var(--p, 100%), var(--linea) var(--p, 100%)); }
+.cp-rango::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 24px; margin-top: -10px; background: var(--naranja);
+  border: var(--ui-borde, 1.5px) solid var(--tinta); border-radius: 0; cursor: grab; }
+.cp-rango::-moz-range-track { height: 4px; border: 0; background: var(--linea); }
+.cp-rango::-moz-range-progress { height: 4px; background: var(--tinta); }
+.cp-rango::-moz-range-thumb { width: 13px; height: 21px; background: var(--naranja); border: var(--ui-borde, 1.5px) solid var(--tinta);
+  border-radius: 0; cursor: grab; }
+
+/* opciones */
+.cp-opc .cp-esc { display: flex; align-items: center; gap: .6em; margin: .5em 0; }
+.cp-opc .cp-esc > span { font: 600 11px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gris); }
+.cp-opc .cp-esc .seg > button { font-size: var(--ui-fs-s, 12px); }
+.cp-opc .pastillas + .cp-esc { margin-top: .55em; }
+.cp-opc .an-campo + .pastillas { margin-top: .1em; }
+.cp-opc .cp-cambiar { margin: .9em 0 0; }
+.cp-pie { margin: 0; line-height: 1.4; }
+
+/* móvil y pantallas táctiles: controles de 32 px como mínimo, leyenda compacta */
+@media (max-width: 860px) {
+  /* en el teléfono la gráfica manda: más alta que el 70 % de pantalla que da el armazón */
+  .ap-grafica:has(> .cp-graf) { height: max(440px, 75vh); height: max(440px, 75svh); }
+  .cp-graf { padding: 6px 8px 0; }
+  .cp-graf .an-mandos { margin: 0 -8px; padding-left: 8px; padding-right: 8px; }
+  .cp-ley { gap: .05em .75em; font-size: 11.5px; }
+  .cp-cuenta { min-height: 2.7em; font-size: 11.5px; }
+  .cp-mandos { padding-top: 6px; padding-bottom: 6px; }
+  .cp-mandos .extremo { font-size: 11px; }
+}
+@media (max-width: 640px), (pointer: coarse) {
+  .cp-mandos .paso, .cp-mandos .play { height: 32px; }
+  .cp-opc .an-campo select, .cp-opc .an-buscar input { min-height: 36px; }
+  .cp-opc .cp-esc .seg > button { min-height: 32px; }
+  .cp-opc .an-sug button { min-height: 36px; }
+  .cp-opc .an-fila { min-height: 32px; }
+}
+@media (max-width: 420px) {
+  .cp-mandos { gap: .35em; }
+  .cp-tiempo { margin-left: 0; gap: .35em; }
+}
