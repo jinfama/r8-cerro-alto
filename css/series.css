@@ -369,13 +369,13 @@ table.vs-tabla tr.agr td { background: #faf8f3; }
   .vs .vs-cuerpo { display: flex; flex-direction: column; }
   .vs-temas { order: 0; flex-direction: row; overflow-x: auto; scrollbar-width: none; }
   .vs-temas-grupo, .vs-temas-nota, .vs-tema-des { display: none; }
-  .vs-tema { flex: 0 0 auto; grid-template-columns: 28px auto; min-height: 50px; padding: 8px 14px; border-bottom: 0; border-right: 1px solid #262626; }
+  .vs-tema { flex: 0 0 auto; grid-template-columns: 24px auto; min-height: 40px; padding: 5px 12px; border-bottom: 0; border-right: 1px solid #262626; }
   .vs-tema[aria-pressed="true"] { box-shadow: inset 0 -4px 0 var(--naranja); }
   .vs-tema-ico { grid-row: auto; }
-  .vs-tema-tit { font-size: 15px; white-space: nowrap; }
+  .vs-tema-tit { font-size: 14px; white-space: nowrap; }
   /* el buscador queda a la vista bajo los temas; su panel se despliega debajo y se pliega al elegir */
-  .vs-bx { order: 1; padding: 10px 12px; }
-  .vs-bx-caja input { font-size: 16px; min-height: 44px; }
+  .vs-bx { order: 1; padding: 6px 10px; }
+  .vs-bx-caja input { font-size: 16px; min-height: 40px; }
   .vs-bx-cat { min-width: 48px; }
   .vs-bx-panel { order: 2; max-height: 72vh; border-bottom: 2px solid var(--tinta); }
   .vs-bx-comp { opacity: 1; min-height: 36px; }
@@ -384,21 +384,30 @@ table.vs-tabla tr.agr td { background: #faf8f3; }
   .vs-bx-hoja { grid-template-columns: 1.4em minmax(0, 1fr) auto; }
   .vs-bx-rama > summary { min-height: 44px; }
   .vs-opc-boton { order: 3; display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; border: 0;
-    border-bottom: 2px solid var(--tinta); background: var(--papel); padding: 12px 16px; min-height: 48px; font: 700 15px/1 var(--display); }
+    border-bottom: 2px solid var(--tinta); background: var(--papel); padding: 8px 14px; min-height: 42px; font: 700 15px/1 var(--display);
+    position: sticky; top: 0; z-index: 30; } /* siempre a mano al bajar a la gráfica */
   .vs-opc-boton small { font: 400 12px var(--sans); color: var(--gris); margin-left: auto; }
   .vs-opc-boton i { width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 7px solid currentColor; }
   .vs .vs-cuerpo.opc-abierta .vs-opc-boton i { transform: rotate(180deg); }
   .vs-opc { display: contents; }
   .vs-pasos { order: 4; display: none; border-bottom: 2px solid var(--tinta); background: #fff; overflow: visible; }
-  .vs-cuerpo.opc-abierta .vs-pasos { display: block; }
+  /* las opciones, en una hoja que sube desde abajo y deja la gráfica detrás (Juan, 6-dic-2026: «cuando abra opciones en el
+     móvil, como una especie de pantalla flotante … que se priorice ver el mapa») */
+  .vs-cuerpo.opc-abierta .vs-pasos { display: block; position: fixed; left: 0; right: 0; bottom: 0; max-height: 82vh; overflow-y: auto;
+    z-index: 70; border-top: 3px solid var(--tinta); box-shadow: 0 -10px 30px rgba(0, 0, 0, .28); overscroll-behavior: contain; padding-bottom: 60px; }
+  .vs-cuerpo.opc-abierta::after { content: ''; position: fixed; inset: 0; background: rgba(17, 17, 17, .4); z-index: 69; }
+  .vs-cuerpo.opc-abierta .vs-hoja-ok { display: block; }
+  body.hoja-abierta { overflow: hidden; }
   .vs-centro { order: 5; padding: 10px 12px 12px; }
   .vs-graf { flex: none; height: min(72vh, 560px); }
   .vs-opc-pie { order: 6; margin: 0 12px 16px; border: 2px solid var(--tinta); padding-top: 26px; } /* el «?» de arriba no pisa los botones */
   .vs-pie-bt .boton { min-height: 44px; }
-  .vs-titulo { font-size: 23px; }
+  .vs-titulo { font-size: 19px; }
+  .vs-sub { font-size: 11.5px; margin-top: 2px; }
+  .vs-esc::before { display: none; } /* «escala» se cortaba junto a log | lineal; los dos botones se explican solos */
   .vs-vistas { width: 100%; justify-content: flex-start; }
   .vs-tabs { width: 100%; }
-  .vs-tabs > button { flex: 1 0 auto; min-height: 44px; }
+  .vs-tabs > button { flex: 1 0 auto; min-height: 36px; }
   .vs-mandos { flex-wrap: wrap; gap: 6px 10px; padding: 8px 10px 4px; }
   .vs-mandos .boton { min-width: 48px; min-height: 44px; }
   .vs-rango { margin-left: auto; }
@@ -406,7 +415,7 @@ table.vs-tabla tr.agr td { background: #faf8f3; }
   .vs-asa { width: 16px; height: 40px; }
   .vs-bola { width: 24px; height: 24px; }
   .vs-mapa-caja { position: static; display: flex; flex-direction: column; height: 100%; }
-  .vs-hist { width: auto; border-left: 0; border-top: 1px solid var(--linea); padding: 6px 0 0; max-height: 30%; }
+  .vs-hist { width: auto; border-left: 0; border-top: 1px solid var(--linea); padding: 6px 0 0; flex: 1 1 0; min-height: 0; max-height: none; }
 }
 @media (max-width: 860px), (pointer: coarse) {
   .vs-past button, .vs-atajos button { min-height: 44px; }
@@ -415,3 +424,14 @@ table.vs-tabla tr.agr td { background: #faf8f3; }
   .vs-q { width: 28px; height: 28px; font-size: 13px; }
   .vs-forma { min-height: 52px; }
 }
+
+/* botón que cierra la hoja de opciones en el móvil (abajo, al alcance del pulgar) */
+.vs-hoja-ok { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 71; min-height: 52px; border: 0; border-top: 2px solid var(--tinta);
+  background: var(--tinta); color: #fff; font: 700 15px/1 var(--sans); cursor: pointer; }
+
+/* cuentas MFA: aviso de otra base bajo el título y pestaña con borde de trazos (Juan, 6-dic-2026) */
+.vs-mfa-nota { margin: 6px 0 0; padding: 6px 10px; border-left: 4px solid #7a6a55; background: #f4efe6; font-size: 12.5px; line-height: 1.4; max-width: 70em; }
+.vs-mfa-nota a { color: var(--acento-hondo, #b4460a); }
+.vs-tema[data-tema="mfa"] { outline: 1.5px dashed #b9a17f; outline-offset: -5px; }
+.vs-mfa-corto { display: none; }
+@media (max-width: 860px) { .vs-mfa-corto { display: inline; } .vs-mfa-largo { display: none; } .vs-mfa-nota { font-size: 12px; padding: 5px 8px; } }

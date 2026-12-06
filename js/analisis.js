@@ -18,6 +18,8 @@ const MODULOS = [
   ['extractivismo', 'Focos y países extractivistas', 'criterios de Gudynas y otros: volumen, destino exportador y procesado', 'Extractivismo'],
   ['criticos', 'Materiales críticos', 'qué es crítico, según quién, y siglo y medio de concentración del suministro', 'Materiales críticos'],
   ['desacoplamiento', 'Desacoplamiento', 'extracción y consumo frente al PIB: intensidad, clases de Tapio y periodos', 'Economía'],
+  // Juan, 6-dic-2026: «lo de la comparativa, en modo como teníamos Gapminder, eso yo creo que lo metería en análisis»
+  ['comparar', 'Comparar países', 'burbujas en el tiempo, como Gapminder: dos indicadores y la población', 'Comparar'],
   ['conflictos', 'Conflictos ambientales', 'propuesta: series históricas de conflictos (EJAtlas y otras), estudio aparte', 'Pendiente'],
 ];
 // Las fronteras de la mercancía viven en el estudio de cada producto (Juan, 6-dic: «cuando se pincha en cada producto,
@@ -25,12 +27,11 @@ const MODULOS = [
 if (param('a') === 'fronteras') location.replace('producto.html?p=copper&v=fronteras');
 const menu = document.getElementById('menu');
 const actual = param('a', 'extractivismo');
-let grupo = '';
-menu.innerHTML = MODULOS.map(([id, t, r, g]) => {
-  const cab = g !== grupo ? `<div class="grupo">${g}</div>` : '';
-  grupo = g;
-  return `${cab}<a href="analisis.html?a=${id}" class="${id === actual ? 'activo' : ''}"><b>${t}</b><span>${r}</span></a>`;
-}).join('');
+// sin rótulos de grupo: repetían el nombre del análisis (Juan, 6-dic-2026: «ponen minerales críticos, eso lo repites … más
+// pequeño y que no haya esas reiteraciones»); la frase de cada uno se ve en el escritorio y, en el móvil, al pasar el dedo
+menu.innerHTML = MODULOS.map(([id, t, r]) =>
+  `<a href="analisis.html?a=${id}" class="${id === actual ? 'activo' : ''}" title="${r}"><b>${t}</b><span>${r}</span></a>`).join('');
+if (window.matchMedia('(max-width: 860px)').matches) menu.querySelector('.activo')?.scrollIntoView({ block: 'nearest', inline: 'center' });
 
 const ctx = {
   grafica: document.getElementById('grafica'), opciones: document.getElementById('opciones'),

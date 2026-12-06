@@ -1268,11 +1268,20 @@ function vistaMapa(W, H) {
   // miembros de hoy de una entidad histórica con cifra ese año (solo para decirlo; la cifra no se reparte)
   const parteDe = new Map();
   datos.forEach((d) => { const t = I.terr.get(d.id); if (t && t.tipo !== 'pais') (t.miembros || []).forEach((m) => { if (!porI.has(m)) parteDe.set(m, d); }); });
+  // móvil: la caja mide lo que el mapa (2:1), su leyenda y la lista de lo que no tiene mapa, sin hueco encima ni leyenda
+  // que pise la lista (Juan, 6-dic-2026: «hay solapamiento abajo … hay que priorizar que el mapa se vea bien»)
+  let altoLienzo = 0;
+  if (ESTRECHA.matches) {
+    altoLienzo = Math.round((W - 4) / 2.05) + Math.round(FS.ley * 6.2);
+    const alto = altoLienzo + (hist.length ? 150 : 0);
+    if (Math.abs(alto - H) > 2) { G.parentElement.style.height = (alto + 14) + 'px'; H = alto; } // #grafico va dentro, a 8 + 6 px
+  }
   // la lista de lo que no tiene mapa va al lado si la caja es apaisada; si no, debajo, en columnas (el mapa gana alto)
   const sobra = H - Math.round(W / 2.05) - FS.ley * 4;
   const abajo = hist.length && !ESTRECHA.matches && sobra >= FS.ley * 5;
   G.innerHTML = `<div class="vs-mapa-caja${hist.length ? (abajo ? ' hist-abajo' : ' con-hist') : ''}"><div class="vs-mapa-lienzo"></div>${hist.length ? '<div class="vs-hist"></div>' : ''}</div>`;
   const lienzo = G.querySelector('.vs-mapa-lienzo');
+  if (altoLienzo) { lienzo.style.flex = 'none'; lienzo.style.height = altoLienzo + 'px'; }
   if (hist.length) {
     const hc = G.querySelector('.vs-hist');
     if (abajo) hc.style.maxHeight = Math.round(sobra) + 'px';
@@ -1311,7 +1320,10 @@ function vistaMapa(W, H) {
   if (E.marcar && bolas) ley.push({ tipo: 'caja', fill: '#fff', txt: 'círculo blanco: estimada por la base' });
   let fx = 0, fila = 0;
   ley.forEach((it) => {
-    const w = (it.tipo === 'grad' ? it.w + 6 : it.tipo === 'caja' ? cs + 5 : 0) + anchoTexto(it.txt, fe, 'mono', 500);
+    // en pantalla estrecha, lo que va tras « · » (cómo se colorea) se quita si no cabe en una línea
+    const ancho = () => (it.tipo === 'grad' ? it.w + 6 : it.tipo === 'caja' ? cs + 5 : 0) + anchoTexto(it.txt, fe, 'mono', 500);
+    if (ancho() > Wm - 8 && it.txt.includes(' · ')) it.txt = it.txt.slice(0, it.txt.indexOf(' · '));
+    const w = ancho();
     if (fx > 0 && fx + w > Wm - 8) { fila++; fx = 0; }
     it.x = fx; it.fila = fila; fx += w + sep;
   });
@@ -1457,8 +1469,10 @@ const temasEl = document.getElementById('temas');
 function pintarTemas() {
   const tile = (t) => `<button type="button" class="vs-tema" data-tema="${t.k}" aria-pressed="${t.k === E.tema}" style="--tono:${t.ico}" title="${esc(t.t)}: ${esc(t.d)}">
     <span class="vs-tema-ico">${ICONO[t.k]}</span><span class="vs-tema-tit">${esc(t.t)}</span><small class="vs-tema-des">${esc(t.d)}</small></button>`;
+  // las cuentas MFA, aparte: otra base con su propio método (Juan, 6-dic-2026: «que el MFA aparezca como algo más
+  // diferenciado en serie … que tiene una metodología propia y que se explique»); «Comparar» pasó a Análisis
   temasEl.innerHTML = `<div class="vs-temas-grupo">las cuatro familias</div>${TEMAS.slice(0, 4).map(tile).join('')}
-    <div class="vs-temas-grupo">otras miradas</div>${TEMAS.slice(4).map(tile).join('')}
+    <div class="vs-temas-grupo">otra base: cuentas de materiales</div>${TEMAS.filter((t) => t.k === 'mfa').map(tile).join('')}
     <p class="vs-temas-nota">Cada cifra sale de su base, sin cambios. El visor solo suma territorios, resta flujos y divide, y lo dice. <a href="metodo.html">Cómo se hizo</a>.</p>`;
   // en el teléfono, la fila de temas se desliza hasta el elegido
   if (window.matchMedia('(max-width: 860px)').matches) {
@@ -1520,8 +1534,19 @@ const opcBoton = document.createElement('button');
 opcBoton.type = 'button'; opcBoton.className = 'vs-opc-boton';
 opcBoton.setAttribute('aria-controls', 'pasos'); opcBoton.setAttribute('aria-expanded', 'false');
 cuerpo.insertBefore(opcBoton, opc);
-function abrirPanel(si) { cuerpo.classList.toggle('opc-abierta', si); opcBoton.setAttribute('aria-expanded', String(si)); }
+// en el móvil las opciones salen en una hoja que sube desde abajo; «Ver la gráfica» (o tocar fuera) la cierra y lleva a la
+// gráfica (Juan, 6-dic-2026: «cuando abra opciones en el móvil … pantalla flotante … que se priorice ver el mapa»)
+const hojaOk = document.createElement('button');
+hojaOk.type = 'button'; hojaOk.className = 'vs-hoja-ok'; hojaOk.textContent = 'Ver la gráfica';
+cuerpo.appendChild(hojaOk);
+function abrirPanel(si) {
+  cuerpo.classList.toggle('opc-abierta', si); opcBoton.setAttribute('aria-expanded', String(si));
+  document.body.classList.toggle('hoja-abierta', si && ESTRECHA.matches);
+  if (!si && ESTRECHA.matches) document.querySelector('.vs-centro')?.scrollIntoView({ block: 'start' });
+}
 opcBoton.addEventListener('click', () => abrirPanel(!cuerpo.classList.contains('opc-abierta')));
+hojaOk.addEventListener('click', () => abrirPanel(false));
+cuerpo.addEventListener('click', (e) => { if (e.target === cuerpo && ESTRECHA.matches && cuerpo.classList.contains('opc-abierta')) abrirPanel(false); });
 const PASOS_DEF = { ind: true, flujo: true, ter: true, pres: true };
 // cabecera de cada paso: el botón que lo abre o lo pliega (número y título), el «?» de su ayuda flotante (Juan, 6-dic-2026:
 // las explicaciones «siempre en flotante»), el resumen de lo elegido y la flecha; pulsar en cualquier parte, salvo el «?», pliega
@@ -1788,7 +1813,8 @@ function hojaBx(p, rotulo, toks = [], por = []) {
     ? `<button type="button" class="vs-bx-marca" data-bx-marca="${esc(pid)}" aria-pressed="${on}" title="${on ? 'Quitar de lo marcado' : 'Añadir a lo marcado'}" aria-label="${on ? 'Quitar' : 'Añadir'}: ${esc(nomP(pid))}"></button>`
     : `<i class="vs-bx-punto" style="background:${tonoFam(tm)}" title="${esc(TEMA(tm).t)}"></i>`;
   const meta = [p.agregado_visor ? p.detalle : '', `${p.unidad} · ${p.base_fisica}`, aniosP(p), flujosP(p)].filter(Boolean).join(' · ');
-  const comp = E.tema !== 'comparar' && tm !== 'mfa' ? `<button type="button" class="vs-bx-comp" data-bx-comp="${esc(pid)}" title="Llevar a «Comparar» junto con lo que se ve">⇄</button>` : '';
+  // «⇄ Comparar» se fue a Análisis (Juan, 6-dic-2026: «lo de la comparativa … lo metería en análisis»)
+  const comp = '';
   const ver = E.tema === 'comparar' && mio ? (on ? 'Quitar de la comparación' : 'Añadir a la comparación') : tm === E.tema ? 'Ver solo este producto' : `Ir a ${TEMA(tm).t.toLowerCase()} y ver este producto`;
   return `<div class="vs-bx-hoja${on ? ' on' : ''}${p.agregado_visor ? ' suma' : ''}" role="option" aria-selected="false" data-pid="${esc(pid)}">${marca}<button type="button" class="vs-bx-ver" data-bx-ver="${esc(pid)}" title="${esc(ver)}"><b>${p.agregado_visor ? '<span class="vs-bx-suma" title="suma">Σ</span>' : ''}${resaltar(rotulo, toks)}</b>${porQue}<small>${esc(meta)}</small></button>${comp}</div>`;
 }
@@ -1855,7 +1881,7 @@ function pintarBuscador() {
     cab = r.n ? `<b>${r.n} ${r.n === 1 ? 'producto' : 'productos'}</b><span>para «${esc(q.trim())}»${r.porComun ? ' (por su nombre en inglés o un sinónimo)' : ''}, por familia y categoría</span>` : '<b>Sin resultados</b>';
     cuerpo = r.html;
   }
-  const accion = E.tema === 'comparar' ? 'pulsar: añadir o quitar' : 'nombre: ver · casilla: añadir · ⇄: comparar';
+  const accion = E.tema === 'comparar' ? 'pulsar: añadir o quitar' : 'nombre: ver · casilla: añadir';
   bxPanel.innerHTML = `<div class="vs-bx-cab">${cab}<button type="button" class="vs-bx-x" data-bx-cerrar="1" aria-label="Cerrar el buscador">×</button></div>
     <div class="vs-bx-lista" id="bx-lista" role="listbox" aria-label="Productos">${cuerpo}</div>
     <p class="vs-bx-pie">${accion} · ↑↓ Intro · Esc</p>`;
@@ -2004,7 +2030,7 @@ const AYUDA = {
   bx: () => `<h4>Buscador de productos</h4>
     <p>Busca entre los ${I.productos.length} productos de las tres bases (cultivos y su comercio, minerales etapa a etapa, combustibles fósiles) y las cuatro familias de las cuentas del IRP. Sin acentos, en español o en inglés (el nombre FAOSTAT de cada cultivo, el de cada material) y con palabras de uso: salitre, caliche, coltán, hulla…</p>
     <p>Con la caja vacía, <b>categorías</b> abre el árbol: familia → categoría (con su suma delante, Σ) → material → etapa. Cada producto dice su unidad, su base física, sus años y sus flujos.</p>
-    <p>El <b>nombre</b> lleva a su tema y enseña solo ese producto; la <b>casilla</b> lo añade a lo marcado; <b>⇄</b> lo lleva a «Comparar» con lo que se ve. Teclado: ↑ ↓, Intro, Mayús + Intro (añadir), Esc.</p>
+    <p>El <b>nombre</b> lleva a su tema y enseña solo ese producto; la <b>casilla</b> lo añade a lo marcado. Para comparar países con burbujas en el tiempo, <a href="analisis.html?a=comparar">Análisis · Comparar países</a>. Teclado: ↑ ↓, Intro, Mayús + Intro (añadir), Esc.</p>
     <p class="vs-pop-ej">Prueba: ${EJEMPLOS.map((x) => `<button type="button" data-bx-ej="${esc(x)}">${esc(x)}</button>`).join(' ')}</p>`,
   ind: () => (E.tema === 'mfa'
     ? `<h4>① Indicador · cuentas MFA</h4>
@@ -2124,6 +2150,8 @@ const unir = (l) => l.map((s, i) => (i && !/^.[A-ZÁÉÍÓÚ]/.test(s) ? s[0].to
 function pintarCabecera() {
   const T = TEMA(E.tema);
   document.getElementById('vs-ante').textContent = E.tema === 'mfa' ? `${T.t} · Panel Internacional de Recursos (ONU)` : T.t;
+  const nm = document.getElementById('vs-mfa-nota');
+  if (nm) nm.hidden = E.tema !== 'mfa';
   const pcTxt = E.medida === 'pc' ? ' por habitante' : '';
   document.getElementById('vs-titulo').innerHTML = `<b>${esc(tituloProd())}</b> · ${esc(nombreFlujo(E.flujo))}${pcTxt}`;
   const ps = prodsFlujo();
@@ -2266,6 +2294,7 @@ function dibujar() {
   FS = medirLetra();
   CSV = []; NOTAS = []; LEY = [];
   G.innerHTML = '';
+  if (!(E.vista === 'mapa' && ESTRECHA.matches)) G.parentElement.style.height = '';
   const W = G.clientWidth, H = G.clientHeight;
   if (W < 50 || H < 50) return;
   if (E.vista === 'evolucion') { DIBUJADO = plan(); vistaEvolucion(W, H, DIBUJADO); }

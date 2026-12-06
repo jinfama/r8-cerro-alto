@@ -470,17 +470,21 @@ export async function montar(ctx) {
   function leyendaMapa() {
     const fams = FAM_ORD.filter((f) => E.fams.has(f) && (E.nivel !== 'familias' || f === 'biomasa' || f === 'fosiles'));
     if (E.nivel === 'paises') {
-      elLey.innerHTML = `<span class="it">país extractivo: cumple ${E.regla === 1 ? 'uno' : E.regla === 2 ? 'dos' : 'los tres'} de tres criterios</span>
+      elLey.innerHTML = `<span class="it">criterios que cumple</span>
         ${RAMPA_PAIS.map((c, i) => `<span class="it"><i class="sw" style="background:${c}"></i>${i + 1}</span>`).join('')}
-        <span class="it">fichas: sus focos y, si exporta la mayor parte de lo que usa, su familia</span>
-        <span class="it"><i class="sw hist"></i>entidad histórica</span>`;
+        <span class="it"><i class="sw hist"></i>histórica</span>`;
+      LEY_LARGA = `<li>País extractivo: cumple ${E.regla === 1 ? 'uno' : E.regla === 2 ? 'dos' : 'los tres'} de los tres criterios; el tono dice cuántos cumple.</li>
+        <li>Las fichas son sus focos y, si exporta la mayor parte de lo que usa, su familia.</li>
+        <li>Recuadro de trazos: entidad histórica, dibujada sobre su país de hoy sin repartir su cifra.</li>`;
       return;
     }
     elLey.innerHTML = `${fams.map((f) => `<span class="it"><i class="sw c" style="background:${FAM[f]}"></i>${FAM_CORTO[f]}</span>`).join('')}
-      <span class="it">${E.nivel === 'familias' ? (E.modo === 'umbral' ? 'cada ficha, una familia con cuota y destino exportador' : `cada ficha, una familia en grado ${E.gmin} o más`)
-        : E.modo === 'umbral' ? 'cada ficha, un recurso que cumple las tres condiciones' : `cada ficha, un recurso en grado ${E.gmin} o más`}</span>
-      ${E.est ? '<span class="it"><i class="sw rayado c"></i>sobre todo estimado por la base</span>' : ''}
-      <span class="it"><i class="sw hist"></i>entidad histórica, en su país de hoy</span>`;
+      ${E.est ? '<span class="it"><i class="sw rayado c"></i>estimado</span>' : ''}
+      <span class="it"><i class="sw hist"></i>histórica</span>`;
+    LEY_LARGA = `<li>${E.nivel === 'familias' ? (E.modo === 'umbral' ? 'Cada ficha, una familia con cuota y destino exportador.' : `Cada ficha, una familia en grado ${E.gmin} o más.`)
+        : E.modo === 'umbral' ? 'Cada ficha, un recurso que cumple las tres condiciones.' : `Cada ficha, un recurso en grado ${E.gmin} o más.`} El color dice su familia.</li>
+      ${E.est ? '<li>Rayado: la base estimó la mayor parte de esas cifras.</li>' : ''}
+      <li>Recuadro de trazos: entidad histórica, dibujada sobre su país de hoy sin repartir su cifra.</li>`;
   }
   function pintarMapa() {
     elPag.innerHTML = ''; elCab.classList.remove('con-pag');
@@ -2000,6 +2004,14 @@ export async function montar(ctx) {
         <p class="ref">Documento de trabajo «Sin transición material» (equipo de Juan Infante-Amate, en preparación, 2026): umbrales de volumen, agricultura a granel, balance de masas y episodios.</p></section>
     </div>`;
   }
+  // lo que antes iba en letra pequeña bajo el título y en la leyenda larga, en una ventana (Juan, 6-dic-2026: «todo ese
+  // texto chico, tanto en la web como en el móvil, que intente minimizarse … ventanas flotantes»)
+  let LEY_LARGA = '';
+  function ventanaResumen() {
+    const res = ctx.titulo.querySelector('.xv-res')?.textContent || '';
+    abrirVentana(esc(H1[E.vista]()), `${res ? `<p>${esc(res)}</p>` : ''}${E.vista === 'mapa' && LEY_LARGA ? `<h3>Cómo se lee el mapa</h3><ul>${LEY_LARGA}</ul>` : ''}
+      <p class="nota">Los criterios de cada nivel, en el botón «Criterios».</p>`);
+  }
   function ventanaCriterios() {
     const nom = NIVELES.find(([k]) => k === E.nivel)[1];
     abrirVentana(`Criterios · ${nom}`, htmlCriterios(E.nivel), true);
@@ -2031,10 +2043,11 @@ export async function montar(ctx) {
     const modo = E.nivel === 'paises' ? 'categoría de país' : E.modo === 'umbral' ? 'tres condiciones de Gudynas' : 'grados a la manera de Kröger';
     ctx.titulo.innerHTML = `<div class="xv-niv"><div class="seg xv-niv-seg" role="group" aria-label="Nivel">${NIVELES.map(([k, t, u]) => `<button type="button" data-nivel="${k}" aria-pressed="${k === E.nivel}">${t}<small>${u}</small></button>`).join('')}</div>
       <button type="button" class="btn xv-critbtn" data-crit="1" title="Criterios de este nivel">Criterios</button><span class="xv-modo">${modo}</span></div>
-      <h1 class="xv-h1">${esc(H1[E.vista]())}</h1><p class="xv-res"></p>`;
+      <div class="xv-h1-fila"><h1 class="xv-h1">${esc(H1[E.vista]())}</h1><button type="button" class="ayuda-btn xv-resbtn" data-res="1" aria-label="Qué se ve" title="Qué se ve y cómo se lee">?</button></div><p class="xv-res" hidden></p>`;
   }
   ctx.titulo.addEventListener('click', (ev) => {
     if (ev.target.closest('[data-crit]')) { ventanaCriterios(); return; }
+    if (ev.target.closest('[data-res]')) { ventanaResumen(); return; }
     const b = ev.target.closest('[data-nivel]');
     if (b && b.dataset.nivel !== E.nivel) aplicar('nivel', b.dataset.nivel, b);
   });
@@ -2269,6 +2282,7 @@ export async function montar(ctx) {
   }
   ctx.opciones.addEventListener('click', (ev) => {
     if (ev.target.closest('[data-crit]')) { ventanaCriterios(); return; }
+    if (ev.target.closest('[data-res]')) { ventanaResumen(); return; }
     const i = ev.target.closest('[data-info]');
     if (i) { if (i.dataset.info === 'regla') ventanaCriterios(); else ventana(i.dataset.info); return; }
     const b = ev.target.closest('button[data-k]'); if (b) aplicar(b.dataset.k, b.dataset.v, b);

@@ -259,3 +259,10 @@ dialog.xv-ventana::backdrop { background: rgba(7, 9, 11, .45); }
   .xv-modo { display: none; }
   .ap-titulo h1.xv-h1 { white-space: normal; }
 }
+
+/* título con su «?»: el resumen y la leyenda larga, en ventana flotante (Juan, 6-dic-2026) */
+.xv-h1-fila { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.xv-h1-fila .xv-h1 { min-width: 0; }
+.xv-resbtn { flex: none; margin-top: 7px; }
+.xv-ventana ul { margin: 6px 0 10px; padding-left: 18px; }
+.xv-ventana li { margin: 3px 0; }
