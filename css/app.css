@@ -40,6 +40,25 @@ body.app > .cab { position: relative; flex: none; }
   .ap-menu a b, .ap-menu button b { font-size: 15px; white-space: nowrap; }
   .ap-menu a span, .ap-menu button span, .ap-menu .grupo { display: none; }
   .ap-menu .activo { box-shadow: inset 0 -4px 0 var(--naranja); }
-  .ap-grafica { height: 70vh; flex: none; }
-  .ap-opciones { border-left: 0; border-top: 1px solid var(--linea); }
+  .ap-grafica { height: max(380px, calc(100svh - 150px)); flex: none; }
+  /* opciones en hoja flotante; se abre con el botón «Opciones», que se queda arriba al bajar */
+  .ap-opciones { display: none; border-left: 0; }
+  body.ap-opc-abierta .ap-opciones { display: block; position: fixed; left: 0; right: 0; bottom: 0; max-height: 82vh; z-index: 70;
+    overflow-y: auto; overscroll-behavior: contain; border-top: 3px solid var(--tinta); box-shadow: 0 -10px 30px rgba(0, 0, 0, .28); padding-bottom: 70px; }
+  body.ap-opc-abierta { overflow: hidden; }
+  body.ap-opc-abierta .ap-velo, body.ap-opc-abierta .ap-hoja-ok { display: block; }
+  body .ap-opc-boton { display: flex; position: sticky; top: 0; z-index: 30; align-items: center; justify-content: space-between; width: 100%;
+    min-height: 42px; padding: 8px 14px; border: var(--ui-borde, 1.5px) solid var(--tinta); background: #fff; font: 700 15px/1 var(--display); cursor: pointer; }
+  .ap-opc-boton i { width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 7px solid currentColor; }
+  body.ap-opc-abierta .ap-opc-boton i { transform: rotate(180deg); }
+  .ap-menu a b .ap-ico { display: inline-block; }
 }
+
+/* pictogramas de las pestañas de análisis: solo en el móvil */
+.ap-ico { display: none; width: 16px; height: 16px; margin-right: 7px; vertical-align: -2px; color: var(--naranja); }
+.ap-menu .activo .ap-ico { color: #fff; }
+/* hoja de opciones del móvil: velo y botón de cerrar (fuera del móvil, nunca se ven) */
+.ap-opc-boton, .ap-velo, .ap-hoja-ok { display: none; }
+.ap-velo { position: fixed; inset: 0; background: rgba(17, 17, 17, .4); z-index: 69; }
+.ap-hoja-ok { position: fixed; left: 0; right: 0; bottom: 0; z-index: 71; min-height: 52px; border: 0; border-top: 2px solid var(--tinta);
+  background: var(--tinta); color: #fff; font: 700 15px/1 var(--sans); cursor: pointer; }
