@@ -14,6 +14,7 @@
   font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
 .cp-graf svg .rotulo.fuerte { font-weight: 600; }
 .cp-graf svg .etq-pais { font-weight: 700; }
+.cp-graf svg .cp-aj-txt { font-size: calc(var(--fs-eje) * .95); font-weight: 600; fill: var(--tinta); }
 .cp-graf svg .cp-ini { font: 500 calc(var(--fs-eje) * .85) var(--mono); fill: var(--gris); paint-order: stroke; stroke: #fff; stroke-width: 3px;
   stroke-linejoin: round; pointer-events: none; }
 
@@ -53,8 +54,7 @@
 
 /* móvil y pantallas táctiles: controles de 32 px como mínimo, leyenda compacta */
 @media (max-width: 860px) {
-  /* en el teléfono la gráfica manda: más alta que el 70 % de pantalla que da el armazón */
-  .ap-grafica:has(> .cp-graf) { height: max(440px, 75vh); height: max(440px, 75svh); }
+  /* el alto de la gráfica en el teléfono lo pone el armazón (css/app.css: pantalla completa, opciones en hoja flotante) */
   .cp-graf { padding: 6px 8px 0; }
   .cp-graf .an-mandos { margin: 0 -8px; padding-left: 8px; padding-right: 8px; }
   .cp-ley { gap: .05em .75em; font-size: 11.5px; }

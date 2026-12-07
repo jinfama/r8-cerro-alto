@@ -1,15 +1,20 @@
 // «Las venas abiertas»: motor 3D de la portada de VETA, con tres estéticas (temas) para elegir.
-// Dibuja un organismo: bajo el suelo, raíces (una por exportador neto) entre estratos de tierra que se deshacen en los
-// bordes; sobre el suelo, ramas (una por importador neto); en medio, un tronco y un corazón. Solo dibuja: las cifras le
-// llegan ya calculadas por la portada. Lo único que hace con ellas es convertirlas en grosor: el ÁREA de la sección de
-// cada vena es proporcional a su cifra (radio ∝ √cifra), y el tronco suma las raíces por debajo del suelo y las ramas por
-// encima. Las gotas corren a velocidad fija y su densidad por unidad de longitud es proporcional a la cifra.
-// Lo demás (forma, longitud, profundidad, curva, latido, estratos, suelo, sombreado) es decorado.
+// Dibuja un organismo industrial: bajo el suelo, raíces de sangre (una por exportador neto) entre estratos de tierra;
+// sobre el suelo, tuberías (una por importador neto) que bajan a alimentar una fábrica; en medio, un corazón bajo tierra
+// y un tronco que sale por una boca de pozo y sube como columna de acero. Solo dibuja: las cifras le llegan ya
+// calculadas por la portada. Lo único que hace con ellas es convertirlas en grosor: el ÁREA de la sección de cada vena es
+// proporcional a su cifra (radio ∝ √cifra), y el tronco suma las raíces por debajo del suelo y las tuberías por encima.
+// Las gotas corren a velocidad fija y su densidad por unidad de longitud es proporcional a la cifra.
+// Lo demás es decorado: forma, longitud, profundidad, curva, codos, bridas, el pulso y los nudos de las raíces (unos
+// pocos por ciento del radio, alrededor de la cifra), sus puntas afiladas y raicillas, el latido, la boca de pozo, las
+// fábricas y su humo (crecen con la tubería que las alimenta), los estratos, el suelo y el sombreado.
+// Juan, 7-dic-2026: «que parezcan más venas, el suelo que se marque más, que sea como una cosa más industrial de
+// extracción, y que arriba esté nutriendo algo … como una tubería más industrial, y que abajo sea como unas raíces de sangre».
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const MAXV = 512;             // venas como máximo (anchura de la textura de valores)
-const S = 44, RAD = 12;       // tramos a lo largo de cada vena y lados de su sección
+const S = 72, RAD = 12;       // tramos a lo largo de cada vena y lados de su sección (los codos piden tramos cortos)
 const Y_CORAZON = -0.55;      // el corazón, justo bajo el suelo
 const Y_COPA = 2.75;          // donde acaba el tronco
 const R_MAX = 0.62;           // radio del tronco en la cifra de referencia
@@ -24,18 +29,23 @@ const R_TIERRA = 7.0, P_TIERRA = 4.9;   // el corte de tierra (sin caja: se desh
 export const TEMAS = {
   // A sigue el sistema común de VETA: papel blanco hueso, tinta negra, raíces en rojo sangre (--sangre) y la copa en
   // el naranja de la casa (--naranja); validadas sobre #fbfaf6 (separación para daltonismo 20, contraste ≥ 3:1)
+// metal (boca de pozo), fab (fábricas: luz, media, sombra), humo, surcos (fuerza de la superficie labrada del suelo) y
+// trazoFab (contorno de tinta de las fábricas) y canto (borde del suelo) son decorado y no llevan dato.
   a: { nombre: 'Tinta y hueso', modo: 0, papel: '#fbfaf6', raiz: '#9e1b22', raizT: '#1d0405', raizC: '#f1c9c6',
-    rama: '#e8590c', ramaT: '#3d1402', ramaC: '#f7a46a', gotaR: '#2a0306', gotaM: '#4a1903',
-    estratos: ['#cfc9bf', '#ebe6dc', '#d9d4ca', '#f1ede5', '#cbc8c1', '#ddd8cf'], trama: '#111111', tramaF: 0.3,
-    lineas: 0.5, mezcla: 0.15, alfa: 0.9, lavado: '#e2ded5', lavadoA: 0.2, anillo: '#5d5d5d', puntaT: '#111111' },
+    rama: '#e8590c', ramaT: '#3d1402', ramaC: '#f7a46a', gotaR: '#2a0306', gotaM: '#fff1df',
+    estratos: ['#bfb7aa', '#ebe6dc', '#d9d4ca', '#f1ede5', '#cbc8c1', '#ddd8cf'], trama: '#111111', tramaF: 0.3,
+    lineas: 0.5, mezcla: 0.15, alfa: 0.9, lavado: '#d9d3c7', lavadoA: 0.34, anillo: '#4a4a4a', puntaT: '#111111',
+    metal: ['#d6d2ca', '#8f8b84', '#4b4844'], fab: ['#f4efe5', '#cbc3b4', '#8b8377'], humo: '#8f897f', surcos: 0.55, trazoFab: 0.75, canto: '#111111' },
   b: { nombre: 'Nocturno sobrio', modo: 1, papel: '#161b27', raiz: '#c4505a', raizT: '#2a0c10', raizC: '#f2c0bf',
-    rama: '#2fa5a2', ramaT: '#0a2524', ramaC: '#cdeee9', gotaR: '#3d0c12', gotaM: '#0b3432',
-    estratos: ['#272b37', '#333644', '#2b3242', '#383b49', '#293243', '#31313d'], trama: '#a3abbd', tramaF: 0.15,
-    lineas: 0.3, mezcla: 0.0, alfa: 0.95, lavado: '#2c3445', lavadoA: 0.32, anillo: '#7f879a', puntaT: '#0d1018' },
+    rama: '#2fa5a2', ramaT: '#0a2524', ramaC: '#cdeee9', gotaR: '#3d0c12', gotaM: '#e6fffb',
+    estratos: ['#3a3e4c', '#333644', '#2b3242', '#383b49', '#293243', '#31313d'], trama: '#a3abbd', tramaF: 0.15,
+    lineas: 0.3, mezcla: 0.0, alfa: 0.95, lavado: '#2c3445', lavadoA: 0.46, anillo: '#8d95a8', puntaT: '#0d1018',
+    metal: ['#aeb6c6', '#5f6878', '#2a303c'], fab: ['#4a5266', '#353c4d', '#222733'], humo: '#7f879a', surcos: 0.4, trazoFab: 0.35, canto: '#c9cfdb' },
   c: { nombre: 'Grabado contemporáneo', modo: 2, papel: '#f5f1e8', raiz: '#e2474e', raizT: '#4e0f14', raizC: '#ffd3cf',
-    rama: '#2f5aa8', ramaT: '#0c1b3d', ramaC: '#cddbf6', gotaR: '#6a0d14', gotaM: '#0b2059',
-    estratos: ['#f0c24d', '#f6dfa0', '#a9d6cc', '#f2d9c4', '#b8c7da', '#e8b48c'], trama: '#1d1d1b', tramaF: 0.22,
-    lineas: 0.0, mezcla: 0.28, alfa: 0.92, lavado: '#e8e0cf', lavadoA: 0.25, anillo: '#1d1d1b', puntaT: '#1d1d1b' },
+    rama: '#2f5aa8', ramaT: '#0c1b3d', ramaC: '#cddbf6', gotaR: '#6a0d14', gotaM: '#e6eeff',
+    estratos: ['#e0a93a', '#f6dfa0', '#a9d6cc', '#f2d9c4', '#b8c7da', '#e8b48c'], trama: '#1d1d1b', tramaF: 0.22,
+    lineas: 0.0, mezcla: 0.28, alfa: 0.92, lavado: '#e8dcc2', lavadoA: 0.36, anillo: '#1d1d1b', puntaT: '#1d1d1b',
+    metal: ['#d9dde6', '#8e9ab0', '#3c4a63'], fab: ['#f6dfa0', '#e8b48c', '#b07a5c'], humo: '#9a9384', surcos: 0.5, trazoFab: 0.8, canto: '#1d1d1b' },
 };
 
 function azar(str, sal = 0) {
@@ -51,16 +61,20 @@ const col = (h) => new THREE.Color(h);
 // y rayado longitudinal en la sombra más honda; las estimadas se apagan hacia el papel; las de una sola cifra, a trazos.
 const VS_VENA = /* glsl */`
 uniform sampler2D uVal;
-uniform float uMinR;
+uniform float uMinR, uTime;
 attribute vec3 aDir;
-attribute float aIdx, aU, aMix, aAng, aLado;
+attribute float aIdx, aU, aMix, aAng, aLado, aEsc;
 varying vec3 vN, vW;
 varying float vU, vAng, vEst, vUna, vHov, vK, vLado;
 void main() {
   int i = int(aIdx + 0.5);
   vec4 a = texelFetch(uVal, ivec2(i, 0), 0);
   vec4 b = texelFetch(uVal, ivec2(i + 1, 0), 0);
-  float r = mix(a.r, b.r, aMix);
+  // aEsc: punta afilada de la raíz y raicillas (decorado); en las raíces, nudos suaves y un pulso que sube hacia el
+  // corazón al ritmo del latido, de unos pocos por ciento del radio
+  float org = 1.0 - smoothstep(0.3, 0.7, aLado);
+  float pul = 1.0 + org * (0.05 * sin(aU * 4.3 + aIdx * 1.7) + 0.09 * pow(max(0.0, sin(aU * 1.7 - uTime * 5.4636)), 6.0));
+  float r = mix(a.r, b.r, aMix) * aEsc * pul;
   float rr = r > 0.0 ? max(r, uMinR) : 0.0;
   vK = r > 0.0 ? r / rr : 0.0;
   vec4 wp = modelMatrix * vec4(position + aDir * rr, 1.0);
@@ -85,15 +99,17 @@ void main() {
   vec3 V = normalize(cameraPosition - vW), N = normalize(vN);
   float fres = 1.0 - abs(dot(N, V));
   float luz = clamp(dot(N, uLuz) * 0.5 + 0.5, 0.0, 1.0);
+  float tubo = smoothstep(0.35, 0.65, vLado);                    // 0: vena de sangre · 1: tubería de acero
   vec3 relleno = mix(uRojo, uOro, vLado), tinta = mix(uRojoT, uOroT, vLado), claro = mix(uRojoC, uOroC, vLado);
   vec3 c;
   float borde;
   if (uModo < 0.5) {                       // grabado: rayado en la sombra y contorno en tinta
-    c = mix(mix(relleno, tinta, 0.26), mix(relleno, claro, 0.42), smoothstep(0.2, 0.95, luz));
+    c = mix(mix(relleno, tinta, 0.3 - 0.06 * tubo), mix(relleno, claro, 0.42), smoothstep(0.2, 0.95, luz));
     float sombra = 1.0 - luz;
-    float h1 = raya(vU * 16.0, clamp((sombra - 0.5) * 1.3, 0.0, 0.45));
-    float h2 = raya(vAng * 24.0, clamp((sombra - 0.74) * 1.5, 0.0, 0.4));
-    c = mix(c, tinta, max(h1 * 0.75, h2 * 0.6));
+    // a lo largo de la vena (fibras en la sangre, torneado en el acero); anillos solo en la sombra honda de la sangre
+    float h1 = raya(vAng * 24.0, clamp((sombra - 0.46) * 1.3, 0.0, 0.45));
+    float h2 = raya(vU * 16.0, clamp((sombra - 0.76) * 1.5, 0.0, 0.4)) * (1.0 - tubo);
+    c = mix(c, tinta, max(h1 * 0.72, h2 * 0.55));
     borde = smoothstep(0.62, 0.9, fres);
   } else if (uModo < 1.5) {                // mate: modelado suave, sin trazo
     c = mix(mix(relleno, tinta, 0.42), mix(relleno, claro, 0.28), smoothstep(0.05, 0.95, luz));
@@ -105,6 +121,19 @@ void main() {
     float rad = clamp((0.62 - luz) * 0.95, 0.0, 0.5);
     c = mix(c, tinta, (1.0 - smoothstep(rad - 0.07, rad + 0.07, d)) * 0.55);
     borde = smoothstep(0.8, 0.95, fres) * 0.8;
+  }
+  // brillo: húmedo y ancho en la sangre, estrecho y frío en el acero
+  vec3 Hm = normalize(uLuz + V);
+  float brillo = pow(max(dot(N, Hm), 0.0), mix(22.0, 64.0, tubo));
+  c = mix(c, mix(claro, vec3(1.0), 0.3 + 0.45 * tubo), brillo * mix(0.5, 0.75, tubo));
+  // bridas de la tubería cada 1,3 unidades: aro claro con canto de tinta y ocho pernos
+  if (tubo > 0.01) {
+    float d = abs(fract(vU / 1.3) - 0.5) * 1.3, aa = fwidth(vU) * 1.2;
+    float aro = 1.0 - smoothstep(0.05, 0.05 + aa, d);
+    float canto = (1.0 - smoothstep(0.085, 0.085 + aa, d)) - aro;
+    float perno = aro * (1.0 - smoothstep(0.12, 0.22, abs(fract(vAng * 8.0) - 0.5)));
+    c = mix(c, mix(claro, uPapel, 0.25), aro * tubo * 0.85);
+    c = mix(c, tinta, max(canto * 0.9, perno * 0.75) * tubo);
   }
   float g = dot(c, vec3(0.299, 0.587, 0.114));
   c = mix(c, vec3(g) * 1.08, vEst * 0.72);                         // estimada: apagada, con su contorno
@@ -242,33 +271,149 @@ void main() {
     c = mix(c, uTrama, (1.0 - smoothstep(0.0, fwidth(y) * 1.4 + 0.003, d)) * uLineas);
   }
   c = mix(c, uPapel, uMezcla);
+  // el corte del suelo: una raya gruesa de tinta arriba y la capa de tierra vegetal, más oscura
+  c = mix(c, uTrama, (1.0 - smoothstep(0.035, 0.035 + fwidth(vW.y) * 1.5, -vW.y)) * 0.92);
+  c = mix(c, uTrama, (1.0 - smoothstep(0.0, 0.4, -vW.y)) * 0.12);
   vec3 V = normalize(cameraPosition - vW);
   float frente = abs(dot(normalize(vN), V));
   float a = uAlfa * smoothstep(0.1, 0.6, frente) * (1.0 - smoothstep(-uP * 0.4, -uP, vW.y));
   gl_FragColor = vec4(c, a);
   #include <colorspace_fragment>
 }`;
-// el suelo: una aguada translúcida con anillos y los radios que separan las regiones
+// el suelo: una aguada con borde nítido de tinta, superficie labrada (surcos y grava, como la tierra removida de una
+// explotación), anillos y los radios que separan las regiones
 const VS_SUELO = /* glsl */`
 varying vec2 vP;
 void main() { vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
 const FS_SUELO = /* glsl */`
-uniform float uNs, uA0, uR, uLavadoA;
-uniform vec3 uAnillo, uLavado;
+uniform float uNs, uA0, uR, uLavadoA, uSurcos;
+uniform vec3 uAnillo, uLavado, uTinta;
 varying vec2 vP;
 float h21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float raya(float x, float w) {
+  float d = abs(fract(x) - 0.5) * 2.0;
+  float aa = fwidth(x) * 1.5;
+  return mix(1.0 - smoothstep(w - aa, w + aa, d), w, smoothstep(0.35, 0.9, aa));
+}
 void main() {
   float r = length(vP);
+  float RS = uR * 0.992, aa = fwidth(r) * 1.4;
+  float dentro = 1.0 - smoothstep(RS - aa, RS + aa, r);
+  float canto = 1.0 - smoothstep(aa * 0.5, aa * 0.5 + 0.018, abs(r - RS));
   float fr = abs(fract(r / 2.0 + 0.5) - 0.5) * 2.0;
   float anillo = (1.0 - smoothstep(0.0, fwidth(r / 2.0) * 2.0, fr)) * step(1.5, r);
   float ang = atan(-vP.y, vP.x) - uA0;
   float sec = 6.2831853 / uNs;
   float q = abs(fract(ang / sec + 0.5) - 0.5) * sec * r;
   float radio = (1.0 - smoothstep(0.0, fwidth(q) * 1.6, q)) * step(1.2, r) * step(fract(r * 1.6), 0.6);
-  float punto = step(0.94, h21(floor(vP * 26.0))) * 0.5;
-  float linea = max(max(anillo * 0.5, radio * 0.7), punto);
-  vec3 c = mix(uLavado, uAnillo, linea);
-  gl_FragColor = vec4(c, (uLavadoA + 0.5 * linea) * (1.0 - smoothstep(uR * 0.7, uR, r)));
+  float surco = raya(vP.x * 3.6 + 0.3 * sin(vP.y * 1.1), 0.1) * uSurcos * smoothstep(0.9, 1.6, r);
+  float punto = step(0.92, h21(floor(vP * 26.0))) * 0.6;
+  float linea = max(max(anillo * 0.5, radio * 0.75), max(punto, surco));
+  vec3 c = mix(mix(uLavado, uAnillo, linea), uTinta, canto);
+  gl_FragColor = vec4(c, (uLavadoA + 0.45 * linea) * dentro + canto * 0.7);
+  #include <colorspace_fragment>
+}`;
+// sólidos de decorado (boca de pozo y fábricas): tres tonos como un grabado, rayado en la sombra y canto de tinta.
+// Las fábricas crecen con el radio de la tubería que las alimenta (de la textura de valores) y se apagan con ella.
+const VS_SOLIDO = /* glsl */`
+varying vec3 vN, vW;
+varying float vTono, vHov, vEst;
+void main() {
+  vec4 wp = modelMatrix * vec4(position, 1.0);
+  vN = normalize(mat3(modelMatrix) * normal); vW = wp.xyz; vTono = 0.0; vHov = 0.0; vEst = 0.0;
+  gl_Position = projectionMatrix * viewMatrix * wp;
+}`;
+const TAM_FAB = /* glsl */`
+float tamFab(float r) { return r > 0.0 ? clamp(0.16 + 3.4 * r, 0.16, 1.3) : 0.0; }`;
+const VS_FAB = /* glsl */`
+uniform sampler2D uVal;
+attribute vec3 aCentro;
+attribute float aIdx, aTono;
+varying vec3 vN, vW;
+varying float vTono, vHov, vEst;
+${TAM_FAB}
+void main() {
+  vec4 t = texelFetch(uVal, ivec2(int(aIdx + 0.5), 0), 0);
+  vec4 wp = modelMatrix * vec4(aCentro + position * tamFab(t.r), 1.0);
+  vN = normal; vW = wp.xyz; vTono = aTono; vHov = t.a; vEst = t.g;
+  gl_Position = projectionMatrix * viewMatrix * wp;
+}`;
+const FS_SOLIDO = /* glsl */`
+uniform vec3 uLuz, uPapel, uC0, uC1, uC2, uTinta, uBanda;
+uniform float uHay, uHov, uModo, uPr, uCanto;
+varying vec3 vN, vW;
+varying float vTono, vHov, vEst;
+float raya(float x, float w) {
+  float d = abs(fract(x) - 0.5) * 2.0;
+  float aa = fwidth(x) * 1.5;
+  return mix(1.0 - smoothstep(w - aa, w + aa, d), w, smoothstep(0.35, 0.9, aa));
+}
+void main() {
+  vec3 N = normalize(vN), V = normalize(cameraPosition - vW);
+  if (dot(N, V) < 0.0) N = -N;
+  float luz = clamp(dot(N, uLuz) * 0.5 + 0.5, 0.0, 1.0);
+  vec3 c = mix(uC2, uC1, smoothstep(0.36, 0.42, luz));
+  c = mix(c, uC0, smoothstep(0.62, 0.68, luz));
+  if (vTono > 1.5 && vTono < 2.5) c = mix(uTinta, uC1, 0.3 + 0.25 * luz);        // cristales de los dientes de sierra
+  else if (vTono > 2.5 && vTono < 3.5) c = mix(c, uTinta, 0.12);                 // chimenea
+  else if (vTono > 3.5) c = mix(uBanda, uTinta, 0.15 * (1.0 - luz));             // la franja de la chimenea
+  if (uModo < 0.5) c = mix(c, uTinta, raya((gl_FragCoord.x - gl_FragCoord.y) / (3.4 * uPr), clamp((0.56 - luz) * 1.2, 0.0, 0.42)) * 0.6);
+  else if (uModo > 1.5) {
+    vec2 q = mat2(0.7071, -0.7071, 0.7071, 0.7071) * gl_FragCoord.xy / (4.2 * uPr);
+    float rad = clamp((0.62 - luz) * 0.95, 0.0, 0.5);
+    c = mix(c, uTinta, (1.0 - smoothstep(rad - 0.07, rad + 0.07, length(fract(q) - 0.5))) * 0.5);
+  }
+  c = mix(c, uTinta, smoothstep(0.72, 0.96, 1.0 - abs(dot(N, V))) * uCanto);
+  c = mix(c, vec3(dot(c, vec3(0.299, 0.587, 0.114))) * 1.05, vEst * 0.6);
+  if (uHay > 0.5 && max(vHov, uHov) < 0.5) c = mix(c, uPapel, 0.65);
+  gl_FragColor = vec4(c, 1.0);
+  #include <colorspace_fragment>
+}`;
+// contorno de tinta de las fábricas (aristas)
+const VS_ARISTA = /* glsl */`
+uniform sampler2D uVal;
+attribute vec3 aCentro;
+attribute float aIdx;
+varying float vHov;
+${TAM_FAB}
+void main() {
+  vec4 t = texelFetch(uVal, ivec2(int(aIdx + 0.5), 0), 0);
+  vHov = t.a;
+  gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(aCentro + position * tamFab(t.r), 1.0);
+}`;
+const FS_ARISTA = /* glsl */`
+uniform vec3 uTinta, uPapel;
+uniform float uHay, uA;
+varying float vHov;
+void main() {
+  gl_FragColor = vec4(uHay > 0.5 && vHov < 0.5 ? mix(uTinta, uPapel, 0.65) : uTinta, uA);
+  #include <colorspace_fragment>
+}`;
+// humo de las chimeneas: bocanadas que suben, crecen y se deshacen; más con fábricas mayores
+const VS_HUMO = /* glsl */`
+uniform sampler2D uVal;
+uniform float uTime, uPx, uHay;
+attribute vec3 aCentro, aDeriva;
+attribute float aIdx, aFase;
+varying float vA;
+${TAM_FAB}
+void main() {
+  vec4 t = texelFetch(uVal, ivec2(int(aIdx + 0.5), 0), 0);
+  float s = tamFab(t.r), u = fract(aFase + uTime * 0.11);
+  vec3 p = aCentro + position * s + vec3(0.0, u * (0.5 + 1.5 * s), 0.0) + aDeriva * u * (0.25 + 0.9 * s);
+  vec4 mv = modelViewMatrix * vec4(p, 1.0);
+  gl_PointSize = max(1.0, (0.06 + 0.3 * s) * (0.45 + 1.6 * u) * uPx / max(0.1, -mv.z));
+  vA = s > 0.0 ? (1.0 - u) * smoothstep(0.0, 0.1, u) * 0.42 * (uHay > 0.5 && t.a < 0.5 ? 0.25 : 1.0) : 0.0;
+  gl_Position = projectionMatrix * mv;
+}`;
+const FS_HUMO = /* glsl */`
+uniform vec3 uHumo;
+varying float vA;
+void main() {
+  float d = length(gl_PointCoord - 0.5);
+  float a = (1.0 - smoothstep(0.25, 0.5, d)) * vA;
+  if (a <= 0.01) discard;
+  gl_FragColor = vec4(uHumo, a);
   #include <colorspace_fragment>
 }`;
 
@@ -306,7 +451,7 @@ export function crearVenas(contenedor, { alPasar, alPulsar, tema = TEMAS.a } = {
   valTex.needsUpdate = true;
   const tintas = { uRojo: { value: col(T.raiz) }, uRojoT: { value: col(T.raizT) }, uRojoC: { value: col(T.raizC) },
     uOro: { value: col(T.rama) }, uOroT: { value: col(T.ramaT) }, uOroC: { value: col(T.ramaC) } };
-  const uVena = { uVal: { value: valTex }, uMinR: { value: 0.01 }, uHay: { value: 0 }, uLuz, uPapel, uModo, uPr, ...tintas };
+  const uVena = { uVal: { value: valTex }, uMinR: { value: 0.01 }, uHay: { value: 0 }, uTime: comunes.uTime, uLuz, uPapel, uModo, uPr, ...tintas };
   const matVena = new THREE.ShaderMaterial({ vertexShader: VS_VENA, fragmentShader: FS_VENA, uniforms: uVena,
     transparent: true, depthWrite: true });
   const venasMesh = new THREE.Mesh(new THREE.BufferGeometry(), matVena);
@@ -333,11 +478,40 @@ export function crearVenas(contenedor, { alPasar, alPulsar, tema = TEMAS.a } = {
     fragmentShader: FS_PUNTA, uniforms: { ...comunes, uTinta: { value: col(T.puntaT) } }, transparent: true, depthWrite: false }));
   puntas.frustumCulled = false;
   puntas.renderOrder = 3;
+  puntas.visible = false;      // las raíces acaban en punta afilada y las tuberías en su fábrica; la punta queda para rotular
   escena.add(puntas);
 
-  // ── el suelo: aguada translúcida sobre lo que queda debajo (se dibuja al final), fundida en el borde
+  // ── decorado industrial: boca de pozo (crece con el tronco), fábricas con su contorno y humo de las chimeneas
+  const solido = (vs, extra = {}) => new THREE.ShaderMaterial({ vertexShader: vs, fragmentShader: FS_SOLIDO, side: THREE.DoubleSide,
+    uniforms: { uLuz, uPapel, uModo, uPr, uHay: uVena.uHay, uHov: { value: 0 }, uTinta: { value: col(T.puntaT) }, uCanto: { value: 0.8 },
+      uC0: { value: col(T.metal[0]) }, uC1: { value: col(T.metal[1]) }, uC2: { value: col(T.metal[2]) }, uBanda: { value: col(T.rama) }, ...extra } });
+  // perfil de la boca de pozo, en radios del tronco: brida, cuerpo, brida y collarín
+  const perfil = [[1.0, -0.14], [1.7, -0.14], [1.7, 0.0], [1.32, 0.0], [1.32, 0.3], [1.7, 0.3], [1.7, 0.4], [1.2, 0.4], [1.2, 0.5], [1.0, 0.5]]
+    .map(([x, y]) => new THREE.Vector2(x, y));
+  const matPozo = solido(VS_SOLIDO);
+  const pozo = new THREE.Mesh(new THREE.LatheGeometry(perfil, 40), matPozo);
+  pozo.renderOrder = 1;
+  escena.add(pozo);
+  const matFab = solido(VS_FAB, { uVal: { value: valTex }, uC0: { value: col(T.fab[0]) }, uC1: { value: col(T.fab[1]) }, uC2: { value: col(T.fab[2]) }, uCanto: { value: 0 } });
+  const fabricasMesh = new THREE.Mesh(new THREE.BufferGeometry(), matFab);
+  fabricasMesh.frustumCulled = false;
+  fabricasMesh.renderOrder = 1;
+  escena.add(fabricasMesh);
+  const aristas = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.ShaderMaterial({ vertexShader: VS_ARISTA, fragmentShader: FS_ARISTA,
+    uniforms: { uVal: { value: valTex }, uHay: uVena.uHay, uTinta: { value: col(T.puntaT) }, uPapel, uA: { value: T.trazoFab } }, transparent: true }));
+  aristas.frustumCulled = false;
+  aristas.renderOrder = 2;
+  aristas.visible = T.trazoFab > 0;
+  escena.add(aristas);
+  const humo = new THREE.Points(new THREE.BufferGeometry(), new THREE.ShaderMaterial({ vertexShader: VS_HUMO, fragmentShader: FS_HUMO,
+    uniforms: { ...comunes, uVal: { value: valTex }, uHay: uVena.uHay, uHumo: { value: col(T.humo) } }, transparent: true, depthWrite: false }));
+  humo.frustumCulled = false;
+  humo.renderOrder = 4;
+  escena.add(humo);
+
+  // ── el suelo: aguada sobre lo que queda debajo (se dibuja al final), con borde nítido y superficie labrada
   const uSuelo = { uNs: { value: 8 }, uA0: { value: 0 }, uR: { value: R_TIERRA }, uAnillo: { value: col(T.anillo) },
-    uLavado: { value: col(T.lavado) }, uLavadoA: { value: T.lavadoA } };
+    uLavado: { value: col(T.lavado) }, uLavadoA: { value: T.lavadoA }, uSurcos: { value: T.surcos }, uTinta: { value: col(T.canto) } };
   const suelo = new THREE.Mesh(new THREE.CircleGeometry(R_TIERRA, 160), new THREE.ShaderMaterial({
     vertexShader: VS_SUELO, fragmentShader: FS_SUELO, uniforms: uSuelo, transparent: true, depthWrite: false,
     side: THREE.DoubleSide }));
@@ -368,6 +542,7 @@ export function crearVenas(contenedor, { alPasar, alPulsar, tema = TEMAS.a } = {
   let datos = null;      // {a0, nA, nTot, val, est, una, refFija, refAnual}
   let tAnio = 0, modoEscala = 'fija';
   let tronco = null;
+  let capilares = [];    // raicillas (decorado)
   const radios = new Float32Array(MAXV + 2), vals = new Float32Array(MAXV + 2);
   let pos, alfa, colP, tamP, fase0, angP, radP;   // gotas
   let alfaT, tamT;                                 // puntas
@@ -380,20 +555,41 @@ export function crearVenas(contenedor, { alPasar, alPulsar, tema = TEMAS.a } = {
     const h1 = azar(v.id, 11), h2 = azar(v.id, 12), w = (k) => (azar(v.id, 20 + k) - 0.5) * 1.1;
     const P = (r, y, ww) => new THREE.Vector3().addScaledVector(e, r).addScaledVector(p, ww).setY(y);
     if (v.lado === 'raiz') {
+      // raíz de sangre: serpentea más (puntos intermedios a uno y otro lado)
       const rho = (v.k % 2 ? 5.3 : 4.1) + 0.9 * h1, del = 1.8 + 2.3 * h2;
-      const q = [new THREE.Vector3(0, Y_CORAZON, 0), P(1.0, Y_CORAZON - 0.3, 0), P(0.4 * rho, -0.45 * del - 0.35, w(1)),
-        P(0.72 * rho, -0.8 * del, w(2)), P(rho, -del, w(3))];
+      const q = [new THREE.Vector3(0, Y_CORAZON, 0), P(0.9, Y_CORAZON - 0.25, 0.1 * w(0)), P(0.3 * rho, -0.38 * del - 0.3, w(1)),
+        P(0.5 * rho, -0.58 * del, 0.5 * w(4) - 0.6 * w(1)), P(0.68 * rho, -0.76 * del, w(2)), P(0.85 * rho, -0.9 * del, 0.6 * w(5) - 0.4 * w(2)),
+        P(rho, -del, w(3))];
       return q.reverse();
     }
-    const y0 = 0.7 + 1.9 * azar(v.id, 13), rho = (v.k % 2 ? 6.0 : 4.6) + 1.0 * h1, H = 2.0 + 2.3 * h2;
-    return [new THREE.Vector3(0, y0, 0), P(0.75, y0 + 0.4, 0), P(0.42 * rho, y0 + 0.55 * H, w(1)),
-      P(0.76 * rho, y0 + 0.9 * H, w(2)), P(rho, y0 + H - 0.35, w(3))];
+    // tubería: toma en el tronco, codo arriba por una columna junto a él, tendido horizontal y bajada a su fábrica en el suelo
+    // por niveles fijos, como el rack de tuberías de una refinería: cuatro tomas, dos anillos de columnas, cinco tendidos
+    const y0 = 0.8 + 0.5 * Math.floor(4 * azar(v.id, 13)), a1 = 0.95 + 0.32 * (v.k % 2);
+    const yT = 2.9 + 0.62 * Math.floor(5 * h2), rho = (v.k % 2 ? 5.5 : 4.3) + 0.9 * h1;
+    v.fab = P(rho, 0, 0);
+    return tuberia([new THREE.Vector3(0, y0, 0), P(a1, y0, 0), P(a1, yT, 0), P(rho, yT, 0), P(rho, 0.05, 0)], 0.3);
+  }
+  // polilínea con codos redondeados (un cuarto de curva en cada esquina)
+  function tuberia(Q, rc) {
+    const path = new THREE.CurvePath();
+    let ini = Q[0].clone();
+    for (let i = 1; i < Q.length - 1; i++) {
+      const a = Q[i - 1], b = Q[i], c = Q[i + 1];
+      const r = Math.min(rc, a.distanceTo(b) * 0.45, b.distanceTo(c) * 0.45);
+      const p1 = b.clone().addScaledVector(a.clone().sub(b).normalize(), r), p2 = b.clone().addScaledVector(c.clone().sub(b).normalize(), r);
+      path.add(new THREE.LineCurve3(ini, p1));
+      path.add(new THREE.QuadraticBezierCurve3(p1, b.clone(), p2));
+      ini = p2;
+    }
+    path.add(new THREE.LineCurve3(ini, Q[Q.length - 1].clone()));
+    return path;
   }
 
-  function muestrear(ctrl, recta = false) {
-    const curva = recta ? new THREE.LineCurve3(ctrl[0], ctrl[ctrl.length - 1]) : new THREE.CatmullRomCurve3(ctrl, false, 'centripetal');
-    const pts = curva.getSpacedPoints(S);
-    const fr = curva.computeFrenetFrames(S, false);
+  function muestrear(ctrl, recta = false, n = S) {
+    const curva = ctrl.isCurve || ctrl.curves ? ctrl : recta ? new THREE.LineCurve3(ctrl[0], ctrl[ctrl.length - 1]) : new THREE.CatmullRomCurve3(ctrl, false, 'centripetal');
+    const pts = curva.getSpacedPoints(n);
+    const fr = curva.computeFrenetFrames(n, false);
+    const S = n;
     const P = new Float32Array((S + 1) * 3), N = new Float32Array((S + 1) * 3), B = new Float32Array((S + 1) * 3);
     for (let s = 0; s <= S; s++) {
       P.set([pts[s].x, pts[s].y, pts[s].z], s * 3);
@@ -418,10 +614,14 @@ export function crearVenas(contenedor, { alPasar, alPulsar, tema = TEMAS.a } = {
       const ang = a0Ang + anchoS * (d.sector + 0.12 + 0.76 * (d.k + 0.5) / Math.max(1, d.n));
       const v = { ...d, idx: i, ang };
       Object.assign(v, muestrear(camino(v)));
-      v.punta = new THREE.Vector3().fromArray(v.pts, (v.lado === 'raiz' ? 0 : S) * 3);
+      // rótulo: en la punta de la raíz; en la tubería, sobre su fábrica
+      v.punta = v.lado === 'raiz' ? new THREE.Vector3().fromArray(v.pts, 0) : v.fab.clone().setY(0.7);
+      // la raíz se afila en su punta (el primer 14 % del camino, que va de la punta al corazón)
+      if (v.lado === 'raiz') v.esc = (u) => 0.32 + 0.68 * THREE.MathUtils.smoothstep(u, 0, 0.14);
       return v;
     });
     tronco = { id: '__tronco', lado: 'tronco', idx: iT, ...muestrear([new THREE.Vector3(0, Y_CORAZON, 0), new THREE.Vector3(0, Y_COPA, 0)], true) };
+    capilares = V.filter((v) => v.lado === 'raiz').flatMap(raicillas);
     const totR = new Float64Array(nA), totM = new Float64Array(nA);
     for (let y = 0; y < nA; y++) for (let i = 0; i < nV; i++) (V[i].lado === 'raiz' ? totR : totM)[y] += val[y * venas.length + i];
     let ref = 0;
@@ -431,35 +631,58 @@ export function crearVenas(contenedor, { alPasar, alPulsar, tema = TEMAS.a } = {
     const maxCuota = new Float64Array(nV);
     for (let y = 0; y < nA; y++) for (let i = 0; i < nV; i++) maxCuota[i] = Math.max(maxCuota[i], val[y * venas.length + i] / refA[y]);
     construirGeometria();
+    construirFabricas();
     construirGotas(maxCuota);
     fijarTiempo(tAnio, true);
   }
 
+  // raicillas de una raíz (decorado): tres hilos que salen del tramo cercano a la punta, hacia fuera y hacia abajo, y se
+  // afilan hasta desaparecer; comparten el índice de su raíz (su grosor, su estado y su resalte)
+  function raicillas(v) {
+    const out = [];
+    for (let k = 0; k < 3; k++) {
+      const s = Math.round(S * (0.06 + 0.4 * (k + azar(v.id, 40 + k)) / 3));
+      const p0 = new THREE.Vector3().fromArray(v.pts, s * 3);
+      const tan = new THREE.Vector3().fromArray(v.pts, (s + 1) * 3).sub(p0).normalize();
+      const lat = new THREE.Vector3().fromArray(v.bin, s * 3).multiplyScalar(azar(v.id, 50 + k) < 0.5 ? -1 : 1);
+      const dir = tan.clone().multiplyScalar(-0.5).addScaledVector(lat, 0.85).add(new THREE.Vector3(0, -0.4, 0)).normalize();
+      const L = 0.6 + 0.9 * azar(v.id, 60 + k), tw = (azar(v.id, 70 + k) - 0.5) * 0.5;
+      const q1 = p0.clone().addScaledVector(dir, L * 0.5).addScaledVector(lat, tw);
+      const q2 = p0.clone().addScaledVector(dir, L).add(new THREE.Vector3(0, -0.25 * L, 0)).addScaledVector(lat, -tw);
+      const e0 = 0.34 * (0.32 + 0.68 * THREE.MathUtils.smoothstep(s / S, 0, 0.14));
+      out.push({ id: `${v.id}~${k}`, lado: 'raiz', idx: v.idx, rad: 7, esc: (u) => e0 * Math.pow(1 - u, 0.85), ...muestrear([p0, q1, q2], false, 14) });
+    }
+    return out;
+  }
+
   function construirGeometria() {
-    const todas = [...V, tronco];
-    const nVert = todas.length * (S + 1) * (RAD + 1);
+    const todas = [...V, tronco, ...capilares];
+    const ns = (v) => v.pts.length / 3 - 1, nr = (v) => v.rad || RAD;
+    const nVert = todas.reduce((a, v) => a + (ns(v) + 1) * (nr(v) + 1), 0);
     const P = new Float32Array(nVert * 3), D = new Float32Array(nVert * 3), I = new Float32Array(nVert), U = new Float32Array(nVert),
-      M = new Float32Array(nVert), A = new Float32Array(nVert), L = new Float32Array(nVert);
-    const idx = new Uint32Array(todas.length * S * RAD * 6);
+      M = new Float32Array(nVert), A = new Float32Array(nVert), L = new Float32Array(nVert), E = new Float32Array(nVert);
+    const idx = new Uint32Array(todas.reduce((a, v) => a + ns(v) * nr(v) * 6, 0));
     let o = 0, q = 0;
     for (const v of todas) {
-      const base = o;
-      for (let s = 0; s <= S; s++) {
+      const base = o, n = ns(v), R = nr(v);
+      for (let s = 0; s <= n; s++) {
         const px = v.pts[s * 3], py = v.pts[s * 3 + 1], pz = v.pts[s * 3 + 2];
-        const lado = v.lado === 'raiz' ? 0 : v.lado === 'rama' ? 1 : THREE.MathUtils.smoothstep(py, -0.1, 1.6);
+        // el tronco es sangre bajo el suelo y acero desde la boca de pozo
+        const lado = v.lado === 'raiz' ? 0 : v.lado === 'rama' ? 1 : THREE.MathUtils.smoothstep(py, -0.05, 0.15);
         const mix = v.lado === 'tronco' ? THREE.MathUtils.smoothstep(py, -0.3, 0.45) : 0;
-        for (let j = 0; j <= RAD; j++) {
-          const a = (j / RAD) * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
+        const esc = v.esc ? v.esc(s / n) : 1;
+        for (let j = 0; j <= R; j++) {
+          const a = (j / R) * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
           P[o * 3] = px; P[o * 3 + 1] = py; P[o * 3 + 2] = pz;
           D[o * 3] = v.nrm[s * 3] * ca + v.bin[s * 3] * sa;
           D[o * 3 + 1] = v.nrm[s * 3 + 1] * ca + v.bin[s * 3 + 1] * sa;
           D[o * 3 + 2] = v.nrm[s * 3 + 2] * ca + v.bin[s * 3 + 2] * sa;
-          I[o] = v.idx; U[o] = (s / S) * v.len; M[o] = mix; A[o] = j / RAD; L[o] = lado;
+          I[o] = v.idx; U[o] = (s / n) * v.len; M[o] = mix; A[o] = j / R; L[o] = lado; E[o] = esc;
           o++;
         }
       }
-      for (let s = 0; s < S; s++) for (let j = 0; j < RAD; j++) {
-        const a = base + s * (RAD + 1) + j, b = a + RAD + 1;
+      for (let s = 0; s < n; s++) for (let j = 0; j < R; j++) {
+        const a = base + s * (R + 1) + j, b = a + R + 1;
         idx[q++] = a; idx[q++] = b; idx[q++] = a + 1; idx[q++] = b; idx[q++] = b + 1; idx[q++] = a + 1;
       }
     }
@@ -471,9 +694,81 @@ export function crearVenas(contenedor, { alPasar, alPulsar, tema = TEMAS.a } = {
     g.setAttribute('aMix', new THREE.BufferAttribute(M, 1));
     g.setAttribute('aAng', new THREE.BufferAttribute(A, 1));
     g.setAttribute('aLado', new THREE.BufferAttribute(L, 1));
+    g.setAttribute('aEsc', new THREE.BufferAttribute(E, 1));
     g.setIndex(new THREE.BufferAttribute(idx, 1));
     venasMesh.geometry.dispose();
     venasMesh.geometry = g;
+  }
+
+  // fábricas (decorado): una nave con tejado de dientes de sierra y chimenea al final de cada tubería, mirando hacia
+  // fuera; medidas en unidades de fábrica (el sombreador las escala con el radio de su tubería)
+  function construirFabricas() {
+    const Pf = [], Nf = [], Cf = [], If = [], Tf = [];        // caras
+    const Pa = [], Ca = [], Ia = [];                          // aristas
+    const Ph = [], Ch = [], Ih = [], Fh = [], Dh = [];         // humo
+    const Y = new THREE.Vector3(0, 1, 0);
+    for (const v of V) {
+      if (v.lado !== 'rama') continue;
+      const e = new THREE.Vector3(Math.cos(v.ang), 0, Math.sin(v.ang)), p = new THREE.Vector3(-Math.sin(v.ang), 0, Math.cos(v.ang));
+      const loc = (x, y, z) => new THREE.Vector3().addScaledVector(e, x).addScaledVector(Y, y).addScaledVector(p, z);
+      const C = v.fab;
+      const cara = (vs, n, tono) => {                         // polígono convexo en abanico, con su normal
+        const nn = loc(n[0], n[1], n[2]).normalize();
+        for (let i = 1; i < vs.length - 1; i++) for (const w of [vs[0], vs[i], vs[i + 1]]) {
+          const l = loc(...w);
+          Pf.push(l.x, l.y, l.z); Nf.push(nn.x, nn.y, nn.z); Cf.push(C.x, C.y, C.z); If.push(v.idx); Tf.push(tono);
+        }
+      };
+      const arista = (a, b) => { for (const w of [a, b]) { const l = loc(...w); Pa.push(l.x, l.y, l.z); Ca.push(C.x, C.y, C.z); Ia.push(v.idx); } };
+      const hx = 0.38, hz = 0.5, yb = 0.42, yt = 0.68;
+      // nave
+      cara([[hx, 0, -hz], [hx, 0, hz], [hx, yb, hz], [hx, yb, -hz]], [1, 0, 0], 0);
+      cara([[-hx, 0, hz], [-hx, 0, -hz], [-hx, yb, -hz], [-hx, yb, hz]], [-1, 0, 0], 0);
+      cara([[-hx, 0, hz], [hx, 0, hz], [hx, yb, hz], [-hx, yb, hz]], [0, 0, 1], 0);
+      cara([[hx, 0, -hz], [-hx, 0, -hz], [-hx, yb, -hz], [hx, yb, -hz]], [0, 0, -1], 0);
+      for (const [a, b] of [[[hx, 0, -hz], [hx, 0, hz]], [[-hx, 0, -hz], [-hx, 0, hz]], [[hx, 0, hz], [-hx, 0, hz]], [[hx, 0, -hz], [-hx, 0, -hz]],
+        [[hx, 0, hz], [hx, yb, hz]], [[hx, 0, -hz], [hx, yb, -hz]], [[-hx, 0, hz], [-hx, yb, hz]], [[-hx, 0, -hz], [-hx, yb, -hz]],
+        [[hx, yb, -hz], [-hx, yb, -hz]]]) arista(a, b);
+      // tres dientes de sierra: faldón inclinado y cristal vertical
+      for (let i = 0; i < 3; i++) {
+        const z0 = -hz + (2 * hz * i) / 3, z1 = z0 + (2 * hz) / 3;
+        cara([[-hx, yb, z0], [hx, yb, z0], [hx, yt, z1], [-hx, yt, z1]], [0, z1 - z0, -(yt - yb)], 1);
+        cara([[hx, yb, z1], [-hx, yb, z1], [-hx, yt, z1], [hx, yt, z1]], [0, 0, 1], 2);
+        cara([[hx, yb, z0], [hx, yb, z1], [hx, yt, z1]], [1, 0, 0], 1);
+        cara([[-hx, yb, z1], [-hx, yb, z0], [-hx, yt, z1]], [-1, 0, 0], 1);
+        arista([hx, yt, z1], [-hx, yt, z1]); arista([hx, yb, z0], [hx, yt, z1]); arista([-hx, yb, z0], [-hx, yt, z1]);
+        arista([hx, yt, z1], [hx, yb, z1]); arista([-hx, yt, z1], [-hx, yb, z1]); arista([hx, yb, z1], [-hx, yb, z1]);
+      }
+      // chimenea octogonal con una franja del color de la tubería
+      const cx = 0.2, cz = 0.33, rc = 0.07, y0 = 0.3, y1 = 1.25, yb1 = 1.02, yb2 = 1.12;
+      for (let j = 0; j < 8; j++) {
+        const a0 = (j / 8) * Math.PI * 2, a1 = ((j + 1) / 8) * Math.PI * 2, am = (a0 + a1) / 2;
+        const P0 = [cx + rc * Math.cos(a0), 0, cz + rc * Math.sin(a0)], P1 = [cx + rc * Math.cos(a1), 0, cz + rc * Math.sin(a1)];
+        const n = [Math.cos(am), 0, Math.sin(am)];
+        for (const [ya, yb_, t] of [[y0, yb1, 3], [yb1, yb2, 4], [yb2, y1, 3]]) {
+          cara([[P0[0], ya, P0[2]], [P1[0], ya, P1[2]], [P1[0], yb_, P1[2]], [P0[0], yb_, P0[2]]], n, t);
+        }
+        cara([[cx, y1, cz], [P1[0], y1, P1[2]], [P0[0], y1, P0[2]]], [0, 1, 0], 2);
+      }
+      // humo: seis bocanadas por chimenea, empujadas por un mismo viento suave
+      const boca = loc(cx, y1, cz);
+      for (let k = 0; k < 6; k++) {
+        Ph.push(boca.x, boca.y, boca.z); Ch.push(C.x, C.y, C.z); Ih.push(v.idx); Fh.push((k + azar(v.id, 80 + k)) / 6);
+        Dh.push(0.55 + 0.3 * azar(v.id, 90 + k), 0, 0.25 * (azar(v.id, 95 + k) - 0.5));
+      }
+    }
+    const ga = (arr, n) => new THREE.BufferAttribute(new Float32Array(arr), n);
+    const gf = new THREE.BufferGeometry();
+    gf.setAttribute('position', ga(Pf, 3)); gf.setAttribute('normal', ga(Nf, 3)); gf.setAttribute('aCentro', ga(Cf, 3));
+    gf.setAttribute('aIdx', ga(If, 1)); gf.setAttribute('aTono', ga(Tf, 1));
+    fabricasMesh.geometry.dispose(); fabricasMesh.geometry = gf;
+    const gl = new THREE.BufferGeometry();
+    gl.setAttribute('position', ga(Pa, 3)); gl.setAttribute('aCentro', ga(Ca, 3)); gl.setAttribute('aIdx', ga(Ia, 1));
+    aristas.geometry.dispose(); aristas.geometry = gl;
+    const gh = new THREE.BufferGeometry();
+    gh.setAttribute('position', ga(Ph, 3)); gh.setAttribute('aCentro', ga(Ch, 3)); gh.setAttribute('aIdx', ga(Ih, 1));
+    gh.setAttribute('aFase', ga(Fh, 1)); gh.setAttribute('aDeriva', ga(Dh, 3));
+    humo.geometry.dispose(); humo.geometry = gh;
   }
 
   let cGR = col('#000'), cGM = col('#000');
@@ -498,7 +793,8 @@ export function crearVenas(contenedor, { alPasar, alPulsar, tema = TEMAS.a } = {
         radP[q] = 0.55 + 0.55 * azar(v.id + k, 32);    // sobre la pared de la vena (las de detrás las tapa la propia vena)
         c.copy(v.lado === 'rama' ? cGM : cGR);
         colP[q * 3] = c.r; colP[q * 3 + 1] = c.g; colP[q * 3 + 2] = c.b;
-        tamP[q] = (v.lado === 'rama' ? 0.045 : 0.055) * (0.75 + 0.5 * azar(v.id + k, 34));
+        // en las tuberías, brillos claros que corren por el acero; en la sangre, gotas oscuras
+        tamP[q] = (v.lado === 'rama' ? 0.034 : 0.055) * (0.75 + 0.5 * azar(v.id + k, 34));
         pos[q * 3 + 1] = -999;
       }
     }
@@ -588,9 +884,9 @@ export function crearVenas(contenedor, { alPasar, alPulsar, tema = TEMAS.a } = {
         pos[q * 3] = cx + N[o0] * ca + B[o0] * sa;
         pos[q * 3 + 1] = cy + N[o0 + 1] * ca + B[o0 + 1] * sa;
         pos[q * 3 + 2] = cz + N[o0 + 2] * ca + B[o0 + 2] * sa;
-        alfa[q] = Math.min(1, u * 10, (1 - u) * 10) * 0.9 * apagada;
+        alfa[q] = Math.min(1, u * 10, (1 - u) * 10) * (v.lado === 'rama' ? 0.4 : 0.9) * apagada;
         if (v === tronco) {
-          const m = THREE.MathUtils.smoothstep(cy, -0.1, 1.6);
+          const m = THREE.MathUtils.smoothstep(cy, -0.05, 0.15);
           colP[q * 3] = cGR.r + (cGM.r - cGR.r) * m; colP[q * 3 + 1] = cGR.g + (cGM.g - cGR.g) * m; colP[q * 3 + 2] = cGR.b + (cGM.b - cGR.b) * m;
         }
       }
@@ -698,6 +994,11 @@ export function crearVenas(contenedor, { alPasar, alPulsar, tema = TEMAS.a } = {
     const rc = corazon.userData.r || 0;
     corazon.visible = rc > 0;
     corazon.scale.setScalar(Math.max(0.001, rc));
+    // la boca de pozo abraza el tronco donde sale del suelo
+    const rt = Math.max(radios[iT] || 0, radios[iT + 1] || 0);
+    pozo.visible = rt > 0;
+    pozo.scale.set(Math.max(0.001, rt), THREE.MathUtils.clamp(0.4 + rt * 1.8, 0.5, 1.5), Math.max(0.001, rt));
+    matPozo.uniforms.uHov.value = hover === iT ? 1 : 0;
     uCor.uEsc.value = Math.max(0.3, rc);
     if (pendiente) {
       const ev = pendiente; pendiente = null;

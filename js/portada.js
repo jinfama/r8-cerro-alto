@@ -1,5 +1,5 @@
 // Portada de VETA: «Las venas abiertas». La circulación material del mundo como un organismo en la oscuridad.
-// Bajo el suelo, una raíz roja por cada exportador neto del recurso; sobre el suelo, una rama de luz por cada importador
+// Bajo el suelo, una raíz de sangre por cada exportador neto del recurso; sobre el suelo, una tubería por cada importador
 // neto; en medio, el tronco y el corazón (forma simbólica del mercado mundial).
 // Lo que calcula esta página, todo sobre las cifras de las bases (o del IRP en «todos los materiales»):
 //  · saldo = exportaciones − importaciones del mismo producto y unidad, por territorio y año; si la base solo trae una de
@@ -249,7 +249,7 @@ function pintarAnio() {
   $('#top-x').innerHTML = rx.slice(0, 5).map((f) => filaLista(f, D.totR[i], 1, i)).join('') || '<li class="vacia">—</li>';
   $('#top-m').innerHTML = rm.slice(0, 5).map((f) => filaLista(f, D.totM[i], -1, i)).join('') || '<li class="vacia">—</li>';
   $('#top-x-t').textContent = `Raíces · lo que sale en ${a}`;
-  $('#top-m-t').textContent = `Ramas · lo que llega en ${a}`;
+  $('#top-m-t').textContent = `Tuberías · lo que llega en ${a}`;
   moverCursor();
   if (encima) pintarTip();
 }

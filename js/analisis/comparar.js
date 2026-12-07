@@ -8,8 +8,12 @@
 // entre materiales, y por eso aquí no entran las categorías que suman varios minerales); y, aparte y rotuladas como otra
 // base, las cuentas de flujos de materiales del IRP (extracción doméstica y DMC, 1970-2019). Un eje es de una base o de la
 // otra: nunca se mezclan en el mismo eje.
-// Lo único que se calcula aquí: cifra ÷ población del mismo año y, en el IRP, «todos los materiales» = suma de sus cuatro
-// familias del mismo año (solo si las cuatro tienen cifra). No se estima, rellena, interpola ni suaviza; entre un año y el
+// Segunda ronda (Juan, 6-dic-2026: «hay gente que hace análisis y regresiones vinculando biomasa a población, fósiles a PIB.
+// Entonces, que se facilite ver esto … con población o densidad poblacional»): ejes de población y densidad (población ÷
+// superficie de tierra de data/superficie.json), medida por habitante o total en VETA, PIB e IRP, y línea de ajuste opcional.
+// Lo único que se calcula aquí: cifra ÷ población del mismo año, densidad = población ÷ superficie, en el IRP «todos los
+// materiales» = suma de sus cuatro familias del mismo año (solo si las cuatro tienen cifra) y la recta de mínimos cuadrados
+// del año que se ve (descripción de la nube, sin estimar ninguna cifra; build/build_veta.py > CALCULOS_DEL_VISOR). No se estima, rellena, interpola ni suaviza; entre un año y el
 // siguiente las burbujas saltan (no se dibujan posiciones intermedias). Un país sin una de las dos cifras un año no tiene
 // burbuja ese año. Las entidades históricas (URSS…) no tienen población en las bases: sin cifra por habitante ni burbuja, y
 // nunca se reparten entre países de hoy. El recorrido acaba en el último año con cobertura suficiente (≥ 60 % de los
@@ -17,7 +21,7 @@
 // Colores de región: los ocho de la paleta validada de la skill dataviz (no son los de CHE). Con ocho tonos no hay
 // ningún orden que separe todos los pares para todo daltonismo: la región va siempre en el tooltip y se puede resaltar una.
 import {
-  valor, estado, ESTADO, REGIONES, REGION_ES, pib as cargarPib, mfaIrp, producto, resumenPais, cargar, num, cantidad, tip, esc,
+  valor, estado, ESTADO, REGIONES, REGION_ES, pib as cargarPib, mfaIrp, producto, resumenPais, cargar, num, escalaUnidad, tip, esc,
 } from '../comun.js';
 
 export const meta = {
@@ -40,16 +44,22 @@ const PRE = {
   G7: ['USA', 'JPN', 'DEU', 'GBR', 'FRA', 'ITA', 'CAN'], BRICS: ['BRA', 'RUS', 'IND', 'CHN', 'ZAF'],
   'América Latina': ['MEX', 'BRA', 'ARG', 'CHL', 'PER', 'BOL'], 'Europa del sur': ['ESP', 'PRT', 'ITA', 'GRC'],
 };
-// vistas rápidas: pares de indicadores que cuentan algo
+// vistas rápidas: pares de indicadores que cuentan algo. Las tres con línea de ajuste son las relaciones que se estudian con
+// regresiones (Juan, 6-dic-2026: «hay gente que hace análisis y regresiones vinculando biomasa a población, fósiles a PIB …
+// con población o densidad poblacional, claro, si es la biomasa per cápita»). mx/my: pc por habitante, tot total.
 const RAPIDAS = [
-  ['Riqueza y biomasa', { x: 'pibpc', y: 'fam:biomasa', fy: 'produccion' }],
-  ['Riqueza y fósiles', { x: 'pibpc', y: 'fam:fosiles', fy: 'consumo' }],
-  ['Energía y bienestar', { x: 'fam:fosiles', fx: 'consumo', y: 'idha' }],
-  ['Exportar biomasa', { x: 'pibpc', y: 'fam:biomasa', fy: 'exportaciones' }],
-  ['Cobre', { x: 'pibpc', y: 'min:copper__mine_content', fy: 'produccion' }],
-  ['Materiales (IRP)', { x: 'pibpc', y: 'irp:total', fy: 'consumo' }],
+  ['Riqueza y biomasa', { x: 'pib', mx: 'pc', y: 'fam:biomasa', fy: 'produccion', my: 'pc' }],
+  ['Riqueza y fósiles', { x: 'pib', mx: 'pc', y: 'fam:fosiles', fy: 'consumo', my: 'pc' }],
+  ['Biomasa y densidad', { x: 'dens', y: 'fam:biomasa', fy: 'produccion', my: 'pc', aj: true }],
+  ['Biomasa y población', { x: 'pob', y: 'fam:biomasa', fy: 'produccion', my: 'tot', aj: true }],
+  ['Fósiles y PIB', { x: 'pib', mx: 'tot', y: 'fam:fosiles', fy: 'consumo', my: 'tot', aj: true }],
+  ['Energía y bienestar', { x: 'fam:fosiles', fx: 'consumo', mx: 'pc', y: 'idha' }],
+  ['Exportar biomasa', { x: 'pib', mx: 'pc', y: 'fam:biomasa', fy: 'exportaciones', my: 'pc' }],
+  ['Cobre', { x: 'pib', mx: 'pc', y: 'min:copper__mine_content', fy: 'produccion', my: 'pc' }],
+  ['Materiales (IRP)', { x: 'pib', mx: 'pc', y: 'irp:total', fy: 'consumo', my: 'pc' }],
 ];
-const DEF = { x: 'pibpc', fx: 'produccion', y: 'fam:biomasa', fy: 'produccion', p: ['USA', 'ARG', 'ESP', 'CHN', 'IND'] };
+const DEF = { x: 'pib', fx: 'produccion', y: 'fam:biomasa', fy: 'produccion', p: ['USA', 'ARG', 'ESP', 'CHN', 'IND'] };
+const MIN_AJUSTE = 10;
 const PROD_DEF = 'agg:fao:cereales';
 const MAX_P = 10;
 const PASO_MS = 220;
@@ -70,6 +80,29 @@ function fmtPob(p) {
   if (p >= 1e9) return `${num(p / 1e9, 2)} mil millones de hab.`;
   if (p >= 1e6) return `${num(p / 1e6, p < 1e7 ? 2 : 1)} millones de hab.`;
   return `${num(p, 0)} hab.`;
+}
+// rótulos cortos de las marcas de un eje logarítmico de totales (cada marca con su unidad)
+function pobCorta(v) {
+  if (v >= 1e9) return `${num(v / 1e9, decS(v / 1e9))} mil mill.`;
+  if (v >= 1e6) return `${num(v / 1e6, decS(v / 1e6))} mill.`;
+  if (v >= 1e3) return `${num(v / 1e3, decS(v / 1e3))} mil`;
+  return num(v, decS(v));
+}
+// total con su unidad, escalado (t → kt, Mt, Gt; PJ → EJ), con cifras significativas para que lo pequeño no salga «0»
+function totCorta(v, unidad) {
+  if (v == null || !isFinite(v)) return '—';
+  const a = Math.abs(v), f = (x, u) => `${minus(num(x, decS(x)))} ${u}`;
+  if (unidad === 't') return a >= 1e9 ? f(v / 1e9, 'Gt') : a >= 1e6 ? f(v / 1e6, 'Mt') : a >= 1e3 ? f(v / 1e3, 'kt') : f(v, 't');
+  if (unidad === 'PJ') return a >= 1e3 ? f(v / 1e3, 'EJ') : f(v, 'PJ');
+  if (unidad === 'quilates') return a >= 1e6 ? f(v / 1e6, 'M quilates') : f(v, 'quilates');
+  return f(v, unidad);
+}
+function dinero(v, corto = false) {
+  const u = corto ? ['bill.', 'mil mill.', 'mill.'] : ['billones', 'mil millones', 'millones'];
+  if (Math.abs(v) >= 1e12) return `${num(v / 1e12, decS(v / 1e12))} ${u[0]} $`;
+  if (Math.abs(v) >= 1e9) return `${num(v / 1e9, decS(v / 1e9))} ${u[1]} $`;
+  if (Math.abs(v) >= 1e6) return `${num(v / 1e6, decS(v / 1e6))} ${u[2]} $`;
+  return `${num(v, 0)} $`;
 }
 let _cv;
 function anchoTxt(t, fs, peso = 500, fam = "'IBM Plex Sans', 'Segoe UI', sans-serif") {
@@ -165,23 +198,26 @@ export async function montar(ctx) {
 
   // ───────── estado (en la URL, claves propias) ─────────
   const q = ctx.param;
-  const okInd = (id) => ['pibpc', 'idh', 'idha'].includes(id) || /^irp:(total|biomasa|metales|minerales|fosiles)$/.test(id || '')
+  // ids de indicador: pib (con medida por habitante o total; «pibpc», el de los enlaces de antes, es pib por habitante),
+  // pob, dens, idh, idha, irp:<familia|total> y los productos de las bases (fam:biomasa, fam:fosiles, agr:…, min:…, fos:…)
+  const okInd = (id) => ['pib', 'pibpc', 'pob', 'dens', 'idh', 'idha'].includes(id) || /^irp:(total|biomasa|metales|minerales|fosiles)$/.test(id || '')
     || (I.prod.has(id) && !id.startsWith('agg:mf:'));
   const okFl = (f) => ORDEN_FL.includes(f);
   const lg = (v) => (v === 'log' ? true : v === 'lin' ? false : null);
+  const ind0 = (v, d) => { const id = okInd(v) ? v : d; return id === 'pibpc' ? 'pib' : id; };
   const E = {
-    x: okInd(q('x')) ? q('x') : DEF.x, fx: okFl(q('fx')) ? q('fx') : DEF.fx, lx: lg(q('lx')),
-    y: okInd(q('y')) ? q('y') : DEF.y, fy: okFl(q('fy')) ? q('fy') : DEF.fy, ly: lg(q('ly')),
+    x: ind0(q('x'), DEF.x), fx: okFl(q('fx')) ? q('fx') : DEF.fx, lx: lg(q('lx')), mx: q('mx') === 'tot' ? 'tot' : 'pc',
+    y: ind0(q('y'), DEF.y), fy: okFl(q('fy')) ? q('fy') : DEF.fy, ly: lg(q('ly')), my: q('my') === 'tot' ? 'tot' : 'pc',
     an: +q('an') || 0,
     p: (q('p') ?? DEF.p.join(',')).split(',').filter((id) => PAIS.has(id)).slice(0, MAX_P),
-    est: q('est') !== '0', reg: REGIONES.includes(q('reg')) ? q('reg') : '',
+    est: q('est') !== '0', reg: REGIONES.includes(q('reg')) ? q('reg') : '', aj: q('ajuste') === '1',
   };
   const LOG = (k) => (k === 'x' ? (E.lx ?? X.logDef) : (E.ly ?? Y.logDef));
   function guardar() {
     const P = {
-      x: E.x, fx: X?.flujos ? E.fx : null, lx: E.lx == null ? null : E.lx ? 'log' : 'lin',
-      y: E.y, fy: Y?.flujos ? E.fy : null, ly: E.ly == null ? null : E.ly ? 'log' : 'lin',
-      an: R ? E.an : null, p: E.p.join(','), est: E.est ? null : '0', reg: E.reg || null,
+      x: E.x, fx: X?.flujos ? E.fx : null, mx: X?.medidas ? E.mx : null, lx: E.lx == null ? null : E.lx ? 'log' : 'lin',
+      y: E.y, fy: Y?.flujos ? E.fy : null, my: Y?.medidas ? E.my : null, ly: E.ly == null ? null : E.ly ? 'log' : 'lin',
+      an: R ? E.an : null, p: E.p.join(','), est: E.est ? null : '0', reg: E.reg || null, ajuste: E.aj ? '1' : null,
     };
     for (const [k, v] of Object.entries(P)) ctx.ponerParam(k, v);
   }
@@ -200,13 +236,49 @@ export async function montar(ctx) {
   }
   const flNom = (p, f) => (f === 'produccion' ? (p && p.extraccion === false ? 'producción' : 'extracción')
     : f === 'consumo' ? 'consumo aparente' : f === 'exportaciones' ? 'exportación' : 'importación');
-  async function prepararInd(id, fl) {
-    if (id === 'pibpc') {
-      const serie = (t) => PIB.paises[t]?.pib_pc || null;
+  // ¿la base da toda la serie como estimada? (el PIB total y el IDH de la base curada): entonces la marca burbuja a burbuja
+  // no distingue nada; se dice una vez en la leyenda y el estado de cada cifra sigue en el tooltip
+  function todoEstimado(serie) {
+    let n = 0;
+    for (const t of PAISES) {
+      const s = serie(t.id);
+      if (!s?.e) continue;
+      for (let i = 0; i < s.v.length; i++) { if (s.v[i] == null) continue; if (s.e[i] !== 'e') return false; n++; }
+    }
+    return n > 0;
+  }
+  async function prepararInd(id, fl, md = 'pc') {
+    const tot = md === 'tot';
+    if (id === 'pib') {
+      const serie = (t) => PIB.paises[t]?.[tot ? 'pib' : 'pib_pc'] || null;
       return {
-        tipo: 'pib', id, pc: false, logDef: true, nom: 'PIB por habitante', corto: 'PIB por hab.', rango: rangoDe(serie), serie,
+        tipo: 'pib', id, pc: false, tot, medidas: true, logDef: true, nom: tot ? 'PIB' : 'PIB por habitante', corto: tot ? 'PIB' : 'PIB por hab.',
+        rango: rangoDe(serie), serie, todoEst: todoEstimado(serie),
         fuente: 'base del PIB (dólares internacionales de 2011, PPA; la misma que CHE)', fuenteCorta: 'base del PIB',
         esEst: (e) => e === 'e', estTxt: (e) => (e === 'e' ? 'estimado por la base del PIB' : 'de fuente'),
+      };
+    }
+    if (id === 'pob') {
+      const serie = (t) => POB.get(t) || null;
+      return {
+        tipo: 'pob', id, pc: false, logDef: true, nom: 'Población', corto: 'Población', rango: rangoDe(serie), serie,
+        fuente: 'base de población', fuenteCorta: 'base de población', esEst: () => false, estTxt: () => 'base de población, que no da estado por cifra',
+      };
+    }
+    if (id === 'dens') {
+      const SUP = (await cargar('data/superficie.json').catch(() => null))?.paises || {};
+      const serie = (t) => POB.get(t) || null;
+      return {
+        tipo: 'dens', id, pc: false, logDef: true, nom: 'Densidad de población', corto: 'Densidad', rango: rangoDe(serie), serie,
+        fuente: 'población y superficie de tierra de la base de población', fuenteCorta: 'base de población (con su superficie)',
+        // población del año ÷ superficie de tierra de hoy (cifra fija por país); sin superficie, sin cifra
+        cifra: (t, a) => {
+          const p = valor(POB.get(t), a), s = SUP[t];
+          if (!(p > 0) || !(s?.km2 > 0)) return null;
+          const e = s.e === 'e' ? 'e' : 'o';
+          return { v: p / s.km2, e, est: e === 'e', extra: `${fmtPob(p)} ÷ ${num(s.km2, 0)} km²` };
+        },
+        esEst: (e) => e === 'e', estTxt: (e) => (e === 'e' ? 'superficie estimada por la base de población' : 'población y superficie de la base de población'),
       };
     }
     if (id === 'idh' || id === 'idha') {
@@ -214,7 +286,7 @@ export async function montar(ctx) {
       const k = id === 'idh' ? 'idh' : 'idh_aumentado';
       const serie = (t) => D.paises?.[t]?.[k] || null;
       return {
-        tipo: 'idh', id, pc: false, logDef: false, rango: rangoDe(serie), serie,
+        tipo: 'idh', id, pc: false, logDef: false, rango: rangoDe(serie), serie, todoEst: todoEstimado(serie),
         nom: id === 'idh' ? 'Índice de desarrollo humano (IDH)' : 'IDH aumentado (histórico)', corto: id === 'idh' ? 'IDH' : 'IDH aumentado',
         fuente: id === 'idh' ? 'IDH de la base curada' : 'IDH aumentado histórico (fórmula de Prados de la Escosura)',
         fuenteCorta: id === 'idh' ? 'base del IDH' : 'IDH aumentado',
@@ -238,8 +310,8 @@ export async function montar(ctx) {
       };
       const flN = f === 'consumo' ? 'consumo doméstico (DMC)' : 'extracción doméstica';
       return {
-        tipo: 'irp', id, fl: f === 'consumo' ? 'consumo' : 'produccion', flujos: ['produccion', 'consumo'], pc: true, logDef: true, unidad: 't',
-        nom: `IRP (ONU) · ${IRP_CAT[cat]}: ${flN}`, corto: `IRP · ${IRP_CAT[cat]}, ${f === 'consumo' ? 'DMC' : 'extracción'}`,
+        tipo: 'irp', id, fl: f === 'consumo' ? 'consumo' : 'produccion', flujos: ['produccion', 'consumo'], pc: !tot, tot, medidas: true, logDef: true, unidad: 't',
+        nom: `IRP (ONU) · ${IRP_CAT[cat]}: ${flN}${tot ? ' total' : ''}`, corto: `IRP · ${IRP_CAT[cat]}, ${f === 'consumo' ? 'DMC' : 'extracción'}${tot ? ' total' : ''}`,
         rango: [D.anios[0], D.anios[D.anios.length - 1]], serie,
         fuente: 'cuentas de flujos de materiales del IRP de la ONU (edición 2021, toneladas), otra base', fuenteCorta: 'cuentas del IRP (ONU)',
         esEst: () => false, estTxt: () => 'cifra del IRP, que no da estado por cifra',
@@ -250,9 +322,10 @@ export async function montar(ctx) {
     const f = flujos.includes(fl) ? fl : flujos[0];
     const mat = id === 'fam:biomasa' ? 'Biomasa agraria' : id === 'fam:fosiles' ? 'Combustibles fósiles' : p.nombre;
     const detalle = p.base === 'minerales' && p.detalle ? ` (${p.detalle.replace(/\s*\((no )?procesado\)\s*$/, '')})` : '';
+    const t_ = tot ? ' total' : '';
     return {
-      tipo: 'veta', id, p, F, fl: f, flujos, pc: true, logDef: true, unidad: p.unidad, mat,
-      nom: `${mat}${detalle}: ${flNom(p, f)}`, nomCorto: `${mat}: ${flNom(p, f)}`, corto: `${mat}, ${flNom(p, f)}`,
+      tipo: 'veta', id, p, F, fl: f, flujos, pc: !tot, tot, medidas: true, logDef: true, unidad: p.unidad, mat,
+      nom: `${mat}${detalle}: ${flNom(p, f)}${t_}`, nomCorto: `${mat}: ${flNom(p, f)}${t_}`, corto: `${mat}, ${flNom(p, f)}${t_}`,
       rango: [Math.max(1850, p.a0 || 1850), F.a1_bueno?.[f] ?? p.a1_bueno?.[f] ?? p.a1], serie: (t) => F.flujos[f]?.[t] || null,
       fuente: `${{ agricultura: 'base agraria', minerales: 'base de minerales', fosiles: 'base de fósiles' }[p.base] || 'base'} (${p.unidad === 'PJ' ? 'petajulios' : p.unidad === 't' ? 'toneladas' : p.unidad})`,
       fuenteCorta: { agricultura: 'base agraria', minerales: 'base de minerales', fosiles: 'base de fósiles' }[p.base] || 'base',
@@ -261,6 +334,7 @@ export async function montar(ctx) {
   }
   // cifra de un país en un año: la de la base o, por habitante, ÷ la población del mismo año (sin población, sin cifra)
   function cifra(ind, t, a) {
+    if (ind.cifra) return ind.cifra(t, a);
     const s = ind.serie(t), v = valor(s, a);
     if (v == null) return null;
     const e = s.e ? estado(s, a) : '';
@@ -287,7 +361,7 @@ export async function montar(ctx) {
         if (!cx) continue;
         const cy = cifra(Y, t.id, a);
         if (!cy) continue;
-        fila[i] = { id: t.id, t, a, x: cx.v, y: cy.v, cx, cy, pob: p, est: cx.est || cy.est };
+        fila[i] = { id: t.id, t, a, x: cx.v, y: cy.v, cx, cy, pob: p, est: (cx.est && !X.todoEst) || (cy.est && !Y.todoEst) };
         cnt[i]++; alguno = true;
       }
       if (alguno) porPais.set(t.id, fila);
@@ -317,17 +391,39 @@ export async function montar(ctx) {
   }
 
   // ───────── formato ─────────
-  function unidadEje(ind, max) {
-    if (ind.tipo === 'pib') return { k: 1, u: 'dólares de 2011 (PPA)', uc: '$', fmt: (v) => `${num(v, 0)} $` };
+  function unidadEje(ind, max, log) {
+    // k multiplica la cifra para el eje; u y uc, unidad larga y corta del rótulo; fmt, la cifra del tooltip; marca, el
+    // rótulo de cada marca en escala log de los totales (cada una con su unidad: 1 kt, 1 Mt, 1 Gt…)
+    if (ind.tipo === 'pib' && !ind.tot) return { k: 1, u: 'dólares de 2011 (PPA)', uc: '$', fmt: (v) => `${num(v, 0)} $` };
+    if (ind.tipo === 'pib') {
+      if (log) return { k: 1e-9, u: 'miles de millones de dólares de 2011 (PPA)', uc: 'mil mill. $', fmt: (v) => dinero(v / 1e-9) };
+      const [k, u] = max >= 1e12 ? [1e-12, 'billones'] : max >= 1e9 ? [1e-9, 'miles de millones'] : [1e-6, 'millones'];
+      return { k, u: `${u} de dólares de 2011 (PPA)`, uc: `${u} de $`, fmt: (v) => dinero(v / k) };
+    }
     if (ind.tipo === 'idh') return { k: 1, u: 'índice de 0 a 1', uc: '0-1', fmt: (v) => num(v, 3) };
+    if (ind.tipo === 'dens') return { k: 1, u: 'habitantes por km²', uc: 'hab./km²', fmt: (v) => `${fmtN(v)} hab./km²` };
+    if (ind.tipo === 'pob') {
+      if (log) return { k: 1, u: 'habitantes', uc: 'hab.', fmt: (v) => fmtPob(v), marca: pobCorta };
+      const [k, u] = max >= 1e9 ? [1e-9, 'miles de millones de habitantes'] : max >= 1e6 ? [1e-6, 'millones de habitantes'] : [1e-3, 'miles de habitantes'];
+      return { k, u, uc: u.replace(' de habitantes', ' de hab.'), fmt: (v) => fmtPob(v / k) };
+    }
+    if (ind.tot) {
+      const larga = ind.unidad === 'PJ' ? 'petajulios' : ind.unidad === 't' ? 'toneladas' : ind.unidad;
+      if (log) return { k: 1, u: larga, uc: ind.unidad, fmt: (v) => totCorta(v, ind.unidad), marca: (v) => totCorta(v, ind.unidad) };
+      const { k, u } = escalaUnidad(max, ind.unidad);
+      return { k: 1 / k, u, uc: u, fmt: (v) => totCorta(v * k, ind.unidad) };
+    }
     const L = ESC_HAB[ind.unidad] || ESC_HAB.t;
     const e = L.find(([k]) => max * k >= 1) || L[L.length - 1];
-    return { k: e[0], u: e[1], uc: e[2], fmt: (v) => `${fmtN(v * e[0])} ${e[2]}` };
+    return { k: e[0], u: e[1], uc: e[2], fmt: (v) => `${fmtN(v)} ${e[2]}` };
   }
+  // el tooltip lleva la cifra tal como la dibuja el eje (fmt recibe la cifra ya multiplicada por k)
   function lineaTip(ind, c, u) {
-    let h = `${esc(ind.corto)}: <span class="n">${u.fmt(c.v)}</span>`;
-    if (ind.pc) h += ` <span class="gris">(${cantidad(c.bruto, ind.unidad)} en total)</span>`;
-    return `${h}<br><span class="gris">&nbsp;&nbsp;${esc(ind.estTxt(c.e))}${c.est && E.est ? ' · señalado' : ''}</span>`;
+    let h = `${esc(ind.corto)}: <span class="n">${u.fmt(c.v * u.k)}</span>`;
+    if (ind.pc) h += ` <span class="gris">(${totCorta(c.bruto, ind.unidad)} en total)</span>`;
+    if (c.extra) h += ` <span class="gris">(${esc(c.extra)})</span>`;
+    const marca = c.est && E.est ? (ind.todoEst ? ' · toda la serie' : ' · señalado') : '';
+    return `${h}<br><span class="gris">&nbsp;&nbsp;${esc(ind.estTxt(c.e))}${marca}</span>`;
   }
   function tipDe(d, tray) {
     const sigue = E.p.includes(d.id);
@@ -419,8 +515,9 @@ export async function montar(ctx) {
     }
     const W = Math.max(60, plot.clientWidth), H = Math.max(60, plot.clientHeight);
     const fs = fsEje();
-    const ux = unidadEje(X, d3.max(vx, Math.abs)), uy = unidadEje(Y, d3.max(vy, Math.abs));
     const lx = LOG('x'), ly = LOG('y');
+    const ux = unidadEje(X, d3.max(vx, Math.abs), lx), uy = unidadEje(Y, d3.max(vy, Math.abs), ly);
+    const fmX = (v, paso) => (lx && ux.marca ? ux.marca(v) : fmtMarca(v, lx, paso)), fmY = (v, paso) => (ly && uy.marca ? uy.marca(v) : fmtMarca(v, ly, paso));
     const dom = (vals, k, log, ind) => {
       if (ind.tipo === 'idh' && !log) return [0, 1];
       const lo = d3.min(vals) * k, hi = d3.max(vals) * k;
@@ -429,12 +526,14 @@ export async function montar(ctx) {
       return [lo < 0 ? lo - pad : 0, hi + pad];
     };
     const m = { t: Math.round(fs * 2.1), r: 12, b: Math.round(fs * 3.2), l: 40 };
-    const y = (ly ? d3.scaleLog() : d3.scaleLinear()).domain(dom(vy, uy.k, ly, Y)).range([H - m.b, m.t]);
-    const ty = ly ? marcasLog(y, () => fs * 1.5) : marcasLin(y, () => fs * 1.6, Math.max(2, Math.round((H - m.t - m.b) / (fs * 3.2))));
+    // las escalas se meten media burbuja grande hacia dentro, para que las mayores no se corten en el borde
+    const rMax = Math.max(12, Math.min(46, Math.min(W - 70, H - m.t - m.b) * 0.085)), pad = Math.round(rMax * 0.55);
+    const y = (ly ? d3.scaleLog() : d3.scaleLinear()).domain(dom(vy, uy.k, ly, Y)).range([H - m.b - pad, m.t + pad]);
+    const ty = ly ? marcasLog(y, () => fs * 2.3) : marcasLin(y, () => fs * 1.8, Math.max(2, Math.round((H - m.t - m.b) / (fs * 3.2))));
     const pasoY = ty.length > 1 ? Math.abs(ty[1] - ty[0]) : 1;
-    m.l = Math.ceil(d3.max(ty, (v) => anchoTxt(fmtMarca(v, ly, pasoY), fs, 400, MONO)) || 20) + 12;
-    const x = (lx ? d3.scaleLog() : d3.scaleLinear()).domain(dom(vx, ux.k, lx, X)).range([m.l, W - m.r]);
-    const wx = (v, paso) => anchoTxt(fmtMarca(v, lx, paso), fs, 400, MONO);
+    m.l = Math.ceil(d3.max(ty, (v) => anchoTxt(fmY(v, pasoY), fs, 400, MONO)) || 20) + 12;
+    const x = (lx ? d3.scaleLog() : d3.scaleLinear()).domain(dom(vx, ux.k, lx, X)).range([m.l + pad, W - m.r - pad]);
+    const wx = (v, paso) => anchoTxt(fmX(v, paso), fs, 400, MONO);
     let tx = lx ? marcasLog(x, (a, b) => (wx(a) + wx(b)) / 2 + 10)
       : marcasLin(x, (a, b) => (wx(a, Math.abs(a - b)) + wx(b, Math.abs(a - b))) / 2 + 10, Math.max(2, Math.round((W - m.l - m.r) / 90)));
     const pasoX = tx.length > 1 ? Math.abs(tx[1] - tx[0]) : 1;
@@ -446,11 +545,11 @@ export async function montar(ctx) {
     const gE = svg.append('g').attr('class', 'eje');
     ty.forEach((v) => {
       gE.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(v)).attr('y2', y(v));
-      gE.append('text').attr('x', m.l - 6).attr('y', y(v)).attr('dy', '0.34em').attr('text-anchor', 'end').text(fmtMarca(v, ly, pasoY));
+      gE.append('text').attr('x', m.l - 6).attr('y', y(v)).attr('dy', '0.34em').attr('text-anchor', 'end').text(fmY(v, pasoY));
     });
     tx.forEach((v) => {
       gE.append('line').attr('x1', x(v)).attr('x2', x(v)).attr('y1', m.t).attr('y2', H - m.b);
-      gE.append('text').attr('x', x(v)).attr('y', H - m.b + fs + 3).attr('text-anchor', 'middle').text(fmtMarca(v, lx, pasoX));
+      gE.append('text').attr('x', x(v)).attr('y', H - m.b + fs + 3).attr('text-anchor', 'middle').text(fmX(v, pasoX));
     });
     gE.append('line').attr('class', 'base').attr('x1', m.l).attr('x2', W - m.r).attr('y1', H - m.b).attr('y2', H - m.b);
     gE.append('line').attr('class', 'base').attr('x1', m.l).attr('x2', m.l).attr('y1', m.t).attr('y2', H - m.b);
@@ -469,11 +568,14 @@ export async function montar(ctx) {
       .attr('text-anchor', 'middle').style('font-size', `${Math.round(Math.max(28, Math.min(hP * 0.36, wP * 0.26)))}px`);
     const gTr = svg.append('g').attr('class', 'cp-tray');
     const gB = svg.append('g').attr('class', 'cp-burbujas');
+    // línea de ajuste: encima de las burbujas, recortada al marco de la gráfica
+    const idClip = `cp-clip-${Math.random().toString(36).slice(2, 8)}`;
+    svg.append('clipPath').attr('id', idClip).append('rect').attr('x', m.l).attr('y', m.t).attr('width', wP).attr('height', hP);
+    const gAj = svg.append('g').attr('class', 'cp-ajuste').attr('clip-path', `url(#${idClip})`).attr('pointer-events', 'none');
     const gL = svg.append('g').attr('class', 'cp-etq');
     const aro = svg.append('circle').attr('fill', 'none').attr('stroke', TINTA).attr('stroke-width', 1.5).attr('display', 'none').attr('pointer-events', 'none');
-    const rMax = Math.max(12, Math.min(46, Math.min(wP, hP) * 0.085));
     const rad = (p) => Math.max(2, rMax * Math.sqrt(p / pmax));
-    S = { svg, x, y, ux, uy, rad, rMax, pmax, m, W, H, fs, gTr, gB, gL, marca, aro, pts: [], cand: [] };
+    S = { svg, x, y, ux, uy, lx, ly, rad, rMax, pmax, m, W, H, fs, gTr, gB, gAj, gL, marca, aro, pts: [], cand: [], ajuste: null };
     // capa de eventos: la burbuja de encima bajo el puntero o la más cercana (las pequeñas se tocan sin acertar el punto)
     const capa = svg.append('rect').attr('class', 'cp-capa').attr('width', W).attr('height', H).attr('fill', 'transparent');
     const mostrar = (ev) => {
@@ -497,6 +599,24 @@ export async function montar(ctx) {
       });
     pintarAnio();
     tamDib = tamGrafica();
+  }
+  // mínimos cuadrados ordinarios de y sobre x con los países dibujados ese año (sin pesos). En un eje logarítmico se usa el
+  // logaritmo decimal de la cifra; en uno lineal, la cifra tal como la dice el eje. Describe la nube de ese año: no estima
+  // ninguna cifra ni dice causa (build/build_veta.py > CALCULOS_DEL_VISOR).
+  function ajuste(pts) {
+    const tr = (v, log) => (log ? Math.log10(v) : v);
+    const P = pts.map((d) => [tr(d.x * S.ux.k, S.lx), tr(d.y * S.uy.k, S.ly)]).filter(([a, b]) => isFinite(a) && isFinite(b));
+    const n = P.length;
+    if (n < MIN_AJUSTE) return { ok: false, n };
+    const mx = d3.mean(P, (p) => p[0]), my = d3.mean(P, (p) => p[1]);
+    let sxx = 0, syy = 0, sxy = 0;
+    for (const [a, b] of P) { sxx += (a - mx) ** 2; syy += (b - my) ** 2; sxy += (a - mx) * (b - my); }
+    if (!(sxx > 0)) return { ok: false, n };
+    const b = sxy / sxx, r2 = syy > 0 ? (sxy * sxy) / (sxx * syy) : 0;
+    const [x0, x1] = d3.extent(P, (p) => p[0]);
+    const elas = S.lx && S.ly;
+    const txt = `${elas ? 'elasticidad' : 'pendiente'} ${elas ? minus(num(b, 2)) : fmtN(b)} · R² ${num(r2, 2)} · ${n} países`;
+    return { ok: true, n, a: my - b * mx, b, r2, x0, x1, elas, txt };
   }
   function buscar(px, py) {
     if (!S) return null;
@@ -573,9 +693,26 @@ export async function montar(ctx) {
       .attr('stroke', (d) => (d.est && E.est ? col(d) : sel.has(d.id) ? TINTA : d3.color(col(d)).darker(0.7)))
       .attr('stroke-width', (d) => (sel.has(d.id) ? (d.est && E.est ? 3.2 : 2.2) : d.est && E.est ? 1.8 : 0.8))
       .order();
-    // rótulos de los elegidos, sin pisarse
     S.gL.selectAll('*').remove();
     const cajas = [], fs = S.fs;
+    // línea de ajuste del año (mínimos cuadrados sobre los países dibujados; en el eje log, sobre los logaritmos)
+    S.gAj.selectAll('*').remove();
+    S.ajuste = E.aj ? ajuste(pts) : null;
+    if (S.ajuste?.ok) {
+      const A = S.ajuste, inv = (t, log) => (log ? 10 ** t : t);
+      const P0 = [S.x(inv(A.x0, S.lx)), S.y(inv(A.a + A.b * A.x0, S.ly))], P1 = [S.x(inv(A.x1, S.lx)), S.y(inv(A.a + A.b * A.x1, S.ly))];
+      const ln = (c, w) => S.gAj.append('line').attr('x1', P0[0]).attr('y1', P0[1]).attr('x2', P1[0]).attr('y2', P1[1]).attr('stroke', c)
+        .attr('stroke-width', w).attr('stroke-linecap', 'round');
+      ln('#fff', 4.5); ln(TINTA, 1.8);
+      // rótulo en la esquina de arriba que deja libre la recta (si sube, la izquierda; si baja, la derecha), con una
+      // muestra de la recta delante
+      const t = A.txt, { m } = S, w = anchoTxt(t, fs * 0.95, 600), sube = P1[1] <= P0[1];
+      const x0 = sube ? m.l + 8 : S.W - m.r - 8 - w - 22, yy = m.t + fs + 2;
+      S.gL.append('line').attr('x1', x0).attr('x2', x0 + 16).attr('y1', yy - fs * 0.35).attr('y2', yy - fs * 0.35).attr('stroke', TINTA).attr('stroke-width', 1.8);
+      S.gL.append('text').attr('class', 'rotulo fuerte cp-aj-txt').attr('x', x0 + 22).attr('y', yy).text(t);
+      cajas.push([x0, yy - fs, x0 + 22 + w, yy + 3]);
+    }
+    // rótulos de los elegidos, sin pisarse
     pts.filter((d) => sel.has(d.id)).sort((p, qq) => p.py - qq.py).forEach((d) => {
       const t = d.t.nombre, w = anchoTxt(t, fs, 600);
       let der = d.px + d.r + 4 + w <= S.W - 2, xx = der ? d.px + d.r + 4 : d.px - d.r - 4, yy = d.py + fs * 0.35;
@@ -615,13 +752,15 @@ export async function montar(ctx) {
     }
     const selSin = E.p.filter((id) => { const d = porPais.get(id)?.[i]; return !dibujable(d); });
     if (selSin.length) notas.push(`sin cifra en ${a}: ${esc(selSin.map(nombre).join(', '))}`);
+    if (S.ajuste && !S.ajuste.ok) notas.push(`línea de ajuste: ${S.ajuste.n} países, no se dibuja (hacen falta ${MIN_AJUSTE})`);
+    if (E.est) for (const ind of [X, Y]) if (ind.todoEst) notas.push(`${esc(ind.corto)}: su base lo da entero como estimado, sin marca por burbuja`);
     L.innerHTML = `<div class="leyenda cp-ley">${regs.join('')}${est}${tam}</div><p class="cp-cuenta">${notas.join(' · ')}</p>`;
   }
   // entidades históricas (y territorios sin población) con cifra de la base ese año en algún eje de VETA o del IRP
   function sinPoblacion(a) {
     const out = new Map();
     for (const ind of [X, Y]) {
-      if (!ind.pc) continue;
+      if (ind.tipo !== 'veta') continue;
       const ids = ind.tipo === 'veta' ? Object.keys(ind.F.flujos[ind.fl] || {}) : [];
       for (const id of ids) {
         if (POB.has(id) || out.has(id)) continue;
@@ -638,7 +777,8 @@ export async function montar(ctx) {
   function pintarPie() {
     const el = ctx.pie.querySelector('.cp-pie');
     const f = [...new Set([X.fuenteCorta, Y.fuenteCorta])].join(' y ');
-    el.innerHTML = `Fuentes: ${esc(f)}; población: su base. Por habitante = cifra ÷ población del mismo año; nada se rellena ni se interpola. `
+    const dens = [X, Y].some((ind) => ind.tipo === 'dens') ? ' Densidad = población ÷ superficie de tierra.' : '';
+    el.innerHTML = `Fuentes: ${esc(f)}; población: su base. Por habitante = cifra ÷ población del mismo año.${dens} Nada se rellena ni se interpola. `
       + '<button type="button" class="an-info-txt" data-info="1">Cómo se lee</button>';
     el.querySelector('[data-info]').addEventListener('click', abrirAyuda);
   }
@@ -649,12 +789,17 @@ export async function montar(ctx) {
       <p>Con <b>▶</b> se recorren los años; con la barra o las flechas, se va a uno. Pulsa una burbuja, o búscala en «Países», para seguir su <b>trayectoria</b>: la línea une sus posiciones año a año desde el primer año de la gráfica. Pulsar un punto de la trayectoria lleva a ese año.</p>
       <h3>Lo que calcula el visor</h3>
       <span class="formula">por habitante = cifra del país ÷ población del mismo año</span>
-      <p>Nada más. El visor no estima, no rellena huecos, no interpola ni suaviza. Un país al que le falta una de las dos cifras (o la población) un año no tiene burbuja ese año: sale en la cuenta «sin cifra» y su trayectoria se corta. Entre un año y el siguiente las burbujas saltan: no se dibujan posiciones intermedias.</p>
+      <span class="formula">densidad = población del año ÷ superficie de tierra</span>
+      <p>Y la línea de ajuste, si se enciende (abajo). Nada más. El visor no estima, no rellena huecos, no interpola ni suaviza. Un país al que le falta una de las dos cifras (o la población) un año no tiene burbuja ese año: sale en la cuenta «sin cifra» y su trayectoria se corta. Entre un año y el siguiente las burbujas saltan: no se dibujan posiciones intermedias.</p>
       <p>Los ejes no se mueven al pasar los años: abarcan todas las cifras del recorrido. El recorrido acaba en el último año en que hay burbujas de la mayoría de los países (al menos el 60 % de los de los diez años anteriores).</p>
       <h3>Escala logarítmica</h3>
       <p>De partida, los dos ejes van en escala logarítmica: cada marca multiplica la anterior (por 10, o por 2 y 5), y así caben a la vez países que se separan en cientos de veces. El cero y las cifras negativas no caben en ella y se cuentan aparte; con «lineal» sí salen. El IDH, que es un índice de 0 a 1, va en lineal de partida.</p>
       <h3>Lo estimado</h3>
-      <p>Con «señalar lo estimado», la burbuja sale <b>blanca con el borde de color</b> cuando alguna de sus dos cifras la estima su base (estado «estimado» o «cero por regla»), y el tramo de la trayectoria, a trazos. El PIB por habitante lleva el estado de la base del PIB. El IDH de la base curada lo da su base entero como estimado: con él todas las burbujas salen señaladas. Las cuentas del IRP no dan estado por cifra y no se señalan. La población no lleva estado. El estado de cada cifra sale siempre al pasar el ratón.</p>
+      <p>Con «señalar lo estimado», la burbuja sale <b>blanca con el borde de color</b> cuando alguna de sus dos cifras la estima su base (estado «estimado» o «cero por regla»), y el tramo de la trayectoria, a trazos. El PIB por habitante lleva el estado de la base del PIB. El PIB total y el IDH de la base curada los dan sus bases enteros como estimados: con ellos la marca no distinguiría nada, así que no se señala burbuja a burbuja y la leyenda lo dice. La densidad es estimada si lo es la superficie. Las cuentas del IRP no dan estado por cifra y no se señalan. La población no lleva estado. El estado de cada cifra sale siempre al pasar el ratón.</p>
+      <h3>Por habitante o total</h3>
+      <p>Las series de VETA, el PIB y las cuentas del IRP se pueden ver por habitante o en total, eje a eje. En total, el eje dice la cifra con su unidad (toneladas, petajulios o la del producto; el PIB, en dólares de 2011). La población es la de la base de población, la misma que da el área de las burbujas; la densidad divide la población de cada año entre la superficie de tierra de hoy del país (una cifra fija de la base de población). Sin superficie, no hay densidad. Nunca se juntan unidades distintas en un eje.</p>
+      <h3>La línea de ajuste</h3>
+      <p>Con «línea de ajuste», una recta de mínimos cuadrados sobre los países dibujados en el año que se ve: sobre los logaritmos en un eje logarítmico y sobre la cifra en uno lineal. El rótulo da la pendiente (con los dos ejes en log, la elasticidad: cuánto sube en porcentaje lo de arriba por cada 1 % más de lo de abajo), el R² (qué parte de la dispersión recoge la recta, de 0 a 1) y cuántos países entran. Los ceros y negativos no caben en log y no entran. Con menos de ${MIN_AJUSTE} países no se dibuja. Se recalcula en cada año. <b>Es una descripción de la nube de puntos de ese año: no estima ninguna cifra ni dice causa.</b></p>
       <h3>Los materiales</h3>
       <p>Las familias que se pueden sumar son las que tienen una sola base física: la <b>biomasa agraria</b> (los cultivos primarios de la base agraria, en toneladas de peso fresco; sin pastos, residuos ni madera) y los <b>combustibles fósiles</b> (carbón, petróleo y gas, en petajulios). Los minerales no se suman entre materiales: un mineral es siempre una serie propia, un producto en una etapa (por ejemplo, el cobre contenido en lo que sale de la mina).</p>
       <p>El consumo aparente es extracción + importación − exportación, donde están las tres.</p>
@@ -663,7 +808,7 @@ export async function montar(ctx) {
       <h3>Las entidades históricas</h3>
       <p>La base de minerales trata la URSS, Yugoslavia, la India británica y otras entidades históricas como territorio propio, y aquí nunca se reparten entre países de hoy. Como no tienen población en las bases de VETA, no tienen cifra por habitante ni burbuja (la leyenda dice cuáles tienen cifra cada año). Mientras existen, sus países de hoy no tienen cifra de minerales.</p>
       <h3>Fuentes</h3>
-      <p>Bases de VETA de Juan Infante-Amate y su equipo: agraria, de combustibles fósiles y de minerales; base de población; base del PIB (dólares internacionales de 2011, paridad de poder adquisitivo; la misma que CHE); IDH de la base curada e IDH aumentado histórico (fórmula de Prados de la Escosura); cuentas de flujos de materiales del IRP de la ONU. Cifras de trabajo, provisionales.</p>`;
+      <p>Bases de VETA de Juan Infante-Amate y su equipo: agraria, de combustibles fósiles y de minerales; base de población (con su superficie de tierra); base del PIB (dólares internacionales de 2011, paridad de poder adquisitivo; la misma que CHE); IDH de la base curada e IDH aumentado histórico (fórmula de Prados de la Escosura); cuentas de flujos de materiales del IRP de la ONU. Cifras de trabajo, provisionales.</p>`;
     if (!dlg.open) dlg.showModal();
   }
 
@@ -678,7 +823,8 @@ export async function montar(ctx) {
     let n = 0;
     const paso = (t, ayuda) => `<h3><span class="paso-n">${++n}</span><span>${t}</span>${ayuda ? '<button type="button" class="ayuda-btn" data-info="1" aria-label="Cómo se lee">?</button>' : ''}</h3>`;
     const grupo = (g, ops, sel) => `<div class="pastillas" data-g="${g}">${ops.map(([k, l]) => `<button type="button" class="btn" data-k="${esc(k)}" aria-pressed="${String(k) === String(sel)}">${l}</button>`).join('')}</div>`;
-    const actual = RAPIDAS.findIndex(([, v]) => v.x === E.x && v.y === E.y && (!v.fx || v.fx === E.fx) && (!v.fy || v.fy === E.fy));
+    const actual = RAPIDAS.findIndex(([, v]) => v.x === E.x && v.y === E.y && (!v.fx || v.fx === E.fx) && (!v.fy || v.fy === E.fy)
+      && (!X.medidas || (v.mx || 'pc') === E.mx) && (!Y.medidas || (v.my || 'pc') === E.my));
     let h = paso('Vista rápida', true) + grupo('rap', RAPIDAS.map(([t], k) => [k, t]), actual);
     for (const k of ['x', 'y']) {
       const ind = k === 'x' ? X : Y, id = E[k];
@@ -686,9 +832,9 @@ export async function montar(ctx) {
       const o = (v, t) => `<option value="${v}"${v === val ? ' selected' : ''}>${t}</option>`;
       h += paso(k === 'x' ? 'Eje horizontal' : 'Eje vertical')
         + `<label class="an-campo"><span>Indicador</span><select data-ind="${k}" aria-label="indicador del eje ${k === 'x' ? 'horizontal' : 'vertical'}">`
-        + `<optgroup label="Economía y bienestar">${o('pibpc', 'PIB por habitante')}${o('idh', 'IDH')}${o('idha', 'IDH aumentado (histórico)')}</optgroup>`
-        + `<optgroup label="Bases de VETA, por habitante">${o('fam:biomasa', 'Biomasa agraria (todos los cultivos)')}${o('fam:fosiles', 'Combustibles fósiles (carbón, petróleo y gas)')}${o('prod', 'Un producto…')}</optgroup>`
-        + `<optgroup label="IRP de la ONU, otra base (1970-2019), por habitante">${['total', ...IRP_FAMS].map((c) => o(`irp:${c}`, cap(IRP_CAT[c]))).join('')}</optgroup>`
+        + `<optgroup label="Población, economía y bienestar">${o('pob', 'Población')}${o('dens', 'Densidad de población')}${o('pib', 'PIB')}${o('idh', 'IDH')}${o('idha', 'IDH aumentado (histórico)')}</optgroup>`
+        + `<optgroup label="Bases de VETA">${o('fam:biomasa', 'Biomasa agraria (todos los cultivos)')}${o('fam:fosiles', 'Combustibles fósiles (carbón, petróleo y gas)')}${o('prod', 'Un producto…')}</optgroup>`
+        + `<optgroup label="IRP de la ONU, otra base (1970-2019)">${['total', ...IRP_FAMS].map((c) => o(`irp:${c}`, cap(IRP_CAT[c]))).join('')}</optgroup>`
         + '</select></label>';
       if (val === 'prod') {
         h += `<div class="an-elegido"><b>${esc(ind.p.nombre)}</b><small>${esc([ind.p.detalle, ind.p.categoria, ind.p.unidad === 'PJ' ? 'petajulios' : ind.p.unidad === 't' ? 'toneladas' : ind.p.unidad].filter(Boolean).join(' · '))}</small></div>`
@@ -696,6 +842,9 @@ export async function montar(ctx) {
       }
       if (ind.flujos?.length > 1) {
         h += grupo(`f${k}`, ind.flujos.map((f) => [f, ind.tipo === 'irp' ? (f === 'consumo' ? 'Consumo (DMC)' : 'Extracción') : cap(flNom(ind.p, f))]), ind.fl);
+      }
+      if (ind.medidas) {
+        h += `<div class="cp-esc"><span>Medida</span><div class="seg" data-g="m${k}">${[['pc', 'por habitante'], ['tot', 'total']].map(([v, t]) => `<button type="button" data-k="${v}" aria-pressed="${v === (k === 'x' ? E.mx : E.my)}">${t}</button>`).join('')}</div></div>`;
       }
       h += `<div class="cp-esc"><span>Escala</span><div class="seg" data-g="l${k}">${[['log', 'logarítmica'], ['lin', 'lineal']].map(([v, t]) => `<button type="button" data-k="${v}" aria-pressed="${(v === 'log') === LOG(k)}">${t}</button>`).join('')}</div></div>`;
       if (ind.tipo === 'irp') h += '<p class="nota aviso">Cuentas del IRP de la ONU, otra base: no se mezcla con las series de VETA.</p>';
@@ -708,6 +857,7 @@ export async function montar(ctx) {
       + `<p class="nota">Pulsa una burbuja para seguir su trayectoria. Hasta ${MAX_P}.</p>`;
     h += paso('Presentación')
       + `<label class="an-fila"><input type="checkbox" id="cp-est"${E.est ? ' checked' : ''}> señalar lo estimado</label>`
+      + `<label class="an-fila"><input type="checkbox" id="cp-aj"${E.aj ? ' checked' : ''}> línea de ajuste</label>`
       + `<label class="an-campo"><span>Resaltar una región</span><select id="cp-reg"><option value="">todas</option>${REGIONES.map((r) => `<option value="${r}"${r === E.reg ? ' selected' : ''}>${REGION_ES[r]}</option>`).join('')}</select></label>`;
     ctx.opciones.innerHTML = `<div class="an-opc cp-opc">${h}</div>`;
     const O = ctx.opciones;
@@ -716,9 +866,9 @@ export async function montar(ctx) {
       const g = b.parentElement.dataset.g, k = b.dataset.k;
       if (g === 'rap') {
         const v = RAPIDAS[+k][1];
-        Object.assign(E, { x: v.x, y: v.y, fx: v.fx || E.fx, fy: v.fy || E.fy, lx: null, ly: null });
+        Object.assign(E, { x: v.x, y: v.y, fx: v.fx || E.fx, fy: v.fy || E.fy, mx: v.mx || 'pc', my: v.my || 'pc', lx: null, ly: null, aj: !!v.aj });
         pintarTodo();
-      } else if (g === 'fx' || g === 'fy') { E[g] = k; pintarTodo(); }
+      } else if (g === 'fx' || g === 'fy' || g === 'mx' || g === 'my') { E[g] = k; pintarTodo(); }
       else if (g === 'lx' || g === 'ly') { E[g] = k === 'log'; guardar(); montarOpciones(); dibujar(); }
     }));
     O.querySelectorAll('select[data-ind]').forEach((s) => s.addEventListener('change', () => {
@@ -739,7 +889,7 @@ export async function montar(ctx) {
       sug.addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (b) { E[k] = b.dataset.id; E[`l${k}`] = null; pintarTodo(); } });
     });
     O.querySelector('[data-cambiar]').addEventListener('click', () => {
-      [E.x, E.y] = [E.y, E.x]; [E.fx, E.fy] = [E.fy, E.fx]; [E.lx, E.ly] = [E.ly, E.lx];
+      [E.x, E.y] = [E.y, E.x]; [E.fx, E.fy] = [E.fy, E.fx]; [E.lx, E.ly] = [E.ly, E.lx]; [E.mx, E.my] = [E.my, E.mx];
       pintarTodo();
     });
     const cb = O.querySelector('#cp-cb'), cs = O.querySelector('#cp-cs');
@@ -755,6 +905,7 @@ export async function montar(ctx) {
       E.p = (PRE[b.dataset.p] || []).filter((x) => PAIS.has(x)); guardar(); montarOpciones(); pintarAnio();
     }));
     O.querySelector('#cp-est').addEventListener('change', (ev) => { E.est = ev.target.checked; guardar(); pintarAnio(); });
+    O.querySelector('#cp-aj').addEventListener('change', (ev) => { E.aj = ev.target.checked; guardar(); pintarAnio(); });
     O.querySelector('#cp-reg').addEventListener('change', (ev) => { E.reg = ev.target.value; guardar(); pintarAnio(); });
   }
 
@@ -765,7 +916,7 @@ export async function montar(ctx) {
     tip(null);
     const plot = ctx.grafica.querySelector('.g-plot');
     try {
-      const [x, y] = await Promise.all([prepararInd(E.x, E.fx), prepararInd(E.y, E.fy)]);
+      const [x, y] = await Promise.all([prepararInd(E.x, E.fx, E.mx), prepararInd(E.y, E.fy, E.my)]);
       if (tok !== TOK || !vivo) return;
       X = x; Y = y;
       if (X.fl) E.fx = X.fl;

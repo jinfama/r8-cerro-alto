@@ -59,6 +59,16 @@ const GRISES = ['#7f868e', '#a7adb3', '#5d646c', '#c3c7cb'];
 const C_MUNDO = '#14181d';
 const DASH_EST = '6 3.5', DASH_PAR = '2 3';
 const NOMBRE_EXTRA = { MCO: 'Mónaco', SMR: 'San Marino' };
+// nombres cortos para la leyenda y los rótulos de la gráfica (Juan, 7-dic-2026: «el nombre de los territorios igual se puede
+// simplificar un pelín … para que no ocupe tanto espacio, que se priorice ver bien la gráfica»). El nombre entero sigue en la
+// ventana emergente, la tabla, las opciones y el CSV. Las entidades históricas pierden el paréntesis («India británica»).
+const REG_CORTO = { EAP: 'Asia or. y Pacífico', ECA: 'Europa y Asia c.', LAC: 'Am. Latina y Caribe', MNA: 'O. Medio y N. África',
+  NAM: 'Norteamérica', SAS: 'Asia del Sur', SSA: 'África subsah.', WEU: 'Europa occ.' };
+const CORTO_T = { COD: 'R. D. del Congo', CAF: 'R. Centroafricana', DOM: 'R. Dominicana', VCT: 'San Vicente y Gran.' };
+// resto del mundo (Juan, 7-dic-2026: «que se dé la opción también de poner el resto … que se coloreen el top y luego que
+// aparezca en gris el resto»): suma del visor de los territorios con cifra que no están elegidos, como las regiones
+// gris cálido y claro, distinto de los grises fríos que llevan los territorios del noveno en adelante; su rótulo, más oscuro
+const RESTO = 'RESTO', C_RESTO = '#c4beb2', C_RESTO_TXT = '#6b665e';
 
 // regiones del Banco Mundial (las de la base de población y de CHE), sumadas por el visor
 const REG = { EAP: 'East Asia & Pacific', ECA: 'Europe & Central Asia', LAC: 'Latin America & Caribbean', MNA: 'Middle East & North Africa',
@@ -118,8 +128,9 @@ function a1b(pid, f) {
   const p = PROD(pid), b = p?.a1_bueno || {};
   return f === 'saldo' ? Math.min(b.exportaciones ?? p.a1, b.importaciones ?? p.a1) : b[f] ?? p?.a1;
 }
-const nomT = (id) => (id === 'MUNDO' ? 'Mundo' : id.startsWith('R:') ? REGION_ES[REG[id.slice(2)]] || id : I.terr.get(id)?.nombre || NOMBRE_EXTRA[id] || id);
-const tipoT = (id) => (id === 'MUNDO' ? 'mundo' : id.startsWith('R:') ? 'region' : I.terr.get(id)?.tipo || 'pais');
+const nomT = (id) => (id === 'MUNDO' ? 'Mundo' : id === RESTO ? 'Resto del mundo' : id.startsWith('R:') ? REGION_ES[REG[id.slice(2)]] || id : I.terr.get(id)?.nombre || NOMBRE_EXTRA[id] || id);
+const nomCorto = (id) => (id.startsWith('R:') ? REG_CORTO[id.slice(2)] || nomT(id) : CORTO_T[id] || nomT(id).replace(/\s*\([^)]*\)\s*$/, ''));
+const tipoT = (id) => (id === 'MUNDO' ? 'mundo' : id === RESTO ? 'resto' : id.startsWith('R:') ? 'region' : I.terr.get(id)?.tipo || 'pais');
 
 // ───────── índice del buscador de productos ─────────
 // Juan, 6-dic-2026: «serie de productos un buscador con los productos por categorías». Cada producto se busca sin acentos
@@ -322,7 +333,7 @@ if (Q.has('p')) {
   if (ps.length) E.prod = [...new Set(ps)];
 }
 if (FLUJOS.includes(Q.get('f'))) E.flujo = Q.get('f');
-if (Q.has('ter')) E.ter = [...new Set(Q.get('ter').split(',').filter((t) => t === 'MUNDO' || t === '@historia' || t === '@hoy' || (t.startsWith('R:') && REG[t.slice(2)]) || I.terr.has(t) || NOMBRE_EXTRA[t]))];
+if (Q.has('ter')) E.ter = [...new Set(Q.get('ter').split(',').filter((t) => t === 'MUNDO' || t === RESTO || t === '@historia' || t === '@hoy' || (t.startsWith('R:') && REG[t.slice(2)]) || I.terr.has(t) || NOMBRE_EXTRA[t]))];
 if (MODOS.includes(Q.get('modo'))) E.modo = Q.get('modo');
 // un enlace de otra página (un producto, sin presentación) se abre en líneas, no apilado
 else if (Q.has('p')) E.modo = 'lineas';
@@ -368,12 +379,14 @@ async function asegurar(pids) {
 const esEst = (c) => c === 'e' || c === 'z';
 const SER = new Map();
 function serie(pid, terr, flujo) {
-  const k = `${pid}|${terr}|${flujo}`;
+  // el resto depende de lo elegido: va en la clave
+  const k = terr === RESTO ? `${pid}|${RESTO}:${E.ter.join(',')}|${flujo}` : `${pid}|${terr}|${flujo}`;
   if (SER.has(k)) return SER.get(k);
   const F = LISTAS.get(pid);
   if (!F) return null;
   let s = null;
   if (terr === 'MUNDO') s = flujo === 'saldo' ? null : serieMundo(F, pid, flujo);
+  else if (terr === RESTO) s = serieResto(pid, flujo);
   else if (terr.startsWith('R:')) s = serieRegion(pid, flujo, terr);
   else if (flujo === 'saldo') s = serieSaldo(F, terr);
   else { const x = F.flujos?.[flujo]?.[terr]; s = x ? { a0: x.a0, v: x.v, e: x.e || '', tipo: 'terr' } : null; }
@@ -404,8 +417,15 @@ function serieSaldo(F, terr) {
 }
 // región: suma de los territorios de la región con cifra ese año (países y entidades históricas, nunca los agregados),
 // hasta el último año con cobertura suficiente del producto; estado «e» si lo estimado por la base pesa la mitad o más
-function serieRegion(pid, flujo, terr) {
-  const miembros = MIEMBROS_REG[terr.slice(2)] || [];
+const serieRegion = (pid, flujo, terr) => serieSuma(pid, flujo, MIEMBROS_REG[terr.slice(2)] || [], 'region');
+// resto del mundo: la misma suma con los territorios con cifra (países y entidades históricas, nunca los agregados) que no
+// están elegidos ni dentro de una región elegida
+function serieResto(pid, flujo) {
+  const fuera = new Set();
+  E.ter.forEach((t) => { if (t.startsWith('R:')) (MIEMBROS_REG[t.slice(2)] || []).forEach((m) => fuera.add(m)); else fuera.add(t); });
+  return serieSuma(pid, flujo, terrConCifra(pid, flujo).filter((t) => !fuera.has(t) && tipoT(t) !== 'agregado'), 'resto');
+}
+function serieSuma(pid, flujo, miembros, tipo) {
   const ss = [];
   let a0 = Infinity, a1 = -Infinity;
   for (const t of miembros) {
@@ -430,7 +450,7 @@ function serieRegion(pid, flujo, terr) {
     pe.push(abs ? est / abs : 0);
     e.push(!k ? '.' : abs && est / abs >= 0.5 ? 'e' : 's');
   }
-  return { a0, v, e, n, pe, mem, tipo: 'region' };
+  return { a0, v, e, n, pe, mem, tipo };
 }
 function terrConCifra(pid, flujo) {
   const F = LISTAS.get(pid);
@@ -458,7 +478,7 @@ function pedirPob(ids) {
 const pobAt = (id, y) => vAt(POB.get(id), y);
 const FACTOR_PC = { t: 1000, PJ: 1e6, quilates: 1 };   // t → kg, PJ → GJ por habitante
 function porHab(pid, terr, y, v, s) {
-  if (v == null || terr === 'MUNDO') return null;
+  if (v == null || terr === 'MUNDO' || terr === RESTO) return null;
   let p;
   if (terr.startsWith('R:')) {
     const mem = s?.mem?.[y - s.a0];
@@ -514,14 +534,14 @@ function asignar(mapa, ids) {
   for (const k of [...mapa.keys()]) if (!ids.includes(k)) mapa.delete(k);
   const usados = new Set(mapa.values());
   ids.forEach((id) => {
-    if (mapa.has(id) || id === 'MUNDO') return;
+    if (mapa.has(id) || id === 'MUNDO' || id === RESTO) return;
     let s = 0;
     while (usados.has(s)) s++;
     mapa.set(id, s); usados.add(s);
   });
 }
 const colorDe = (s) => (s < PALETA.length ? PALETA[s] : GRISES[(s - PALETA.length) % GRISES.length]);
-const colorT = (id) => (id === 'MUNDO' ? C_MUNDO : colorDe(COL_T.get(id) ?? 0));
+const colorT = (id) => (id === 'MUNDO' ? C_MUNDO : id === RESTO ? C_RESTO : colorDe(COL_T.get(id) ?? 0));
 const colorP = (pid) => (E.tema === 'mfa' ? HEX.claro[PROD(pid)?.familia] || colorDe(0) : colorDe(COL_P.get(pid) ?? 0));
 const sq = (c, trama) => `<i class="vs-sq${trama ? ' vs-trama' : ''}" style="background-color:${c}"></i>`;
 
@@ -664,7 +684,7 @@ function estadoTxt(f, pid, html = true) {
     const base = f.e === 'p' ? est('total mundial parcial (aviso de la base)') : (f.nota || 'total mundial');
     return `${base}${f.n != null ? ` · ${f.n} territorios con cifra` : ''}`;
   }
-  if (f.tipo === 'region') return `suma del visor: ${f.n} territorios con cifra${f.pe > 0.005 ? ` · ${num(f.pe * 100, 0)} % estimado por la base` : ''}`;
+  if (f.tipo === 'region' || f.tipo === 'resto') return `suma del visor: ${f.n} territorios con cifra${f.tipo === 'resto' ? ' no elegidos' : ''}${f.pe > 0.005 ? ` · ${num(f.pe * 100, 0)} % estimado por la base` : ''}`;
   if (P?.base === 'irp') return f.e === 'e' ? est('proyección del IRP (2019)') : 'publicado por el IRP';
   if (f.tipo === 'saldo') return f.e === 'e' ? est('diferencia del visor con algún término estimado por la base') : 'diferencia del visor (exportaciones − importaciones)';
   if (P?.agregado_visor) return f.e === 'e' ? est('suma de la base: la mitad o más estimada') : 'suma de la base: menos de la mitad estimada';
@@ -738,7 +758,9 @@ function plan() {
   if (sinF.length) notas.push(`Sin cifras de ${nombreFlujo(E.flujo)} en la base: ${sinF.map(nomP).join(', ')}.`);
   prods = prods.filter((p) => tieneFlujo(p, E.flujo));
   if (!prods.length) return { vacio: ['Sin cifras de este flujo', `Lo marcado no tiene ${nombreFlujo(E.flujo)} en su base. Elige otro flujo en ②.`], notas };
-  let ters = [...E.ter];
+  // el resto del mundo, siempre el último (arriba de la pila)
+  let ters = [...E.ter.filter((t) => t !== RESTO), ...(E.ter.includes(RESTO) ? [RESTO] : [])];
+  if (ters.includes(RESTO) && E.medida === 'pc') { notas.push('El resto del mundo no se divide por habitante: haría falta la población de todos sus territorios.'); ters = ters.filter((t) => t !== RESTO); }
   if (ters.includes('MUNDO')) {
     const porque = E.flujo === 'saldo' ? 'el mundo no tiene saldo (lo que unos exportan, otros lo importan)'
       : E.medida === 'cuota' ? 'el mundo es el 100 %' : E.medida === 'pc' ? 'las bases no dan una población mundial que case con estos totales' : null;
@@ -748,7 +770,9 @@ function plan() {
   const nP = prods.length, nT = ters.length;
   const mismaU = new Set(prods.map(ukey)).size === 1;
   let modo = E.modo;
-  const S1 = (pid, t, color, label) => ({ id: `${pid}|${t}`, pid, terr: t, color, label, filas: filas(pid, t, E.flujo, y0, y1) });
+  // label: nombre entero (ventana emergente, notas); corto: leyenda y rótulos de la gráfica
+  const S1 = (pid, t, color, label, corto = label) => ({ id: `${pid}|${t}`, pid, terr: t, color, label, corto, filas: filas(pid, t, E.flujo, y0, y1) });
+  const ST = (pid, t) => S1(pid, t, colorT(t), nomT(t), nomCorto(t));
   let paneles = [];
   const apilable = modo === 'apilado' || modo === 'apilado100';
   if (apilable) {
@@ -762,7 +786,7 @@ function plan() {
       if (ters.includes('MUNDO')) notas.push('El mundo no se apila con los territorios: se contaría dos veces.');
       const fuera = tt.filter((t) => t.startsWith('R:') && tt.some((o) => !o.startsWith('R:') && REG_DE.get(o) === t.slice(2)));
       if (fuera.length) { notas.push(`No se apila ${fuera.map(nomT).join(', ')}: contiene territorios ya elegidos.`); tt = tt.filter((t) => !fuera.includes(t)); }
-      paneles = [{ apilar: true, pct, series: tt.map((t) => S1(prods[0], t, colorT(t), nomT(t))) }];
+      paneles = [{ apilar: true, pct, series: tt.map((t) => ST(prods[0], t)) }];
     } else {
       paneles = ters.map((t) => ({ titulo: nomT(t), apilar: true, pct, series: prods.map((p) => S1(p, t, colorP(p), nomP(p))) }));
     }
@@ -770,18 +794,18 @@ function plan() {
     const area = modo === 'area';
     if (nP > 1 && nT > 1) {
       notas.push('Varios productos y varios territorios: un panel por producto.');
-      paneles = prods.map((p) => ({ titulo: nomP(p), area, series: ters.map((t) => S1(p, t, colorT(t), nomT(t))) }));
+      paneles = prods.map((p) => ({ titulo: nomP(p), area, series: ters.map((t) => ST(p, t)) }));
     } else if (nP > 1) {
       const g = new Map();
       prods.forEach((p) => { const k = ukey(p); if (!g.has(k)) g.set(k, []); g.get(k).push(p); });
       if (g.size > 1) notas.push('Unidades o bases físicas distintas: un panel para cada una; nunca se suman ni comparten eje.');
       paneles = [...g.values()].map((ps) => ({ titulo: g.size > 1 ? `${PROD(ps[0]).base_fisica} (${PROD(ps[0]).unidad})` : null, area, series: ps.map((p) => S1(p, ters[0], colorP(p), nomP(p))) }));
-    } else paneles = [{ area, series: ters.map((t) => S1(prods[0], t, colorT(t), nomT(t))) }];
+    } else paneles = [{ area, series: ters.map((t) => ST(prods[0], t)) }];
   } else if (nT > 1 && (nP === 1 || mismaU)) {
-    paneles = ters.map((t) => ({ titulo: nomT(t), color: nP === 1 ? colorT(t) : null, series: prods.map((p) => S1(p, t, nP > 1 ? colorP(p) : colorT(t), nP > 1 ? nomP(p) : nomT(t))) }));
+    paneles = ters.map((t) => ({ titulo: nomT(t), color: nP === 1 ? colorT(t) : null, series: prods.map((p) => S1(p, t, nP > 1 ? colorP(p) : colorT(t), nP > 1 ? nomP(p) : nomT(t), nP > 1 ? nomP(p) : nomCorto(t))) }));
   } else {
     if (nT > 1) notas.push('Unidades distintas: un panel por producto, con los territorios dentro.');
-    paneles = prods.map((p) => ({ titulo: nomP(p), series: ters.map((t) => S1(p, t, colorT(t), nomT(t))) }));
+    paneles = prods.map((p) => ({ titulo: nomP(p), series: ters.map((t) => ST(p, t)) }));
   }
   // índice sin cifra en el año base; series sin cifras en el periodo
   const fuera = { indice: [], pc: [], cuota: [], abs: [] };
@@ -792,6 +816,10 @@ function plan() {
       return hay;
     });
     pn.ukey = pn.series.length ? ukey(pn.series[0].pid) : null;
+    // dos nombres cortos iguales (Sudán y «Sudán (hasta 2010…)»): esos dos llevan el entero
+    const n = new Map();
+    pn.series.forEach((s) => n.set(s.corto, (n.get(s.corto) || 0) + 1));
+    pn.series.forEach((s) => { if (n.get(s.corto) > 1) s.corto = s.label; });
   });
   const lista = (l) => [...new Set(l)].join(', ');
   if (fuera.indice.length) notas.push(`Sin cifra positiva en ${E.base}, no se puede indexar: ${lista(fuera.indice)}.`);
@@ -816,7 +844,10 @@ function plan() {
     if (ns.length && Math.min(...ns) < Math.max(...ns)) capasDistintas = true;
   });
   if (negs) notas.push(`Apilada al 100 %: ${negs === 1 ? 'una cifra negativa queda' : `${num(negs, 0)} cifras negativas quedan`} fuera del reparto (la base las da así).`);
-  if (paneles.some((pn) => pn.pct) && nP === 1) notas.push('Apilada al 100 %: el 100 % es la suma de los territorios elegidos, no el mundo (para eso, «% del mundo» en ④).');
+  if (paneles.some((pn) => pn.pct) && nP === 1) {
+    notas.push(ters.includes(RESTO) ? 'Apilada al 100 %: con el resto del mundo, el 100 % es la suma de todos los territorios con cifra.'
+      : `Apilada al 100 %: el 100 % es la suma de los territorios elegidos, no el mundo (para eso, ${hayPais() ? 'añade el resto del mundo o mira ' : ''}«% del mundo» en ④).`);
+  }
   if (capasDistintas) notas.push('Apilada al 100 %: en los años en que falta alguna capa, el 100 % es la suma de las que tienen cifra (la ventana emergente dice cuántas).');
   // escala: logarítmica salvo que no tenga sentido; los ceros y negativos no se dibujan en logarítmica y se dice dónde
   const forma = modo === 'facetas' ? 'lineas' : modo;
@@ -948,8 +979,8 @@ function etiquetasFin(svg, series, x, y, m, H, x0, lim, ok, wMax) {
     const pronto = lim - p.fin > 3;
     if (pronto || Math.abs(p.ly - p.py) > 2) svg.append('path').attr('d', `M${p.px + 3},${p.py}L${xl - 3},${p.ly}`).attr('stroke', p.s.color).attr('stroke-width', 1)
       .attr('stroke-dasharray', pronto ? '1 3' : null).attr('opacity', pronto ? 0.7 : 1).attr('fill', 'none');
-    svg.append('text').attr('class', 'vs-fin vs-txt').attr('x', xl).attr('y', p.ly).attr('dy', '0.35em').attr('fill', p.s.color === C_MUNDO ? '#14181d' : p.s.color)
-      .attr('font-size', FS.ley).attr('font-weight', 600).text(recorta(p.s.label, wMax - 9, FS.ley));
+    svg.append('text').attr('class', 'vs-fin vs-txt').attr('x', xl).attr('y', p.ly).attr('dy', '0.35em').attr('fill', p.s.color === C_MUNDO ? '#14181d' : p.s.terr === RESTO ? C_RESTO_TXT : p.s.color)
+      .attr('font-size', FS.ley).attr('font-weight', 600).text(recorta(p.s.corto || p.s.label, wMax - 9, FS.ley));
   });
 }
 function filaTip(s, f, ui, breve, sinDibujo = false) {
@@ -969,7 +1000,7 @@ function grafLineas(cont, o) {
   if (!dom) { cont.insertAdjacentHTML('beforeend', '<p class="vs-sin">Sin cifras en este periodo.</p>'); return; }
   const ui = o.ui || unidadEje(series[0].pid, Math.max(Math.abs(dom[0]), Math.abs(dom[1])), log);
   const fin = !compacto && W >= 480 && series.length <= 16;
-  const wFin = fin ? Math.ceil(Math.min(W * 0.22, d3.max(series, (s) => anchoTexto(s.label, FS.ley, 'sans', 600)) + 16)) : 0;
+  const wFin = fin ? Math.ceil(Math.min(W * 0.22, d3.max(series, (s) => anchoTexto(s.corto || s.label, FS.ley, 'sans', 600)) + 16)) : 0;
   const { svg, x, y, m } = marco(cont, W, H, { x0, x1, dom, log, compacto, ui, mr: wFin });
   if (E.medida === 'indice' && (!log || (dom[0] <= 100 && dom[1] >= 100))) svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(100)).attr('y2', y(100)).attr('stroke', '#8a9199').attr('stroke-width', 1.2);
   const ok = log ? (v) => v > 0 : () => true;
@@ -1057,7 +1088,7 @@ function grafPila(cont, o) {
     const fs = FS.ley * 0.95, puestos = [];
     const choca = (b) => puestos.some((q) => b.x0 < q.x1 + 4 && b.x1 > q.x0 - 4 && b.y0 < q.y1 + 1 && b.y1 > q.y0 - 1);
     pila.res.forEach((r, i) => {
-      const txt = capas[i].label, w = anchoTexto(txt, fs, 'sans', 600);
+      const txt = capas[i].corto || capas[i].label, w = anchoTexto(txt, fs, 'sans', 600);
       if (x(lim) - m.l < w + 10) return;
       const cand = r.slice(0, n).map((d, j) => (d ? { j, d, g: Math.abs(y(d[0]) - y(d[1])) } : null)).filter((c) => c && c.g >= fs * 1.35).sort((a, b) => b.g - a.g);
       for (const c of cand.slice(0, 60)) {
@@ -1074,7 +1105,7 @@ function grafPila(cont, o) {
         if (choca(caja)) continue;
         puestos.push(caja);
         svg.append('text').attr('class', 'vs-capa-rot vs-txt').attr('x', xx).attr('y', yy).attr('dy', '0.35em').attr('text-anchor', 'middle')
-          .attr('font-size', fs).attr('font-weight', 600).attr('fill', '#fff').text(txt);
+          .attr('font-size', fs).attr('font-weight', 600).attr('fill', capas[i].terr === RESTO ? C_RESTO_TXT : '#fff').text(txt);
         break;
       }
     });
@@ -1122,11 +1153,20 @@ function leyenda(items, notas, extra = '') {
   div.className = 'vs-ley';
   div.innerHTML = items.map((it) => (it.tipo === 'linea'
     ? `<span class="vs-li" data-c="${it.color}" data-dash="${it.dash || ''}" data-t="linea"><svg class="vs-li-lin" viewBox="0 0 24 8" preserveAspectRatio="none" aria-hidden="true"><line x1="1" y1="4" x2="23" y2="4" stroke="${it.color}" stroke-width="2.4" stroke-dasharray="${it.dash || ''}"/></svg>${esc(it.label)}</span>`
-    : `<span class="vs-li" data-c="${it.color}" data-t="${it.trama ? 'trama' : 'cuad'}">${sq(it.color, it.trama)}${esc(it.label)}</span>`)).join('')
-    + extra + notas.map((n) => `<span class="vs-nota">${esc(n)}</span>`).join('');
+    : it.terr === RESTO
+      ? `<button type="button" class="vs-li vs-li-resto" data-resto="0" data-c="${it.color}" data-t="cuad" title="Quitar el resto del mundo">${sq(it.color)}${esc(it.label)}<b aria-hidden="true">×</b></button>`
+      : `<span class="vs-li" data-c="${it.color}" data-t="${it.trama ? 'trama' : 'cuad'}"${it.nombre && it.nombre !== it.label ? ` title="${esc(it.nombre)}"` : ''}>${sq(it.color, it.trama)}${esc(it.label)}</span>`)).join('')
+    + extra
+    // las notas, plegadas tras un botón que abre la ventana flotante (Juan, 7-dic-2026: «mete mucha información de texto sobre
+    // el 100 % y demás, que impide ver la gráfica»)
+    + (notas.length ? `<button type="button" class="vs-notas-bt" data-ayuda="notas" aria-expanded="false" aria-label="Notas de la gráfica"><i aria-hidden="true">i</i>${notas.length === 1 ? '1 nota' : `${notas.length} notas`}</button>` : '');
   G.append(div);
   return div;
 }
+// botón para añadir el resto del mundo, en gris: con un solo producto y algún territorio elegido que no sea el mundo
+// (solo con algún país o entidad: con regiones, el resto serían los pocos territorios sin región)
+const hayPais = () => E.ter.some((t) => t !== 'MUNDO' && t !== RESTO && !t.startsWith('R:') && !t.startsWith('@'));
+const puedeResto = (pl) => pl.nP === 1 && E.medida !== 'pc' && !E.ter.includes(RESTO) && hayPais();
 function leyEstado(pl) {
   const items = [];
   const todas = pl.paneles.flatMap((p) => p.series);
@@ -1158,17 +1198,18 @@ function vistaEvolucion(W, H, pl) {
   }));
   const uno = pl.paneles.length === 1;
   const items = [];
-  if (uno) pl.paneles[0].series.forEach((s) => items.push({ color: s.color, label: s.label }));
+  if (uno) pl.paneles[0].series.forEach((s) => items.push({ color: s.color, label: s.corto || s.label, nombre: s.label, terr: s.terr }));
   else {
     // en paneles, la leyenda lleva lo que cambia dentro de cada panel (si es más de una serie)
     const m = new Map();
-    pl.paneles.forEach((pn) => { if (pn.series.length > 1 || pn.apilar) pn.series.forEach((s) => m.set(s.label, s.color)); });
+    pl.paneles.forEach((pn) => { if (pn.series.length > 1 || pn.apilar) pn.series.forEach((s) => m.set(s.corto || s.label, s.color)); });
     m.forEach((color, label) => items.push({ color, label }));
   }
   items.push(...leyEstado(pl));
   const comun = !uno && E.ejes === 'comun' && new Set(pl.paneles.map((p) => p.ukey)).size === 1;
   let extra = uno ? '' : `<span class="vs-ley-u">${comun ? 'misma escala en todos los paneles' : 'cada panel con su escala'}</span>`;
-  if (E.flujo === 'saldo') extra += '<span class="vs-ley-u">saldo = exportaciones − importaciones (lo calcula el visor): por encima de cero, exportador neto; por debajo, importador neto</span>';
+  if (puedeResto(pl)) extra += `<button type="button" class="vs-li vs-li-resto off" data-resto="1" title="Añadir el resto del mundo (suma de los territorios no elegidos), en gris">${sq(C_RESTO)}+ resto del mundo</button>`;
+  if (E.flujo === 'saldo' && !NOTAS.some((n) => n.startsWith('Saldo ='))) NOTAS.unshift('Saldo = exportaciones − importaciones (lo calcula el visor): por encima de cero, exportador neto; por debajo, importador neto.');
   LEY = items;
   const ley = leyenda(items, NOTAS, extra);
   const Hd = Math.max(160, H - ley.offsetHeight - 4);
@@ -1206,6 +1247,8 @@ function vacio(a, b, botones) {
   G.innerHTML = `<div class="vs-vacio"><b>${esc(a)}</b><span>${esc(b)}</span>${bt}${NOTAS.length ? `<span class="vs-nota" style="margin-top:8px">${NOTAS.map(esc).join(' ')}</span>` : ''}</div>`;
 }
 G.addEventListener('click', (e) => {
+  const r = e.target.closest('[data-resto]');
+  if (r) { E.ter = r.dataset.resto === '1' ? [...new Set([...E.ter, RESTO])] : E.ter.filter((t) => t !== RESTO); todo(); return; }
   const b = e.target.closest('.vs-vacio [data-grupo]');
   if (!b) return;
   if (b.dataset.grupo === 'mundo') E.ter = ['MUNDO'];
@@ -1439,8 +1482,8 @@ function vistaTabla(W, H) {
   const P0 = pids[0], anos = columnasTabla(W);
   const ids = new Set();
   pids.forEach((p) => terrConCifra(p, E.flujo).forEach((t) => ids.add(t)));
-  const primero = [...(E.flujo !== 'saldo' && E.medida !== 'pc' && E.medida !== 'cuota' ? ['MUNDO'] : []), ...E.ter.filter((t) => t.startsWith('R:'))];
-  const elegidos = E.ter.filter((t) => t !== 'MUNDO' && !t.startsWith('R:'));
+  const primero = [...(E.flujo !== 'saldo' && E.medida !== 'pc' && E.medida !== 'cuota' ? ['MUNDO'] : []), ...E.ter.filter((t) => t.startsWith('R:') || t === RESTO)];
+  const elegidos = E.ter.filter((t) => t !== 'MUNDO' && t !== RESTO && !t.startsWith('R:'));
   const fila = (id) => ({ id, c: anos.map((y) => valorDe(pids, id, E.flujo, y)) });
   const resto = [...ids].filter((t) => !elegidos.includes(t)).map(fila).filter((r) => r.c.some(Boolean))
     .sort((a, b) => (b.c[b.c.length - 1]?.v ?? -Infinity) - (a.c[a.c.length - 1]?.v ?? -Infinity));
@@ -1455,7 +1498,7 @@ function vistaTabla(W, H) {
     return `<td class="n ${cls}" title="${esc(estadoTxt(c, P0, false))}">${num(x, decs(x))}</td>`;
   };
   G.innerHTML = `<div class="vs-tabla-caja"><table class="datos vs-tabla"><thead><tr><th>Territorio</th>${anos.map((y) => `<th class="n">${y}</th>`).join('')}</tr></thead><tbody>
-    ${filasT.map((r) => `<tr class="${E.ter.includes(r.id) ? 'sel' : ''}${r.id === 'MUNDO' || r.id.startsWith('R:') ? ' agr' : ''}"><td data-id="${esc(r.id)}" title="${esc(nomT(r.id))}">${esc(nomT(r.id))}</td>${r.c.map(celda).join('')}</tr>`).join('')}
+    ${filasT.map((r) => `<tr class="${E.ter.includes(r.id) ? 'sel' : ''}${r.id === 'MUNDO' || r.id === RESTO || r.id.startsWith('R:') ? ' agr' : ''}"><td data-id="${esc(r.id)}" title="${esc(nomT(r.id))}">${esc(nomT(r.id))}</td>${r.c.map(celda).join('')}</tr>`).join('')}
     </tbody></table></div>
     <p class="vs-tabla-nota">${esc(ui.u)}${esSuma() ? ' · suma de lo marcado' : ''}. Arriba, el mundo y las regiones elegidas; luego lo elegido y el resto, de mayor a menor en ${E.a}. ${E.marcar ? 'En cursiva gris: estimada por la base. ' : ''}Raya: sin cifra (no es un cero). Pasa el ratón por una cifra para ver su estado.</p>`;
   const caja = G.querySelector('.vs-tabla-caja'), nota = G.querySelector('.vs-tabla-nota');
@@ -1612,11 +1655,11 @@ function htmlTerritorios() {
   const ps = prodsFlujo();
   const hay = new Set(ps.flatMap((p) => terrConCifra(p, E.flujo)));
   const chip = (t) => {
-    const off = t !== 'MUNDO' && !t.startsWith('R:') && !hay.has(t);
+    const off = t !== 'MUNDO' && t !== RESTO && !t.startsWith('R:') && !hay.has(t);
     return `<span class="vs-chip${off ? ' off' : ''}" title="${esc(nomT(t))}${off ? ': sin cifras de este producto y flujo' : ''}">${sq(colorT(t))}<span>${esc(nomT(t))}</span><button type="button" data-quitart="${esc(t)}" aria-label="Quitar">×</button></span>`;
   };
   const a = E.a || rangoV()[1];
-  const grupos_ = `<div class="vs-atajos"><button type="button" data-grupo="historia" title="Los cinco con más cifra acumulada en todo el periodo">mayores de la historia</button><button type="button" data-grupo="hoy" title="Los cinco mayores en ${rangoV()[1]}">mayores hoy</button><button type="button" data-grupo="top10">10 mayores en ${a}</button><button type="button" data-grupo="regiones">regiones</button>${GRUPOS_FIJOS.map(([k]) => `<button type="button" data-grupo="${k}">${k}</button>`).join('')}<button type="button" data-grupo="mundo" ${E.ter.includes('MUNDO') || E.flujo === 'saldo' ? 'disabled' : ''}>+ mundo</button></div>`;
+  const grupos_ = `<div class="vs-atajos"><button type="button" data-grupo="historia" title="Los cinco con más cifra acumulada en todo el periodo">mayores de la historia</button><button type="button" data-grupo="hoy" title="Los cinco mayores en ${rangoV()[1]}">mayores hoy</button><button type="button" data-grupo="top10">10 mayores en ${a}</button><button type="button" data-grupo="regiones">regiones</button>${GRUPOS_FIJOS.map(([k]) => `<button type="button" data-grupo="${k}">${k}</button>`).join('')}<button type="button" data-grupo="mundo" ${E.ter.includes('MUNDO') || E.flujo === 'saldo' ? 'disabled' : ''}>+ mundo</button><button type="button" data-grupo="resto" title="Suma de los territorios con cifra que no están elegidos, en gris" ${E.ter.includes(RESTO) || E.medida === 'pc' ? 'disabled' : ''}>+ resto del mundo</button></div>`;
   return `<div class="vs-buscar"><input id="vs-bt" type="search" placeholder="añadir país, entidad o región…" autocomplete="off" aria-label="Buscar territorio"><button type="button" class="vs-vaciar" data-vaciart="1" ${E.ter.length ? '' : 'disabled'}>× vaciar</button></div>
     <div class="vs-sug" id="vs-sug"></div>
     <div class="vs-chips">${E.ter.length ? E.ter.map(chip).join('') : '<span class="vs-ninguno">Ningún territorio. Añade alguno o elige un grupo.</span>'}</div>
@@ -1746,8 +1789,10 @@ pasosEl.addEventListener('click', async (e) => {
   else if ((b = d('[data-grupo]'))) {
     const g = b.dataset.grupo;
     if (g === 'mundo') E.ter = [...new Set([...E.ter, 'MUNDO'])];
+    else if (g === 'resto') E.ter = [...new Set([...E.ter, RESTO])];
     else if (g === 'regiones') E.ter = Object.keys(REG).map((k) => `R:${k}`);
-    else if (['historia', 'hoy', 'top10'].includes(g)) E.ter = mayores(g, g === 'top10' ? 10 : 5);
+    // el resto del mundo, si estaba, se queda con los nuevos mayores
+    else if (['historia', 'hoy', 'top10'].includes(g)) E.ter = [...mayores(g, g === 'top10' ? 10 : 5), ...(E.ter.includes(RESTO) ? [RESTO] : [])];
     else { const f = GRUPOS_FIJOS.find(([k]) => k === g); if (f) E.ter = f[1].split(','); }
   }
   else if ((b = d('[data-log]'))) { if (b.getAttribute('aria-disabled') === 'true') return; E.log = b.dataset.log === '1'; }
@@ -2027,6 +2072,7 @@ document.body.append(POP);
 let POP_K = null;
 const dl = (filas, ahora) => `<dl>${filas.map(([k, t, d]) => `<div class="${k === ahora ? 'ahora' : ''}"><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>`;
 const AYUDA = {
+  notas: () => `<h4>Notas de esta gráfica</h4><ul class="vs-pop-notas">${NOTAS.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>`,
   bx: () => `<h4>Buscador de productos</h4>
     <p>Busca entre los ${I.productos.length} productos de las tres bases (cultivos y su comercio, minerales etapa a etapa, combustibles fósiles) y las cuatro familias de las cuentas del IRP. Sin acentos, en español o en inglés (el nombre FAOSTAT de cada cultivo, el de cada material) y con palabras de uso: salitre, caliche, coltán, hulla…</p>
     <p>Con la caja vacía, <b>categorías</b> abre el árbol: familia → categoría (con su suma delante, Σ) → material → etapa. Cada producto dice su unidad, su base física, sus años y sus flujos.</p>
@@ -2085,13 +2131,14 @@ function abrirAyuda(k, bt) {
 }
 function colocarAyuda(bt) {
   const r = bt.getBoundingClientRect(), w = POP.offsetWidth, h = POP.offsetHeight;
-  if (ESTRECHA.matches) {
-    // teléfono: debajo del botón (o encima si no cabe), a lo ancho
+  if (ESTRECHA.matches || G.contains(bt)) {
+    // teléfono: debajo del botón (o encima si no cabe), a lo ancho; las notas de la gráfica, también en escritorio
     const abajo = r.bottom + 8 + h <= innerHeight - 8 || r.top < h + 16;
+    const left = ESTRECHA.matches ? 12 : Math.round(Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - 30)));
     POP.dataset.lado = abajo ? 'abajo' : 'arriba';
-    POP.style.left = '12px';
+    POP.style.left = `${left}px`;
     POP.style.top = `${Math.max(8, abajo ? r.bottom + 8 : r.top - h - 8)}px`;
-    POP.style.setProperty('--flecha', `${Math.min(w - 20, Math.max(14, r.left + r.width / 2 - 12))}px`);
+    POP.style.setProperty('--flecha', `${Math.min(w - 20, Math.max(14, r.left + r.width / 2 - left))}px`);
     return;
   }
   // escritorio: a la izquierda del panel de opciones, a la altura del «?», con la flecha hacia él
@@ -2359,6 +2406,7 @@ function operaciones() {
   const ops = [];
   if (E.flujo === 'saldo') ops.push('saldo físico = exportaciones − importaciones del mismo producto, territorio y año, solo donde están las dos');
   if (E.ter.some((t) => t.startsWith('R:')) || (E.vista === 'ranking' && E.rkReg)) ops.push('región = suma de los territorios de la región (regiones del Banco Mundial) con cifra ese año, hasta el último año con cobertura suficiente del producto');
+  if (E.ter.includes(RESTO)) ops.push('resto del mundo = suma de los territorios con cifra ese año que no están elegidos (países y entidades históricas, nunca los agregados), hasta el último año con cobertura suficiente del producto');
   if (E.medida === 'pc') ops.push('por habitante = cifra ÷ población del mismo año (t → kg, PJ → GJ)');
   if (E.medida === 'indice') ops.push(`índice = cifra ÷ cifra de la propia serie en ${E.base} × 100`);
   if (E.medida === 'cuota') ops.push('cuota = cifra ÷ total mundial del mismo producto y año × 100, solo con al menos tres territorios en el total');
@@ -2435,7 +2483,9 @@ async function descargarImagen(tipo) {
   const fu = fuentes(E.vista === 'evolucion' ? prodsFlujo() : pidsMapa());
   const fuente = `Fuente: ${fu.charAt(0).toUpperCase() + fu.slice(1)}. Gráfica de VETA, atlas histórico de la extracción. Cifras de trabajo, provisionales y sin sello.`;
   const opsT = operaciones();
-  const pieL = [...partirLineas(fuente, W - 2 * M, 11), ...(opsT.length ? partirLineas(`Cálculos del visor: ${opsT.join('; ')}.`, W - 2 * M, 11) : [])];
+  // las notas de la gráfica, plegadas en la página, van al pie de la imagen
+  const notasT = E.vista === 'evolucion' && G.querySelector('.vs-notas-bt') ? NOTAS : [];
+  const pieL = [...(notasT.length ? partirLineas(`Notas: ${notasT.join(' ')}`, W - 2 * M, 11) : []), ...partirLineas(fuente, W - 2 * M, 11), ...(opsT.length ? partirLineas(`Cálculos del visor: ${opsT.join('; ')}.`, W - 2 * M, 11) : [])];
   const H = M + cabH + Math.round(caja.height) + 14 + pieL.length * 15 + M;
   const root = document.createElementNS(NS, 'svg');
   root.setAttribute('xmlns', NS);
@@ -2452,19 +2502,19 @@ async function descargarImagen(tipo) {
   root.append(cuerpoG);
   const rel = (el) => { const r = el.getBoundingClientRect(); return { x: r.left - caja.left, y: r.top - caja.top, w: r.width, h: r.height }; };
   // leyenda HTML → cuadros y textos en su sitio
-  G.querySelectorAll('.vs-li').forEach((el) => {
-    const r = rel(el), c = el.dataset.c, px = FS.ley;
+  G.querySelectorAll('.vs-li:not(.off)').forEach((el) => {
+    const r = rel(el), c = el.dataset.c, px = FS.ley, txt = el.textContent.replace(/×$/, '');
     if (el.dataset.t === 'linea') {
       const l = document.createElementNS(NS, 'line');
       l.setAttribute('x1', r.x); l.setAttribute('x2', r.x + px * 1.8); l.setAttribute('y1', r.y + r.h / 2); l.setAttribute('y2', r.y + r.h / 2);
       l.setAttribute('stroke', c); l.setAttribute('stroke-width', 2.4); if (el.dataset.dash) l.setAttribute('stroke-dasharray', el.dataset.dash);
       cuerpoG.append(l);
-      cuerpoG.append(nodoTexto(el.textContent, r.x + px * 2.3, r.y + r.h / 2 + px * 0.35, { px }));
+      cuerpoG.append(nodoTexto(txt, r.x + px * 2.3, r.y + r.h / 2 + px * 0.35, { px }));
     } else {
       const q = document.createElementNS(NS, 'rect');
       q.setAttribute('x', r.x); q.setAttribute('y', r.y + r.h / 2 - px * 0.42); q.setAttribute('width', px * 0.85); q.setAttribute('height', px * 0.85); q.setAttribute('fill', c);
       cuerpoG.append(q);
-      cuerpoG.append(nodoTexto(el.textContent, r.x + px * 0.85 + 5, r.y + r.h / 2 + px * 0.35, { px }));
+      cuerpoG.append(nodoTexto(txt, r.x + px * 0.85 + 5, r.y + r.h / 2 + px * 0.35, { px }));
     }
   });
   G.querySelectorAll('.vs-nota, .vs-ley-u, .vs-faceta h4, .vs-hist h5, .vs-hist li, .vs-hist p, .vs-vacio b, .vs-vacio span').forEach((el) => {
