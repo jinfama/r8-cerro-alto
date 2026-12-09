@@ -11,9 +11,10 @@
 import {
   cabecera, pie, idx, cargar, producto, resumenPais, lotePais, valor, estado, ultimoAnio, ultimoBueno, cantidad, num, pct,
   escalaUnidad, tip, esc, param, ponerParam, geoMundo, centroidePrincipal, PUNTOS_EXTRA, HEX, ESTADO, FLUJO_NOMBRE, etiquetaBase, REGION_ES,
+  estadoYAviso,
 } from './comun.js';
 // la wiki (fichas escritas de cada base) es un componente compartido con la metodología
-import { pintarWiki, fuenteLarga, resumenTramos } from './wiki.js';
+import { pintarWiki, fuenteLarga, resumenTramos, fuenteHTML, listaFuentesHTML } from './wiki.js';
 
 cabecera('pais.html');
 const app = document.getElementById('app');
@@ -788,7 +789,7 @@ function dibujarLineas(cont, o) {
       regla.attr('x1', x(a)).attr('x2', x(a)).attr('opacity', 0.35);
       const filas = o.series.map((s) => {
         const v = valor(s.s, a), e = estado(s.s, a);
-        return `<span style="color:${s.color}">■</span> ${esc(s.nombre)}: <span class="n">${v == null ? '—' : (o.fmtTip || ((z) => cantidad(z, o.unidad)))(v)}</span>${v != null && s.s?.e && e !== '.' ? ` <span class="gris">${ESTADO[e]?.t || ''}</span>` : ''}${s.extra ? s.extra(a) : ''}`;
+        return `<span style="color:${s.color}">■</span> ${esc(s.nombre)}: <span class="n">${v == null ? '—' : (o.fmtTip || ((z) => cantidad(z, o.unidad)))(v)}</span>${v != null && s.s?.e && e !== '.' ? ` <span class="gris">${estadoYAviso(s.s, a)}</span>` : ''}${s.extra ? s.extra(a) : ''}`;
       });
       tip(`<b>${a}</b><br>${filas.join('<br>')}${o.extraTip ? o.extraTip(a) : ''}`, ev);
     })
@@ -1615,11 +1616,11 @@ function bloqueFuentes(caja, ctx) {
     const c = {};
     for (const [pid, fl] of Object.entries(lote.productos)) { if (I.prod.get(pid)?.agregado_visor) continue; for (const s of Object.values(fl)) if (s?.e) for (const e of s.e) if (e !== '.') c[e] = (c[e] || 0) + 1; }
     const n = d3.sum(Object.values(c));
-    const fu = [...new Set((res.fuentes?.[b] || []).map(fuenteLarga))].sort((p, q) => p.localeCompare(q, 'es'));
+    const fu = listaFuentesHTML(res.fuentes?.[b] || []);
     html.push(`<div class="grafica fuente-base"><div class="g-cab"><p class="g-titulo">${mayus(etiquetaBase(b))}</p></div>
       <p class="g-sub">${num(n)} cifras (serie × año) de ${esc(t.nombre)}: ${'ordezc'.split('').filter((e) => c[e]).map((e) => `${ESTADO[e].t} <b>${pct(c[e] / n, 1)}</b>`).join(' · ')}</p>
       <div class="barra-grande">${'ordezc'.split('').filter((e) => c[e]).map((e) => `<i style="flex:${c[e]};background:${ESTADO[e].c}" title="${ESTADO[e].t}: ${num(c[e])} (${pct(c[e] / n, 1)})"></i>`).join('')}</div>
-      ${fu.length ? `<p class="nota">Fuentes de las cifras observadas (${fu.length}):</p><ul class="fuentes-lista">${fu.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
+      ${fu.length ? `<p class="nota">Fuentes de las cifras observadas (${fu.length}):</p><ul class="fuentes-lista">${fu.map((f) => `<li>${f}</li>`).join('')}</ul>` : ''}
       ${b === 'minerales' && t.ficha_min ? '<div id="tabla-fuentes-min"></div>' : ''}</div>`);
   }
   caja.insertAdjacentHTML('beforeend', `<p class="lede">Todas las fuentes que dan alguna cifra observada de esta ficha, por base, y la parte de sus cifras que es observada, derivada o estimada.</p><div class="par">${html.join('')}</div>
@@ -1632,7 +1633,7 @@ async function tablaFuentesMin(tid) {
   if (!F) return;
   const { porF } = resumenTramos(F, I);
   el.innerHTML = `<p class="nota">Según el prototipo de ficha de minerales (wiki), años-serie de producción que da cada fuente:</p><div class="tabla-desliza"><table class="datos"><thead><tr><th>Fuente</th><th>Años</th><th class="n">Series</th><th class="n">Años-serie</th><th class="n">Observados</th></tr></thead><tbody>${
-    [...porF.entries()].sort((a, b) => b[1].n - a[1].n).map(([f, u]) => `<tr><td>${esc(fuenteLarga(f))}</td><td class="mono nota">${u.d}–${u.h}</td><td class="n">${u.series.size}</td><td class="n">${num(u.n)}</td><td class="n">${pct(u.obs / u.n, 0)}</td></tr>`).join('')}</tbody></table></div>`;
+    [...porF.entries()].sort((a, b) => b[1].n - a[1].n).map(([f, u]) => `<tr><td>${fuenteHTML(f)}</td><td class="mono nota">${u.d}–${u.h}</td><td class="n">${u.series.size}</td><td class="n">${num(u.n)}</td><td class="n">${pct(u.obs / u.n, 0)}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
 // ═════════ 10 · fronteras ═════════

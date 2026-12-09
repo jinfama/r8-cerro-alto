@@ -13,7 +13,7 @@ const lista = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', 
 
 // Nombres de las fuentes: las bases guardan un identificador; el nombre sale de sus registros de fuentes
 // (minerales: config/v2_source_registration.csv y source_edition_registry.csv; fósiles: config/registered_sources.json y
-// las carpetas de sus entradas). Mientras build_veta.py no los copie (tarea VETA-10), el visor los traduce aquí.
+// las carpetas de sus entradas). Los nombres limpios van aquí; el enlace de cada una sale de su FUENTES.yaml (VETA-10).
 export const FUENTE = {
   BGS_API_20260916: ['BGS (API)', 'BGS, World Mineral Statistics (API)'],
   BGS_SS_1913_1969: ['BGS Stat. Summary', 'BGS, Statistical Summary of the Mineral Industry'],
@@ -76,6 +76,20 @@ export const FUENTE = {
 };
 export const fuenteLarga = (f) => FUENTE[f]?.[1] || f;
 export const fuenteCorta = (f) => FUENTE[f]?.[0] || f;
+// enlace de cada fuente, tal como lo registra su base en FUENTES.yaml (build_veta.py > data/fuentes_citas.json, VETA-10)
+const CITAS = await cargar('data/fuentes_citas.json').catch(() => ({}));
+export const enlaceFuente = (f) => CITAS[f]?.u || null;
+// nombre largo de la fuente, con su enlace si la base lo da
+export function fuenteHTML(f) {
+  const u = enlaceFuente(f), n = esc(fuenteLarga(f));
+  return u ? `<a href="${esc(u)}" target="_blank" rel="noopener" title="Abre la fuente (enlace del registro de la base)">${n}</a>` : n;
+}
+// lista de fuentes por nombre largo, sin repetir nombre (Mitchell entra por dos identificadores), con enlace si alguno lo tiene
+export function listaFuentesHTML(ids) {
+  const porN = new Map();
+  for (const f of ids) { const n = fuenteLarga(f); if (!porN.has(n) || (!enlaceFuente(porN.get(n)) && enlaceFuente(f))) porN.set(n, f); }
+  return [...porN.entries()].sort((p, q) => p[0].localeCompare(q[0], 'es')).map(([, f]) => fuenteHTML(f));
+}
 // método de cada tramo en el prototipo de ficha de minerales (procedencia por celda de la base)
 export const METODO = {
   observed: { t: 'observado en la fuente', c: '#14181d', tx: '#fff' },

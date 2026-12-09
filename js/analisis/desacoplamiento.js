@@ -21,7 +21,7 @@
 // Las entidades históricas (URSS…) no tienen PIB ni IDH en sus bases, que son por país de hoy: quedan fuera y se dice.
 // Colores de las seis clases validados con la skill dataviz (todos los pares, superficie blanca).
 import {
-  valor, estado, ESTADO, HEX, REGIONES, REGION_ES, pib as cargarPib, mfaIrp, producto, resumenPais, ultimoBueno, cargar,
+  valor, estado, aviso, ESTADO, HEX, REGIONES, REGION_ES, pib as cargarPib, mfaIrp, producto, resumenPais, ultimoBueno, cargar,
   num, cantidad, tip, esc, geoMundo,
 } from '../comun.js';
 
@@ -229,9 +229,10 @@ export async function montar(ctx) {
     const v = valor(s, a);
     if (v == null) return [null, '.'];
     const e = id === 'WLD' ? 'm' : M.irp ? 'i' : s.e ? estado(s, a) : '.';
-    if (!pc) return [v, e];
+    const av = id === 'WLD' || M.irp ? null : aviso(s, a);     // consumo aparente negativo (VETA-48)
+    if (!pc) return [v, e, av];
     const p = pobDe(id, a);
-    return p > 0 ? [v / p, e] : [null, e];
+    return p > 0 ? [v / p, e, av] : [null, e, av];
   }
   const matDe = (id, a, pc = PC()) => deSerie(id === 'WLD' ? M.mundo : M.serie(id), id, a, pc);
   const denEstSenal = () => E.den === 'pibpc' || E.den === 'idha';
@@ -810,11 +811,11 @@ export async function montar(ctx) {
     const col = (id) => (id === 'WLD' ? TINTA : PAL[E.p.indexOf(id) % PAL.length]);
     // A: por unidad de PIB (material ÷ PIB total) o, con IDH, material por habitante ÷ IDH; B: por habitante
     const ptsA = (s, id) => anios.map((a) => {
-      const [m, em] = deSerie(s, id, a, conIdh);
+      const [m, em, av] = deSerie(s, id, a, conIdh);
       const [g, eg] = conIdh ? idhDe(id, a) : pibDe(id, a, false);
-      return m != null && g > 0 ? { a, v: m / g, e: esEst(em) || (E.den === 'idha' && esEst(eg)), em, eg } : null;
+      return m != null && g > 0 ? { a, v: m / g, e: esEst(em) || (E.den === 'idha' && esEst(eg)), em, eg, av } : null;
     });
-    const ptsB = (s, id) => anios.map((a) => { const [m, em] = deSerie(s, id, a, true); return m != null ? { a, v: m, e: esEst(em), em } : null; });
+    const ptsB = (s, id) => anios.map((a) => { const [m, em, av] = deSerie(s, id, a, true); return m != null ? { a, v: m, e: esEst(em), em, av } : null; });
     const serieDe = (id) => (id === 'WLD' ? M.mundo : M.serie(id));
     const des = E.des && M.total;
     const det = des ? (ids.includes(E.dp) ? E.dp : E.p[0] || 'WLD') : null;
@@ -864,8 +865,8 @@ export async function montar(ctx) {
       apiladoDz(l2, SB, refB, eB);
       return;
     }
-    lineasDz(l1, SA, { ...eA, u: uA, log: E.log, estTxt: (p, a) => `material ${estMat(p.em, a)}; ${denNom().replace(' por habitante', '')} ${estDen(p.eg)}` });
-    lineasDz(l2, SB, { ...eB, log: E.log, estTxt: (p, a) => `material ${estMat(p.em, a)}` });
+    lineasDz(l1, SA, { ...eA, u: uA, log: E.log, estTxt: (p, a) => `material ${estMat(p.em, a)}${p.av ? ` (${p.av})` : ''}; ${denNom().replace(' por habitante', '')} ${estDen(p.eg)}` });
+    lineasDz(l2, SB, { ...eB, log: E.log, estTxt: (p, a) => `material ${estMat(p.em, a)}${p.av ? ` (${p.av})` : ''}` });
   }
 
   // ───────── dibujar la vista ─────────

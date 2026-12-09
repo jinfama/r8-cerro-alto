@@ -21,7 +21,7 @@
 // Colores de región: los ocho de la paleta validada de la skill dataviz (no son los de CHE). Con ocho tonos no hay
 // ningún orden que separe todos los pares para todo daltonismo: la región va siempre en el tooltip y se puede resaltar una.
 import {
-  valor, estado, ESTADO, REGIONES, REGION_ES, pib as cargarPib, mfaIrp, producto, resumenPais, cargar, num, escalaUnidad, tip, esc,
+  valor, estado, aviso, ESTADO, REGIONES, REGION_ES, pib as cargarPib, mfaIrp, producto, resumenPais, cargar, num, escalaUnidad, tip, esc,
 } from '../comun.js';
 
 export const meta = {
@@ -276,7 +276,8 @@ export async function montar(ctx) {
           const p = valor(POB.get(t), a), s = SUP[t];
           if (!(p > 0) || !(s?.km2 > 0)) return null;
           const e = s.e === 'e' ? 'e' : 'o';
-          return { v: p / s.km2, e, est: e === 'e', extra: `${fmtPob(p)} ÷ ${num(s.km2, 0)} km²` };
+          // r = 0: superficie que se cita y no se redistribuye (Jersey, Guernsey, Kosovo, Serbia); nunca va a una descarga
+          return { v: p / s.km2, e, est: e === 'e', extra: `${fmtPob(p)} ÷ ${num(s.km2, 0)} km²`, cita: s.cita };
         },
         esEst: (e) => e === 'e', estTxt: (e) => (e === 'e' ? 'superficie estimada por la base de población' : 'población y superficie de la base de población'),
       };
@@ -337,11 +338,11 @@ export async function montar(ctx) {
     if (ind.cifra) return ind.cifra(t, a);
     const s = ind.serie(t), v = valor(s, a);
     if (v == null) return null;
-    const e = s.e ? estado(s, a) : '';
-    if (!ind.pc) return { v, e, est: ind.esEst(e) };
+    const e = s.e ? estado(s, a) : '', av = aviso(s, a);          // av: consumo aparente negativo (VETA-48)
+    if (!ind.pc) return { v, e, av, est: ind.esEst(e) };
     const p = valor(POB.get(t), a);
     if (!(p > 0)) return null;
-    return { v: v / p, bruto: v, e, est: ind.esEst(e) };
+    return { v: v / p, bruto: v, e, av, est: ind.esEst(e) };
   }
 
   // burbujas de todos los años (una fila por país); los ejes se fijan con todo el recorrido y no se mueven al pasar los años
@@ -423,7 +424,8 @@ export async function montar(ctx) {
     if (ind.pc) h += ` <span class="gris">(${totCorta(c.bruto, ind.unidad)} en total)</span>`;
     if (c.extra) h += ` <span class="gris">(${esc(c.extra)})</span>`;
     const marca = c.est && E.est ? (ind.todoEst ? ' · toda la serie' : ' · señalado') : '';
-    return `${h}<br><span class="gris">&nbsp;&nbsp;${esc(ind.estTxt(c.e))}${marca}</span>`;
+    return `${h}<br><span class="gris">&nbsp;&nbsp;${esc(ind.estTxt(c.e))}${c.av ? ` · ${esc(c.av)}` : ''}${marca}</span>`
+      + (c.cita ? `<br><span class="gris cp-cita">Superficie: ${esc(c.cita)}</span>` : '');
   }
   function tipDe(d, tray) {
     const sigue = E.p.includes(d.id);
@@ -797,7 +799,7 @@ export async function montar(ctx) {
       <h3>Lo estimado</h3>
       <p>Con «señalar lo estimado», la burbuja sale <b>blanca con el borde de color</b> cuando alguna de sus dos cifras la estima su base (estado «estimado» o «cero por regla»), y el tramo de la trayectoria, a trazos. El PIB por habitante lleva el estado de la base del PIB. El PIB total y el IDH de la base curada los dan sus bases enteros como estimados: con ellos la marca no distinguiría nada, así que no se señala burbuja a burbuja y la leyenda lo dice. La densidad es estimada si lo es la superficie. Las cuentas del IRP no dan estado por cifra y no se señalan. La población no lleva estado. El estado de cada cifra sale siempre al pasar el ratón.</p>
       <h3>Por habitante o total</h3>
-      <p>Las series de VETA, el PIB y las cuentas del IRP se pueden ver por habitante o en total, eje a eje. En total, el eje dice la cifra con su unidad (toneladas, petajulios o la del producto; el PIB, en dólares de 2011). La población es la de la base de población, la misma que da el área de las burbujas; la densidad divide la población de cada año entre la superficie de tierra de hoy del país (una cifra fija de la base de población). Sin superficie, no hay densidad. Nunca se juntan unidades distintas en un eje.</p>
+      <p>Las series de VETA, el PIB y las cuentas del IRP se pueden ver por habitante o en total, eje a eje. En total, el eje dice la cifra con su unidad (toneladas, petajulios o la del producto; el PIB, en dólares de 2011). La población es la de la base de población, la misma que da el área de las burbujas; la densidad divide la población de cada año entre la superficie de tierra de hoy del país (una cifra fija de la base de población). Sin superficie, no hay densidad. La superficie de Jersey y la de Kosovo son de Statistics Jersey y de la Agencia de Estadística de Kosovo, y de ellas salen las de Guernsey y Serbia (sin Kosovo): se enseñan citando su fuente, que sale al pasar el ratón, y no se redistribuyen en ninguna descarga. Nunca se juntan unidades distintas en un eje.</p>
       <h3>La línea de ajuste</h3>
       <p>Con «línea de ajuste», una recta de mínimos cuadrados sobre los países dibujados en el año que se ve: sobre los logaritmos en un eje logarítmico y sobre la cifra en uno lineal. El rótulo da la pendiente (con los dos ejes en log, la elasticidad: cuánto sube en porcentaje lo de arriba por cada 1 % más de lo de abajo), el R² (qué parte de la dispersión recoge la recta, de 0 a 1) y cuántos países entran. Los ceros y negativos no caben en log y no entran. Con menos de ${MIN_AJUSTE} países no se dibuja. Se recalcula en cada año. <b>Es una descripción de la nube de puntos de ese año: no estima ninguna cifra ni dice causa.</b></p>
       <h3>Los materiales</h3>

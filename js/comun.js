@@ -59,6 +59,18 @@ export function estado(s, a) {
   const i = a - s.a0;
   return i >= 0 && i < s.e.length ? s.e[i] : '.';
 }
+// avisos por año del consumo aparente (VETA-48), aparte del estado: los escribe build_veta.py en «a»
+export const AVISO = {
+  n: 'consumo aparente negativo: la exportación supera a la producción más la importación',
+  x: 'consumo aparente negativo, marcado por la base: la exportación supera a la producción más la importación (reexportaciones o existencias)',
+};
+export function aviso(s, a) {
+  if (!s || !s.a) return null;
+  const i = a - s.a0;
+  return i >= 0 && i < s.a.length && AVISO[s.a[i]] ? AVISO[s.a[i]] : null;
+}
+// el estado en palabras y, si lo hay, su aviso: para las ventanas emergentes
+export const estadoYAviso = (s, a) => [ESTADO[estado(s, a)]?.t, aviso(s, a)].filter(Boolean).join(' · ');
 export function ultimoAnio(s) {
   if (!s) return null;
   for (let i = s.v.length - 1; i >= 0; i--) if (s.v[i] != null) return s.a0 + i;

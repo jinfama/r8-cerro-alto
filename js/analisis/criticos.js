@@ -14,7 +14,7 @@
 // referencia exacta. El visor no estima nada: divide, ordena, cuenta, suma territorios y eleva al cuadrado cifras de la base.
 import {
   producto, valor, num, pct, cantidad, escalaUnidad, tip, geoMundo, centroidePrincipal, PUNTOS_EXTRA, esc, ESTADO, HEX,
-  ranking,
+  ranking, cargar,
 } from '../comun.js';
 import { pintarFicha, claveIcono, familiaDe, iconoSVG } from '../iconos.js';
 
@@ -160,118 +160,15 @@ const FILA_MAT = {
   cadmium: 'cadmium', feldspar: 'feldspar', gold: 'gold', silver: 'silver', lead: 'lead',
 };
 
-// ───────── Listas oficiales: tabla b10 del documento de trabajo (generada por script; no editar a mano) ─────────
-// Fuente: b10_criticos_hoy__listas.csv, __matriz.csv y __cambios_listas.csv (3-nov-2026), que recopilan 27 listas
-// oficiales desde sus documentos. LISTAS: las 22 columnas; t = tipo (c crítica · e estratégica o de reserva · f de
+// ───────── Listas oficiales: tabla b10 del documento de trabajo ─────────
+// build_veta.py las lee por huella (build/pins.json: criticos_b10_*) de b10_criticos_hoy__listas.csv, __matriz.csv y
+// __cambios_listas.csv (3-nov-2026), que recopilan 27 listas oficiales desde sus documentos, y las escribe en
+// data/criticos_b10.json (VETA-21). LISTAS: las 22 columnas; t = tipo (c crítica · e estratégica o de reserva · f de
 // foco o crecimiento); n = entradas del documento; rec = «declarado» o «ítems enumerados»; g = filas (grupos).
-const LISTAS = [
-  {"id": "EU_2011", "et": "UE 2011", "jur": "UE", "anio": 2011, "fecha": 2011.09, "t": "c", "n": 14, "rec": "declarado", "g": 14, "doc": "Communication COM(2011) 25 final 'Tackling the challenges in commodity markets and on raw materials' (Annex: list of 14 critical raw materials; list from the June 2010 Ad-hoc Working Group report)", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52011DC0025"},
-  {"id": "EU_2014", "et": "UE 2014", "jur": "UE", "anio": 2014, "fecha": 2014.4, "t": "c", "n": 20, "rec": "declarado", "g": 19, "doc": "Communication COM(2014) 297 final 'On the review of the list of critical raw materials for the EU and the implementation of the Raw Materials Initiative' (Annex 1)", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52014DC0297"},
-  {"id": "EU_2017", "et": "UE 2017", "jur": "UE", "anio": 2017, "fecha": 2017.7, "t": "c", "n": 27, "rec": "declarado", "g": 26, "doc": "Communication COM(2017) 490 final 'on the 2017 list of Critical Raw Materials for the EU' (Annex 1)", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52017DC0490"},
-  {"id": "EU_2020", "et": "UE 2020", "jur": "UE", "anio": 2020, "fecha": 2020.68, "t": "c", "n": 30, "rec": "declarado", "g": 29, "doc": "Communication COM(2020) 474 final 'Critical Raw Materials Resilience: Charting a Path towards greater Security and Sustainability' (s.1 list; Annex 1)", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52020DC0474"},
-  {"id": "EU_2023_critical", "et": "UE 2023", "jur": "UE", "anio": 2023, "fecha": 2023.2, "t": "c", "n": 34, "rec": "ítems enumerados", "g": 33, "doc": "Regulation (EU) 2024/1252 (Critical Raw Materials Act), Annex II Section 1 'List of critical raw materials' (list of the 2023 assessment, enacted 11 April 2024; OJ L 3.5.2024)", "url": "https://eur-lex.europa.eu/eli/reg/2024/1252/oj"},
-  {"id": "US_2018", "et": "EE. UU. 2018", "jur": "EE. UU.", "anio": 2018, "fecha": 2018.38, "t": "c", "n": 35, "rec": "declarado", "g": 35, "doc": "Final List of Critical Minerals 2018 (83 FR 23295, 18 May 2018)", "url": "https://www.federalregister.gov/documents/2018/05/18/2018-10667/final-list-of-critical-minerals-2018"},
-  {"id": "US_2022", "et": "EE. UU. 2022", "jur": "EE. UU.", "anio": 2022, "fecha": 2022.15, "t": "c", "n": 50, "rec": "declarado", "g": 32, "doc": "2022 Final List of Critical Minerals (87 FR 10381, 24 Feb 2022)", "url": "https://www.federalregister.gov/documents/2022/02/24/2022-04027/2022-final-list-of-critical-minerals"},
-  {"id": "US_2025", "et": "EE. UU. 2025", "jur": "EE. UU.", "anio": 2025, "fecha": 2025.85, "t": "c", "n": 60, "rec": "declarado", "g": 42, "doc": "Final 2025 List of Critical Minerals (90 FR 50494, 7 Nov 2025)", "url": "https://www.federalregister.gov/documents/2025/11/07/2025-19813/final-2025-list-of-critical-minerals"},
-  {"id": "CN_2016", "et": "China 2016", "jur": "China", "anio": 2016, "fecha": 2016.85, "t": "e", "n": 24, "rec": "declarado", "g": 20, "doc": "全国矿产资源规划（2016—2020年）(National Mineral Resources Plan 2016-2020), 专栏3 战略性矿产目录（24种）", "url": "https://www.ndrc.gov.cn/fggz/fzzlgh/gjjzxgh/201705/t20170511_1196755.html"},
-  {"id": "JP_2020_stockpile", "et": "Japón 2020", "jur": "Japón", "anio": 2020, "fecha": 2020.5, "t": "e", "n": 34, "rec": "declarado", "g": 34, "doc": "レアメタル備蓄制度の見直しについて（参考）, 資料5-2, 第29回 総合資源エネルギー調査会 資源・燃料分科会 (1 July 2020): national rare-metal stockpile scope '34鉱種（55元素）'", "url": "https://www.meti.go.jp/shingikai/enecho/shigen_nenryo/pdf/029_05_02.pdf"},
-  {"id": "CA_2021", "et": "Canadá 2021", "jur": "Canadá", "anio": 2021, "fecha": 2021.2, "t": "c", "n": 31, "rec": "declarado", "g": 31, "doc": "Canada's Critical Minerals List (announced 11 March 2021; 31 minerals) as reproduced in Annex A of The Canadian Critical Minerals Strategy (Dec 2022), text version on the official Strategy page", "url": "https://www.canada.ca/en/campaign/critical-minerals-in-canada/canadian-critical-minerals-strategy.html"},
-  {"id": "CA_2024", "et": "Canadá 2024", "jur": "Canadá", "anio": 2024, "fecha": 2024.44, "t": "c", "n": 34, "rec": "declarado", "g": 34, "doc": "Canada's critical minerals list (updated 10 June 2024; page 'Critical minerals: an opportunity for Canada') and news release 'Government of Canada Releases Updated Critical Minerals List'", "url": "https://www.canada.ca/en/campaign/critical-minerals-in-canada/critical-minerals-an-opportunity-for-canada.html"},
-  {"id": "AU_2023_06", "et": "Australia 2023 jun", "jur": "Australia", "anio": 2023, "fecha": 2023.45, "t": "c", "n": 26, "rec": "declarado", "g": 26, "doc": "Australia's Critical Minerals List as viewed 29 June 2023 (Appendix C, Table C.1, Joint Standing Committee on Trade and Investment Growth, 'Green Energy Superpower' inquiry report); the Critical Minerals Strategy 2023-2030 (June 2023) states 26 minerals", "url": "https://www.aph.gov.au/Parliamentary_Business/Committees/Joint/Joint_Standing_Committee_on_Trade_and_Investment_Growth/GreenEnergySuperpower/Report/C_Australian_list_of_critical_minerals"},
-  {"id": "AU_2023_12", "et": "Australia 2023 dic", "jur": "Australia", "anio": 2023, "fecha": 2023.95, "t": "c", "n": 30, "rec": "ítems enumerados", "g": 30, "doc": "Australian Critical Minerals Map 2023 (Geoscience Australia metadata record): 'As at December 2023, the Australian critical minerals list comprised ...'", "url": "https://ecat.ga.gov.au/geonetwork/srv/api/records/23ea6695-0342-45d2-a143-bad74be17f96"},
-  {"id": "AU_2024_02", "et": "Australia 2024 feb", "jur": "Australia", "anio": 2024, "fecha": 2024.13, "t": "c", "n": 31, "rec": "declarado", "g": 31, "doc": "Australia's Critical Minerals List as updated 20 February 2024 (Parliamentary Library policy brief 'Critical minerals in Australia', Box 1; Geoscience Australia 'Critical minerals in Australia')", "url": "https://www.ga.gov.au/scientific-topics/minerals/critical-minerals/critical-minerals-in-australia"},
-  {"id": "UK_2021", "et": "Reino Unido 2021", "jur": "Reino Unido", "anio": 2021, "fecha": 2021.9, "t": "c", "n": 18, "rec": "declarado", "g": 17, "doc": "UK criticality assessment of technology critical minerals and metals (BGS Commissioned Report CR/21/120N, Dec 2021): 'UK Critical Minerals List 2021'", "url": "https://nora.nerc.ac.uk/id/eprint/535664/"},
-  {"id": "UK_2022", "et": "Reino Unido 2022", "jur": "Reino Unido", "anio": 2022, "fecha": 2022.55, "t": "c", "n": 18, "rec": "declarado", "g": 17, "doc": "Resilience for the Future: The United Kingdom's Critical Minerals Strategy (BEIS, 22 July 2022; withdrawn 22 Nov 2025), p.11: cohort 'with high criticality for the UK'", "url": "https://assets.publishing.service.gov.uk/media/62f36bafe90e07714288b188/resilience_for_the_future_the_uks_critical_minerals_strategy.pdf"},
-  {"id": "UK_2024", "et": "Reino Unido 2024", "jur": "Reino Unido", "anio": 2024, "fecha": 2024.85, "t": "c", "n": 34, "rec": "declarado", "g": 31, "doc": "UK 2024 criticality assessment (BGS Open Report OR/24/059, Mudd et al., Nov 2024), Table 11 '2024 critical minerals list for the UK' (= Table 1)", "url": "https://nora.nerc.ac.uk/id/eprint/539735/"},
-  {"id": "UK_2025_growth", "et": "Reino Unido 2025", "jur": "Reino Unido", "anio": 2025, "fecha": 2025.89, "t": "f", "n": 24, "rec": "ítems enumerados", "g": 23, "doc": "Vision 2035: Critical Minerals Strategy (DBT, 22 Nov 2025), Figure 1 (p.41): 'Critical & Growth Minerals' (19) + 'Growth Minerals' (5) = UK first growth minerals list", "url": "https://www.gov.uk/government/publications/uk-critical-minerals-strategy"},
-  {"id": "IN_2023", "et": "India 2023", "jur": "India", "anio": 2023, "fecha": 2023.45, "t": "c", "n": 30, "rec": "declarado", "g": 30, "doc": "Critical Minerals for India: Report of the Committee on Identification of Critical Minerals (Ministry of Mines, June 2023), p.11 of PDF", "url": "https://mines.gov.in/admin/storage/app/uploads/649d4212cceb01688027666.pdf"},
-  {"id": "IEA_2021_focus", "et": "AIE 2021", "jur": "AIE", "anio": 2021, "fecha": 2021.37, "t": "f", "n": 5, "rec": "declarado", "g": 5, "doc": "The Role of Critical Minerals in Clean Energy Transitions (IEA, May 2021; revised March 2022), Annex 'Minerals in scope': focus minerals", "url": "https://www.iea.org/reports/the-role-of-critical-minerals-in-clean-energy-transitions"},
-  {"id": "IEA_2025_focus", "et": "AIE 2025", "jur": "AIE", "anio": 2025, "fecha": 2025.38, "t": "f", "n": 6, "rec": "declarado", "g": 6, "doc": "Global Critical Minerals Outlook 2025 (IEA, May 2025; revised June 2025), 'Scope of the analyses and scenarios' (p.14): key energy minerals", "url": "https://www.iea.org/reports/global-critical-minerals-outlook-2025"},
-];
-const SUBLISTAS = [
-  {"id": "AU_2023_12_strategic", "col": "AU_2023_12", "et": "Australia 2023 dic: lista de materiales estratégicos (dic-2023)", "n": 6, "doc": "Australia's Strategic Materials List as first published (Dec 2023, 6 materials); text of Geoscience Australia 'Australia's Identified Mineral Resources 2024' (data year 2023), Introduction"},
-  {"id": "AU_2024_02_strategic", "col": "AU_2024_02", "et": "Australia 2024 feb: lista de materiales estratégicos (feb-2024)", "n": 5, "doc": "Australia's Strategic Materials List (published Dec 2023 with 6 materials incl. nickel; 5 after nickel moved to the Critical Minerals List on 20 Feb 2024); text of Geoscience Australia 'Australia's Identified Mineral Resources 2023', Introduction"},
-  {"id": "CA_2022_priority", "col": "CA_2021", "et": "Canadá 2021: seis minerales priorizados por la Estrategia de dic-2022 (sobre la lista de 2021)", "n": 6, "doc": "The Canadian Critical Minerals Strategy (Dec 2022): six critical minerals 'initially prioritized' (Critical minerals in Canada, p.9)"},
-  {"id": "EU_2023_strategic", "col": "EU_2023_critical", "et": "UE 2023: materias primas estratégicas (Reglamento 2024/1252, anexo I)", "n": 17, "doc": "Regulation (EU) 2024/1252 (Critical Raw Materials Act), Annex I Section 1 'List of strategic raw materials' (OJ L 3.5.2024)"},
-  {"id": "UK_2022_watchlist", "col": "UK_2022", "et": "Reino Unido 2022: lista de vigilancia de la Estrategia de 2022", "n": 5, "doc": "Resilience for the Future (2022), p.11: Critical Minerals Expert Committee's first 'watchlist' of minerals deemed to be increasing in criticality"},
-];
-// MATRIZ: [clave, nombre, listas principales (de 22), listas con sublistas (de 27), celdas en el orden de LISTAS]
-// celda: . no está · L en la lista · B en la lista y en su sublista · S solo en la sublista
-const MATRIZ = [
-  ["cobalt", "Cobalto", 22, 24, "LLLLBLLLLLBLLLLLLLLLLL"],
-  ["rare earth elements", "Tierras raras", 22, 24, "LLLLBLLLLLBLLLLLLLLLLL"],
-  ["graphite", "Grafito", 21, 23, "LLLLBLLLLLBLLLLLLLLL.L"],
-  ["tungsten", "Wolframio", 20, 21, "LLLLBLLLLLLLLLLLLLLL.."],
-  ["antimony", "Antimonio", 20, 20, "LLLLLLLLLLLLLLLLLLLL.."],
-  ["platinum group metals", "Grupo del platino", 19, 21, "LLLLBLLL.LLLLLLLBLLL.."],
-  ["lithium", "Litio", 19, 21, "...LBLLLLLBLLLLLLLLLLL"],
-  ["gallium", "Galio", 19, 20, "LLLLBLLL.LLLLLLLLLLL.."],
-  ["niobium", "Niobio", 18, 18, "LLLLLLLL.LLLLLLLLL.L.."],
-  ["tantalum", "Tántalo", 18, 18, "L.LLLLLL.LLLLLLLLLLL.."],
-  ["germanium", "Germanio", 17, 18, "LLLLBLLL.LLLLLL..LLL.."],
-  ["magnesium", "Magnesio", 17, 18, "LLLLBLLL.LLLLLLLLL...."],
-  ["indium", "Indio", 17, 17, "LLLL.LLL.LLLLLLLLL.L.."],
-  ["bismuth", "Bismuto", 16, 17, "..LLBLLL.LLLLLLLLL.L.."],
-  ["vanadium", "Vanadio", 16, 16, "..LLLLLL.LLLLLLLLL.L.."],
-  ["silicon", "Silicio", 15, 16, ".LLLB..L.L.LLLLLLLLL.."],
-  ["titanium", "Titanio", 14, 15, "...LBLLL.LLLLLL..LLL.."],
-  ["beryllium", "Berilio", 14, 14, "LLLLLLLL.L..LLL...LL.."],
-  ["fluorspar", "Fluorita", 14, 14, "LLLLLLLLLLLL.LL......."],
-  ["nickel", "Níquel", 13, 17, "....B.LLLLBL.SL.SLLLLL"],
-  ["aluminium", "Aluminio y bauxita", 13, 16, "...LBLLLL.LLLBB..LL..."],
-  ["hafnium", "Hafnio", 13, 13, "..LLLLLL.L..LLL..LLL.."],
-  ["manganese", "Manganeso", 12, 14, "....BLLL.LLLLLL.SLL..."],
-  ["chromium", "Cromo", 12, 12, ".L...LLLLLLLLLL...L..."],
-  ["tellurium", "Telurio", 12, 12, ".....LLL.LLL.LLLLL.L.."],
-  ["tin", "Estaño", 11, 13, ".....LLLL.LL.SSLLLLL.."],
-  ["scandium", "Escandio", 11, 11, "..LLLLLL..LLLLL......."],
-  ["copper", "Cobre", 9, 13, "....B..LL.BL.SS...LLLL"],
-  ["zirconium", "Circonio", 9, 9, ".....LLLLL..LLL....L.."],
-  ["rhenium", "Renio", 9, 9, ".....L.L.L..LLL..LLL.."],
-  ["helium", "Helio", 8, 8, "..L.LL....LLL....LL..."],
-  ["boron", "Boro", 7, 8, ".LLLB..L.L.......L...."],
-  ["barite", "Barita", 7, 7, "..LLLLLL.L............"],
-  ["molybdenum", "Molibdeno", 7, 7, "........LLLL.LL....L.."],
-  ["phosphorus", "Fósforo", 6, 8, "..LLL......L.SS..L.L.."],
-  ["phosphate rock", "Roca fosfórica", 6, 7, ".LLLL..LL.......S....."],
-  ["arsenic", "Arsénico", 6, 6, "....LLLL.....LL......."],
-  ["cesium", "Cesio", 6, 6, ".....LLL.LLL.........."],
-  ["potash", "Potasa", 6, 6, ".....L.LL.LL.......L.."],
-  ["uranium", "Uranio", 6, 6, ".....L.LL.LL......L..."],
-  ["zinc", "Zinc", 5, 7, "......LL..LL.SS..L...."],
-  ["coking coal", "Carbón de coque", 5, 5, ".LLLL..L.............."],
-  ["strontium", "Estroncio", 5, 5, "...LLL...L.........L.."],
-  ["rubidium", "Rubidio", 4, 4, ".....LLL.L............"],
-  ["selenium", "Selenio", 4, 4, ".........L...LL....L.."],
-  ["iron", "Hierro", 3, 3, "........L..L.....L...."],
-  ["natural rubber", "Caucho natural", 2, 2, "..LL.................."],
-  ["magnesite", "Magnesita", 2, 2, ".L...............L...."],
-  ["cadmium", "Cadmio", 1, 1, "...................L.."],
-  ["fossil_fuels_cn", "Combustibles fósiles", 1, 1, "........L............."],
-  ["sodium compounds", "Compuestos de sodio", 1, 1, ".................L...."],
-  ["feldspar", "Feldespato", 1, 1, "....L................."],
-  ["gold", "Oro", 1, 1, "........L............."],
-  ["silver", "Plata", 1, 1, ".......L.............."],
-  ["lead", "Plomo", 1, 1, ".......L.............."],
-  ["thallium", "Talio", 1, 1, ".........L............"],
-];
-// CAMBIOS: altas y bajas entre ediciones sucesivas (por materia; n = entradas, g = grupos)
-const CAMBIOS = [
-  {"de": "EU_2011", "a": "EU_2014", "nde": 14, "na": 20, "gde": 14, "ga": 19, "altas": ["Boro", "Cromo", "Carbón de coque", "Magnesita", "Roca fosfórica", "Silicio"], "bajas": ["Tántalo"], "mismo": true},
-  {"de": "EU_2014", "a": "EU_2017", "nde": 20, "na": 27, "gde": 19, "ga": 26, "altas": ["Barita", "Bismuto", "Hafnio", "Helio", "Caucho natural", "Fósforo", "Escandio", "Tántalo", "Vanadio"], "bajas": ["Cromo", "Magnesita"], "mismo": true},
-  {"de": "EU_2017", "a": "EU_2020", "nde": 27, "na": 30, "gde": 26, "ga": 29, "altas": ["Aluminio y bauxita", "Litio", "Estroncio", "Titanio"], "bajas": ["Helio"], "mismo": true},
-  {"de": "EU_2020", "a": "EU_2023_critical", "nde": 30, "na": 34, "gde": 29, "ga": 33, "altas": ["Arsénico", "Cobre", "Feldespato", "Helio", "Manganeso", "Níquel"], "bajas": ["Indio", "Caucho natural"], "mismo": true},
-  {"de": "US_2018", "a": "US_2022", "nde": 35, "na": 50, "gde": 35, "ga": 32, "altas": ["Níquel", "Zinc"], "bajas": ["Helio", "Potasa", "Renio", "Estroncio", "Uranio"], "mismo": true},
-  {"de": "US_2022", "a": "US_2025", "nde": 50, "na": 60, "gde": 32, "ga": 42, "altas": ["Boro", "Carbón de coque", "Cobre", "Plomo", "Roca fosfórica", "Potasa", "Renio", "Silicio", "Plata", "Uranio"], "bajas": [], "mismo": true},
-  {"de": "CA_2021", "a": "CA_2024", "nde": 31, "na": 34, "gde": 31, "ga": 34, "altas": ["Hierro", "Fósforo", "Silicio"], "bajas": [], "mismo": true},
-  {"de": "AU_2023_06", "a": "AU_2023_12", "nde": 26, "na": 30, "gde": 26, "ga": 30, "altas": ["Arsénico", "Fluorita", "Molibdeno", "Selenio", "Telurio"], "bajas": ["Helio"], "mismo": true},
-  {"de": "AU_2023_12", "a": "AU_2024_02", "nde": 30, "na": 31, "gde": 30, "ga": 31, "altas": ["Níquel"], "bajas": [], "mismo": true},
-  {"de": "UK_2021", "a": "UK_2022", "nde": 18, "na": 18, "gde": 17, "ga": 17, "altas": [], "bajas": [], "mismo": true},
-  {"de": "UK_2022", "a": "UK_2024", "nde": 18, "na": 34, "gde": 17, "ga": 31, "altas": ["Aluminio y bauxita", "Boro", "Germanio", "Hafnio", "Helio", "Hierro", "Magnesita", "Manganeso", "Níquel", "Fósforo", "Renio", "Compuestos de sodio", "Titanio", "Zinc"], "bajas": [], "mismo": true},
-  {"de": "UK_2024", "a": "UK_2025_growth", "nde": 34, "na": 24, "gde": 31, "ga": 23, "altas": ["Berilio", "Cromo", "Cobre", "Uranio"], "bajas": ["Bismuto", "Boro", "Indio", "Hierro", "Magnesita", "Magnesio", "Niobio", "Fósforo", "Compuestos de sodio", "Telurio", "Vanadio", "Zinc"], "mismo": false},
-  {"de": "IEA_2021_focus", "a": "IEA_2025_focus", "nde": 5, "na": 6, "gde": 5, "ga": 6, "altas": ["Grafito"], "bajas": [], "mismo": true},
-];
-
+// MATRIZ: [clave, nombre, listas principales (de 22), listas con sublistas (de 27), celdas en el orden de LISTAS];
+// celda: . no está · L en la lista · B en la lista y en su sublista · S solo en la sublista.
+// CAMBIOS: altas y bajas entre ediciones sucesivas (por materia; n = entradas, g = grupos).
+const { listas: LISTAS, sublistas: SUBLISTAS, matriz: MATRIZ, cambios: CAMBIOS } = await cargar('data/criticos_b10.json');
 // ───────── lo que dice la literatura sobre cada materia (solo afirmaciones verificadas) ─────────
 const LIT = {
   cobalt: [

@@ -1,6 +1,6 @@
 // Gráficas comunes de VETA (d3, SVG): líneas con cursor y tooltip, áreas apiladas, minigráficas y franja de
 // procedencia. Trazo fino, un solo eje, leyenda siempre y rótulo directo cuando hay pocas series.
-import { valor, estado, ESTADO, escalaUnidad, cantidad, num, tip, esc } from './comun.js';
+import { valor, estado, estadoYAviso, ESTADO, escalaUnidad, cantidad, num, tip, esc } from './comun.js';
 
 const M = { t: 24, r: 92, b: 26, l: 52 };
 
@@ -95,7 +95,7 @@ export function lineas(el, { series, a0, a1, unidad, alto = 260, titulo = '', ce
   }
   cursor(svg, x, Hc, a0, a1, (a) => `<b>${a}</b><br>` + series.map((s) => {
     const v = valor(s.s, a), e = estado(s.s, a);
-    return `<span style="color:${s.color}">■</span> ${esc(s.nombre)}: <span class="n">${cantidad(v, unidad)}</span>${v != null && e !== '.' ? ` <span class="gris">${ESTADO[e]?.t || ''}</span>` : ''}`;
+    return `<span style="color:${s.color}">■</span> ${esc(s.nombre)}: <span class="n">${cantidad(v, unidad)}</span>${v != null && e !== '.' ? ` <span class="gris">${estadoYAviso(s.s, a)}</span>` : ''}`;
   }).join('<br>'));
 }
 

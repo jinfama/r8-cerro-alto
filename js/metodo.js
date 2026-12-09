@@ -11,7 +11,7 @@ import {
   cabecera, pie, idx, cargar, ESTADO, cantidad, num, pct, esc, lotePais, resumenPais, valor, estado, ultimoAnio, tip,
   etiquetaBase, REGION_ES, geoMundo, centroidePrincipal,
 } from './comun.js';
-import { pintarWiki, fuenteLarga, fuenteCorta, ticksAnios, sinT } from './wiki.js';
+import { pintarWiki, fuenteLarga, fuenteCorta, ticksAnios, sinT, listaFuentesHTML } from './wiki.js';
 // piezas de cada familia, tomadas de las metodologías de sus bases y de sus visores (ver la cabecera de cada módulo):
 // fósiles, de la metodología de energía de CHE y la wiki de la base de fósiles; biomasa y minerales, de las metodologías
 // de la base agraria y de la de minerales, con las gráficas de fuentes recogidas y elegidas de LATAM y CHE
@@ -219,8 +219,8 @@ function minPrincipales(pesos, n) {
 // minerales con prototipo, fuentes por tramo de años. Devuelve la función que vuelve a dibujar.
 async function comoSeHizo(I, k, div, t, res) {
   const id = t.id, N = t.nombre;
-  const fuentes = (b) => [...new Set((res?.fuentes?.[b] || []).map(fuenteLarga))].sort((p, q) => p.localeCompare(q, 'es'));
-  const detFuentes = (b) => { const fu = fuentes(b); return fu.length ? `<details class="cs-fu"><summary>Las ${plural(fu.length, 'fuente', 'fuentes')} de sus cifras observadas en la ${etiquetaBase(b)}</summary><ul>${fu.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></details>` : ''; };
+  const fuentes = (b) => listaFuentesHTML(res?.fuentes?.[b] || []);
+  const detFuentes = (b) => { const fu = fuentes(b); return fu.length ? `<details class="cs-fu"><summary>Las ${plural(fu.length, 'fuente', 'fuentes')} de sus cifras observadas en la ${etiquetaBase(b)}</summary><ul>${fu.map((f) => `<li>${f}</li>`).join('')}</ul></details>` : ''; };
   const parteEst = (fam) => {
     const f = res?.familias?.[fam];
     if (!f?.pe) return '';

@@ -12,7 +12,7 @@
 // Todo eje de años rotula siempre el primer y el último año.
 import {
   cabecera, idx, producto, cargar, valor, estado, cantidad, pct, num, tip, esc, param, ponerParam, geoMundo,
-  centroidePrincipal, PUNTOS_EXTRA, HEX, ESTADO, FLUJO_NOMBRE, FLUJO_CORTO, escalaUnidad, ranking, slug,
+  centroidePrincipal, PUNTOS_EXTRA, HEX, ESTADO, FLUJO_NOMBRE, FLUJO_CORTO, escalaUnidad, ranking, slug, estadoYAviso,
 } from './comun.js';
 import { iconoSVG, claveIcono, fichaSVG, pintarFicha } from './iconos.js';
 
@@ -714,7 +714,7 @@ async function estudio(P, M) {
     let h = `<b>${esc(nombreT(id))}</b> <span class="gris">${a}</span><br>`;
     if (v != null) {
       h += `<span class="n">${cantidad(v, P.unidad)}</span>${v > 0 && o.ok(a) ? ` · ${pct(v / o.tot(a), 1)} del total mundial` : ''}${pos >= 0 ? ` · n.º ${pos + 1}` : ''}`
-        + `<br><span class="gris">${ESTADO[e]?.t || ''}</span>`;
+        + `<br><span class="gris">${estadoYAviso(s, a)}</span>`;
     } else h += '<span class="gris">sin cifra este año</span>';
     if (esHist(id)) h += '<br><span class="gris">Territorio histórico de la base: su cifra no se reparte entre los países de hoy.</span>';
     return h;

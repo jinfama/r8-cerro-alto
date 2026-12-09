@@ -13,7 +13,7 @@
 // habitante y la altura de lo apilado. Nunca suma productos de unidad o base física distinta ni minerales distintos.
 import {
   idx, producto, resumenPais, cantidad, escalaUnidad, num, tip, geoMundo, centroidePrincipal, PUNTOS_EXTRA,
-  REGION_ES, mfaIrp, HEX, ESTADO, cabecera, esc,
+  REGION_ES, mfaIrp, HEX, ESTADO, AVISO, cabecera, esc,
 } from './comun.js';
 import { anosEje } from './graficas.js';
 
@@ -389,7 +389,7 @@ function serie(pid, terr, flujo) {
   else if (terr === RESTO) s = serieResto(pid, flujo);
   else if (terr.startsWith('R:')) s = serieRegion(pid, flujo, terr);
   else if (flujo === 'saldo') s = serieSaldo(F, terr);
-  else { const x = F.flujos?.[flujo]?.[terr]; s = x ? { a0: x.a0, v: x.v, e: x.e || '', tipo: 'terr' } : null; }
+  else { const x = F.flujos?.[flujo]?.[terr]; s = x ? { a0: x.a0, v: x.v, e: x.e || '', a: x.a, tipo: 'terr' } : null; }
   SER.set(k, s);
   return s;
 }
@@ -496,7 +496,7 @@ function filas(pid, terr, flujo, y0, y1, medida = E.medida) {
   for (let y = y0; y <= y1; y++) {
     const i = y - s.a0, x = i >= 0 && i < s.v.length ? s.v[i] : null;
     if (x == null) { out.push({ y, v: null }); continue; }
-    const f = { y, e: s.e[i] || 'o', crudo: x, n: s.n?.[i], pe: s.pe?.[i], tipo: s.tipo, nota: s.nota };
+    const f = { y, e: s.e[i] || 'o', crudo: x, n: s.n?.[i], pe: s.pe?.[i], tipo: s.tipo, nota: s.nota, av: s.a?.[i] };
     f.cuota = terr === 'MUNDO' ? null : cuotaMundo(pid, flujo, y, x);
     f.v = medida === 'pc' ? porHab(pid, terr, y, x, s) : medida === 'indice' ? (bv > 0 ? (x / bv) * 100 : null)
       : medida === 'cuota' ? (f.cuota == null ? null : f.cuota * 100) : x;
@@ -525,7 +525,8 @@ function valorDe(pids, id, flujo, y) {
   const v = E.medida === 'pc' ? porHab(pids[0], id, y, sum, s1) : E.medida === 'cuota' ? (cuota == null ? null : cuota * 100) : sum;
   if (v == null) return null;
   const uno = pids.length === 1;
-  return { id, v, e, crudo: sum, cuota, n: uno ? s1?.n?.[y - s1.a0] : null, pe: uno ? s1?.pe?.[y - s1.a0] : null, nota: s1?.nota, tipo: uno ? s1?.tipo : id === 'MUNDO' ? 'mundo_suma' : 'suma' };
+  return { id, v, e, crudo: sum, cuota, n: uno ? s1?.n?.[y - s1.a0] : null, pe: uno ? s1?.pe?.[y - s1.a0] : null, nota: s1?.nota, tipo: uno ? s1?.tipo : id === 'MUNDO' ? 'mundo_suma' : 'suma',
+    av: uno ? s1?.a?.[y - s1.a0] : sum < 0 && flujo === 'consumo' ? 'n' : null };
 }
 
 // ───────── colores: siguen a la entidad (al quitar una, las demás no cambian) ─────────
@@ -676,6 +677,10 @@ function fmtValor(v, pid, ui, corto = false) {
 
 // ───────── procedencia en palabras ─────────
 function estadoTxt(f, pid, html = true) {
+  const av = AVISO[f.av];
+  return av ? `${estadoTxt0(f, pid, html)} · ${html ? `<span class="t-est">${av}</span>` : av}` : estadoTxt0(f, pid, html);
+}
+function estadoTxt0(f, pid, html = true) {
   const est = (t) => (html ? `<span class="t-est">${t}</span>` : t);
   const P = PROD(pid);
   if (f.tipo === 'mundo_suma') return 'suma del visor de los totales mundiales de cada producto';
@@ -756,6 +761,8 @@ function plan() {
   if (!prods.length) return { vacio: ['Ningún producto marcado', 'Marca uno o varios en ① Indicador, a la derecha.'], notas };
   const sinF = prods.filter((p) => !tieneFlujo(p, E.flujo));
   if (sinF.length) notas.push(`Sin cifras de ${nombreFlujo(E.flujo)} en la base: ${sinF.map(nomP).join(', ')}.`);
+  // notas de consumo que da la base del producto (VETA-48: la caña se exporta como azúcar)
+  if (E.flujo === 'consumo') prods.forEach((p) => { if (PROD(p)?.nota_consumo) notas.push(`${nomP(p)}: ${PROD(p).nota_consumo}`); });
   prods = prods.filter((p) => tieneFlujo(p, E.flujo));
   if (!prods.length) return { vacio: ['Sin cifras de este flujo', `Lo marcado no tiene ${nombreFlujo(E.flujo)} en su base. Elige otro flujo en ②.`], notas };
   // el resto del mundo, siempre el último (arriba de la pila)
@@ -843,7 +850,7 @@ function plan() {
     const ns = [...cuantas].filter(([y]) => y >= E.desde && y <= E.hasta).map(([, n]) => n);
     if (ns.length && Math.min(...ns) < Math.max(...ns)) capasDistintas = true;
   });
-  if (negs) notas.push(`Apilada al 100 %: ${negs === 1 ? 'una cifra negativa queda' : `${num(negs, 0)} cifras negativas quedan`} fuera del reparto (la base las da así).`);
+  if (negs) notas.push(`Apilada al 100 %: ${negs === 1 ? 'una cifra negativa queda' : `${num(negs, 0)} cifras negativas quedan`} fuera del reparto (consumo aparente negativo: la exportación supera a la producción más la importación).`);
   if (paneles.some((pn) => pn.pct) && nP === 1) {
     notas.push(ters.includes(RESTO) ? 'Apilada al 100 %: con el resto del mundo, el 100 % es la suma de todos los territorios con cifra.'
       : `Apilada al 100 %: el 100 % es la suma de los territorios elegidos, no el mundo (para eso, ${hayPais() ? 'añade el resto del mundo o mira ' : ''}«% del mundo» en ④).`);
