@@ -4,7 +4,7 @@ Esta ficha se genera desde la serie sellada de combustibles fósiles históricos
 
 ## Resumen
 
-India: 12 series (combustible por flujo) entre 1860 y 2024; el 50,9 % de los valores es observado en la fuente, el 14,7 % derivado, el 3,7 % estimado, el 6,0 % cero (publicado o por regla) y el 22,1 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y EIA, International Energy Statistics.
+India: 12 series (combustible por flujo) entre 1860 y 2024; el 51,1 % de los valores es observado en la fuente, el 14,8 % derivado, el 3,6 % estimado, el 6,8 % cero (publicado o por regla) y el 21,9 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y AIE, World Energy Balances Highlights.
 
 ## Fronteras
 
@@ -64,13 +64,13 @@ Hay tramos en los que el territorio histórico no coincide con el país de hoy y
 **Gas · Exportaciones**
 
 - De 1957 a 1960, las exportaciones de gas de India son la suma de sus partes; aquí solo entra India.
-- De 1961 a 1989, las exportaciones de gas de India son la cifra de India, el territorio de ese tramo.
+- De 1961 a 1995, las exportaciones de gas de India son la cifra de India, el territorio de ese tramo.
 - De 2015 a 2023, las exportaciones de gas de India son la cifra de India, el territorio de ese tramo.
 
 **Gas · Importaciones**
 
 - De 1957 a 1960, las importaciones de gas de India son la suma de sus partes; aquí solo entra India.
-- De 1961 a 1989, las importaciones de gas de India son la cifra de India, el territorio de ese tramo.
+- De 1961 a 1995, las importaciones de gas de India son la cifra de India, el territorio de ese tramo.
 - De 2003 a 2024, las importaciones de gas de India son la cifra de India, el territorio de ese tramo.
 
 **Gas · Producción**
@@ -80,11 +80,11 @@ Hay tramos en los que el territorio histórico no coincide con el país de hoy y
 
 **Petróleo · Consumo aparente**
 
-- De 1879 a 1885, el consumo aparente de petróleo de India es el 96,1 % del de British India (to 1886), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 92 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
-- De 1886 a 1892, el consumo aparente de petróleo de India es el 96,1 % del de British India (1886-1893), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 85 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
-- De 1893 a 1913, el consumo aparente de petróleo de India es el 78,2 % del de India (1893-1914), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 78 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
-- De 1914 a 1936, el consumo aparente de petróleo de India es el 78,2 % del de India (1914-1937), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 57 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
-- De 1937 a 1947, el consumo aparente de petróleo de India es el 82,1 % del de India (1937-1947), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 34 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1879 a 1885, el consumo aparente de petróleo de India es el 96,8 % del de British India (to 1886), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 92 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1886 a 1892, el consumo aparente de petróleo de India es el 96,8 % del de British India (1886-1893), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 85 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1893 a 1913, el consumo aparente de petróleo de India es el 77,8 % del de India (1893-1914), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 78 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1914 a 1936, el consumo aparente de petróleo de India es el 77,8 % del de India (1914-1937), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 57 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1937 a 1947, el consumo aparente de petróleo de India es el 81,8 % del de India (1937-1947), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 34 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
 - En 1948, el consumo aparente de petróleo de India es la suma de 2 territorios históricos: India (1947-1949) + Portuguese India (Estado da India Portuguesa).
 - De 1949 a 1960, el consumo aparente de petróleo de India es la suma de 2 territorios históricos: India + Portuguese India (Estado da India Portuguesa).
 - De 1961 a 2024, el consumo aparente de petróleo de India es la cifra de India, el territorio de ese tramo.
@@ -111,27 +111,26 @@ Hay tramos en los que el territorio histórico no coincide con el país de hoy y
 
 **Petróleo · Producción**
 
-- De 1886 a 1892, la producción de petróleo de India es el 99,9 % del de British India (1886-1893), con la cuota de 1973 aplicada a todos los años. La cuota queda a una distancia de hasta 87 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
-- De 1893 a 1913, la producción de petróleo de India es el 84,5 % del de India (1893-1914), con la cuota de 1973 aplicada a todos los años. La cuota queda a una distancia de hasta 80 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
-- De 1914 a 1936, la producción de petróleo de India es entre el 84,5 % y el 94,8 % del de India (1914-1937), con las cuotas de 1973. La cuota queda a una distancia de hasta 59 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
-- De 1937 a 1947, la producción de petróleo de India es el 94,8 % del de India (1937-1947), con la cuota de 1973 aplicada a todos los años. La cuota queda a una distancia de hasta 36 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1889 a 1892, la producción de petróleo de India es el 100,0 % del de British India (1886-1893), con la cuota de 1972 aplicada a todos los años. La cuota queda a una distancia de hasta 83 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1893 a 1913, la producción de petróleo de India es el 84,3 % del de India (1893-1914), con la cuota de 1972 aplicada a todos los años. La cuota queda a una distancia de hasta 79 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1914 a 1936, la producción de petróleo de India es entre el 84,3 % y el 94,8 % del de India (1914-1937), con las cuotas de 1972. La cuota queda a una distancia de hasta 58 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1937 a 1947, la producción de petróleo de India es el 94,8 % del de India (1937-1947), con la cuota de 1972 aplicada a todos los años. La cuota queda a una distancia de hasta 35 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
 - En 1948, la producción de petróleo de India es la suma de sus partes; aquí solo entra India (1947-1949).
 - De 1949 a 1960, la producción de petróleo de India es la suma de sus partes; aquí solo entra India.
 - De 1961 a 2024, la producción de petróleo de India es la cifra de India, el territorio de ese tramo.
 
 ## Carbón · Producción
 
-En India, la producción de carbón sale de Etemad y Luciani, World Energy Production en 1861-1866 y 1878-1889, de Mitchell, International Historical Statistics en 1890-1912, de BGS, World Mineral Statistics en 1913-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de Energy Institute, Statistical Review of World Energy en 2024. De los 165 años de la serie, 153 tienen cifra de fuente; el resto son 12 años repartidos.
+En India, la producción de carbón sale de Etemad y Luciani, World Energy Production en 1861-1866 y 1878-1889, de Mitchell, International Historical Statistics en 1890-1912, de BGS, World Mineral Statistics en 1913-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 165 años de la serie, 152 tienen cifra de fuente; el resto son 12 años repartidos y 1 año estimado.
 
 ### Fuentes
 
 | Fuente | Desde | Hasta | Años | PJ | Licencia |
 |---|---|---|---|---|---|
 | Etemad y Luciani, World Energy Production | 1861 | 1889 | 18 | 376,0 | Las cifras pueden publicarse citando la fuente. |
-| Mitchell, International Historical Statistics | 1890 | 1912 | 23 | 3.408,2 | Se cita la fuente; no se redistribuyen sus datos. |
-| BGS, World Mineral Statistics | 1913 | 1949 | 37 | 18.019,4 | Licencia sin decidir. |
+| Mitchell, International Historical Statistics | 1890 | 1912 | 23 | 3.408,8 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1913 | 1949 | 37 | 18.022,5 | Se cita la fuente; no se redistribuyen sus datos. |
 | ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 370.441,9 | Las cifras pueden publicarse citando la fuente. |
-| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 17.174,0 | Se cita la fuente; no se redistribuyen sus datos. |
 
 Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
 
@@ -147,47 +146,48 @@ Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: e
 ### Cobertura
 
 - Observado en la fuente: 76 años (46,1 % de los años de la serie).
-- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,6 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (0,6 % de los años de la serie).
 - Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 88 años (53,3 % de los años de la serie).
 
 ### Relleno de huecos
 
 - 1860: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1861. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
 - 1867-1877: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1866-1878. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 2024: Cifra provisional de 2024: la de 2023 movida con el crecimiento de una sola fuente para todos los términos del balance, para no mezclar fuentes. Año de anclaje: 2023. Serie guía: Energy Institute, Statistical Review of World Energy.
 
 ## Carbón · Importaciones
 
-En India, las importaciones de carbón salen de Statistical Abstract del Reino Unido, colonias en 1869-1876 y 1878-1918, de BGS, World Mineral Statistics en 1920-1924 y 1928-1948, de Imperial Institute, Statistical Summary (lectura anterior) en 1925, de ONU, Estadísticas de energía (desde 1950) en 1950-1980 y 1982-2023 y de EIA, International Energy Statistics en 1981 y 2024. De los 165 años de la serie, 151 tienen cifra de fuente; el resto son 9 años estimados, 4 años de espejo y 1 año observado y reescalado.
+En India, las importaciones de carbón salen de Statistical Abstract del Reino Unido, colonias en 1869-1876 y 1878-1918, de BGS, World Mineral Statistics en 1920-1924 y 1928-1948, de Darmstadter y otros, Energy in the World Economy en 1925, de ONU, Estadísticas de energía (desde 1950) en 1950-1980 y 1982-2023 y de EIA, International Energy Statistics en 1981. De los 165 años de la serie, 150 tienen cifra de fuente; el resto son 10 años estimados, 4 años de espejo y 1 año observado y reescalado.
 
 ### Fuentes
 
 | Fuente | Desde | Hasta | Años | PJ | Licencia |
 |---|---|---|---|---|---|
 | Statistical Abstract del Reino Unido, colonias | 1869 | 1918 | 49 | 624,7 | Las cifras pueden publicarse citando la fuente. |
-| BGS, World Mineral Statistics | 1920 | 1960 | 33 | 143,9 | Licencia sin decidir. |
-| Imperial Institute, Statistical Summary (lectura anterior) | 1925 | 1925 | 1 | 10,7 | Licencia sin decidir. |
+| BGS, World Mineral Statistics | 1920 | 1960 | 33 | 143,9 | Se cita la fuente; no se redistribuyen sus datos. |
+| Darmstadter y otros, Energy in the World Economy | 1925 | 1925 | 1 | 14,3 | Las cifras pueden publicarse citando la fuente. |
 | ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 73 | 83.130,0 | Las cifras pueden publicarse citando la fuente. |
-| EIA, International Energy Statistics | 1981 | 2024 | 2 | 6.114,9 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 1981 | 1981 | 1 | 14,5 | Las cifras pueden publicarse citando la fuente. |
 
 Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
 
 ### Ver en la fuente
 
-- Imperial Institute, Statistical Summary (lectura anterior), 1925: cifra impresa 375.922 Long ton, página 81 (transcripción cotejada con el original).
 - BGS, World Mineral Statistics, 1921: cifra impresa 1.489.307 Long ton, página 170 (dos lectores automáticos independientes que coinciden).
 - BGS, World Mineral Statistics, 1922: cifra impresa 1.207.362 Long ton, página 79 (dos lectores automáticos independientes que coinciden).
 - BGS, World Mineral Statistics, 1923: cifra impresa 594.505 Long ton, página 79 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1925: cifra impresa 496 10^3 m.t. coal equiv., página 370 (lectura automática de la tabla del PDF).
 - Statistical Abstract del Reino Unido, colonias, 1889: cifra impresa 810.465 Tons, página 52 (lectura automática de la tabla del PDF).
 - Statistical Abstract del Reino Unido, colonias, 1895: cifra impresa 806.983 Tons, página 61 (lectura automática de la tabla del PDF).
 - Statistical Abstract del Reino Unido, colonias, 1888: cifra impresa 800.160 Tons, página 52 (lectura automática de la tabla del PDF).
 
 ### Cobertura
 
-- Observado en la fuente: 136 años (82,4 % de los años de la serie).
-- Observado, reescalado para empalmar con la fuente siguiente: 2 años (1,2 % de los años de la serie).
-- Observado, sin año de solape para empalmar: 5 años (3,0 % de los años de la serie).
+- Observado en la fuente: 139 años (84,2 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,6 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 2 años (1,2 % de los años de la serie).
 - Estimado desde lo que declara el país socio: 4 años (2,4 % de los años de la serie).
-- Estimado para rellenar un hueco (método aparte): 9 años (5,5 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 10 años (6,1 % de los años de la serie).
 - Cero impreso en la fuente: 3 años (1,8 % de los años de la serie).
 - Suma de territorios: una parte observada y otra estimada o derivada: 6 años (3,6 % de los años de la serie).
 
@@ -205,17 +205,20 @@ Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: e
 - 1953: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1952. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
 - 1953-1954: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1952-1955. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
 - 1958-1959: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1957-1960. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 2024: Cifra provisional de 2024: la de 2023 movida con el crecimiento de una sola fuente para todos los términos del balance, para no mezclar fuentes. Año de anclaje: 2023. Serie guía: Energy Institute, Statistical Review of World Energy.
 
 ## Carbón · Exportaciones
 
-En India, las exportaciones de carbón salen de Statistical Abstract del Reino Unido, colonias en 1884-1899 y 1901-1913, de BGS, World Mineral Statistics en 1914-1916, 1918-1919 y 1921-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-1980 y 1982-2023 y de EIA, International Energy Statistics en 1981. De los 165 años de la serie, 137 tienen cifra de fuente; el resto son 27 años estimados y 1 año de espejo.
+En India, las exportaciones de carbón salen de Statistical Abstract del Reino Unido en 1881-1883, de Statistical Abstract del Reino Unido, colonias en 1884-1899 y 1901-1916, de BGS, World Mineral Statistics en 1918-1919, 1921-1924 y 1926-1949, de Darmstadter y otros, Energy in the World Economy en 1925, de ONU, Estadísticas de energía (desde 1950) en 1950-1980 y 1982-2023 y de EIA, International Energy Statistics en 1981. De los 165 años de la serie, 140 tienen cifra de fuente; el resto son 25 años estimados.
 
 ### Fuentes
 
 | Fuente | Desde | Hasta | Años | PJ | Licencia |
 |---|---|---|---|---|---|
-| Statistical Abstract del Reino Unido, colonias | 1884 | 1913 | 29 | 283,2 | Las cifras pueden publicarse citando la fuente. |
-| BGS, World Mineral Statistics | 1914 | 1949 | 34 | 426,4 | Licencia sin decidir. |
+| Statistical Abstract del Reino Unido | 1881 | 1883 | 3 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+| Statistical Abstract del Reino Unido, colonias | 1884 | 1916 | 32 | 328,3 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1918 | 1949 | 30 | 374,8 | Se cita la fuente; no se redistribuyen sus datos. |
+| Darmstadter y otros, Energy in the World Economy | 1925 | 1925 | 1 | 6,3 | Las cifras pueden publicarse citando la fuente. |
 | ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 73 | 1.508,1 | Las cifras pueden publicarse citando la fuente. |
 | EIA, International Energy Statistics | 1981 | 1981 | 1 | 2,7 | Las cifras pueden publicarse citando la fuente. |
 
@@ -226,31 +229,32 @@ Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: e
 - BGS, World Mineral Statistics, 1940: cifra impresa 2.089.224 Long tons, página 81 (dos lectores automáticos independientes que coinciden).
 - BGS, World Mineral Statistics, 1941: cifra impresa 1.693.233 Long tons, página 81 (dos lectores automáticos independientes que coinciden).
 - BGS, World Mineral Statistics, 1939: cifra impresa 1.671.097 Long tons, página 81 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1925: cifra impresa 220 10^3 m.t. coal equiv., página 371 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, 1882: cifra impresa 987 Tons, página 56 (transcripción cotejada con el original).
+- Statistical Abstract del Reino Unido, 1883: cifra impresa 700 Tons, página 56 (transcripción cotejada con el original).
+- Statistical Abstract del Reino Unido, 1881: cifra impresa 45 Tons, página 56 (transcripción cotejada con el original).
 - Statistical Abstract del Reino Unido, colonias, 1907: cifra impresa - Tons + Tons., página 81 (lectura automática de la tabla del PDF).
 - Statistical Abstract del Reino Unido, colonias, 1911: cifra impresa - Tons + Tons., página 81 (lectura automática de la tabla del PDF).
 - Statistical Abstract del Reino Unido, colonias, 1906: cifra impresa - Tons + Tons., página 81 (lectura automática de la tabla del PDF).
 
 ### Cobertura
 
-- Observado en la fuente: 105 años (63,6 % de los años de la serie).
+- Observado en la fuente: 108 años (65,5 % de los años de la serie).
 - Observado, reescalado para empalmar con la fuente siguiente: 19 años (11,5 % de los años de la serie).
-- Estimado desde lo que declara el país socio: 1 año (0,6 % de los años de la serie).
-- Estimado para rellenar un hueco (método aparte): 27 años (16,4 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 25 años (15,2 % de los años de la serie).
 - Suma de territorios: una parte observada y otra estimada o derivada: 13 años (7,9 % de los años de la serie).
 
 ### Relleno de huecos
 
-- 1860: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1884. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
-- 1861-1865: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1884. Serie guía: la producción del territorio.
-- 1866-1877: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1884. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
-- 1878-1883: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1884. Serie guía: la producción del territorio.
+- 1860: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1881. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1861-1865: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1881. Serie guía: la producción del territorio.
+- 1866-1877: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1881. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1878-1880: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1881. Serie guía: la producción del territorio.
 - 1900: Tendencia de la misma variable en otra fuente, anclada en dos cifras. Años de anclaje: 1899-1901. Serie guía: Statistical Abstract relating to British India.
 - 1917: Tendencia de la misma variable en otra fuente, anclada en dos cifras. Años de anclaje: 1916-1918. Serie guía: Statistical Abstract del Reino Unido, colonias.
 - 1920: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1919-1921. Serie guía: la producción del territorio.
-- 1948: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1947. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
-- 1949-1950: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1947. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
-- 1951-1960: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1947. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
-- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+- 1948-1960: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1947. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 2024: Cifra provisional de 2024: la de 2023 movida con el crecimiento de una sola fuente para todos los términos del balance, para no mezclar fuentes. Año de anclaje: 2023. Serie guía: Energy Institute, Statistical Review of World Energy.
 
 ## Carbón · Consumo aparente
 
@@ -271,17 +275,17 @@ Esta serie no tiene años rellenados.
 
 ## Petróleo · Producción
 
-En India, la producción de petróleo sale de USGS, Mineral Resources of the United States en 1889-1892, de Mitchell, International Historical Statistics en 1893-1912 y 1920, de BGS, World Mineral Statistics en 1913-1919 y 1921-1979, de EIA, International Energy Statistics en 1980-1989 y 2024, de AIE, World Energy Balances Highlights en 1990-1999 y de ONU, Estadísticas de energía (desde 1950) en 2000-2023. De los 139 años de la serie, 136 tienen cifra de fuente; el resto son 3 años repartidos.
+En India, la producción de petróleo sale de USGS, Mineral Resources of the United States en 1889-1892, de Mitchell, International Historical Statistics en 1893-1912 y 1920, de BGS, World Mineral Statistics en 1913-1919 y 1921-1979, de EIA, International Energy Statistics en 1980-1989 y 2024, de AIE, World Energy Balances Highlights en 1990-1999 y de ONU, Estadísticas de energía (desde 1950) en 2000-2023. De los 136 años de la serie, todos tienen cifra de fuente.
 
 ### Fuentes
 
 | Fuente | Desde | Hasta | Años | PJ | Licencia |
 |---|---|---|---|---|---|
 | USGS, Mineral Resources of the United States | 1889 | 1892 | 4 | 3,7 | Las cifras pueden publicarse citando la fuente. |
-| Mitchell, International Historical Statistics | 1893 | 1920 | 21 | 335,8 | Se cita la fuente; no se redistribuyen sus datos. |
-| BGS, World Mineral Statistics | 1913 | 1979 | 66 | 6.597,3 | Licencia sin decidir. |
-| EIA, International Energy Statistics | 1980 | 2024 | 11 | 12.916,1 | Las cifras pueden publicarse citando la fuente. |
-| AIE, World Energy Balances Highlights | 1990 | 1999 | 10 | 14.596,2 | Se cita la fuente; no se redistribuyen sus datos. |
+| Mitchell, International Historical Statistics | 1893 | 1920 | 21 | 332,9 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1913 | 1979 | 66 | 6.258,4 | Se cita la fuente; no se redistribuyen sus datos. |
+| EIA, International Energy Statistics | 1980 | 2024 | 11 | 12.161,7 | Las cifras pueden publicarse citando la fuente. |
+| AIE, World Energy Balances Highlights | 1990 | 1999 | 10 | 14.817,9 | Se cita la fuente; no se redistribuyen sus datos. |
 | ONU, Estadísticas de energía (desde 1950) | 2000 | 2023 | 24 | 39.062,3 | Las cifras pueden publicarse citando la fuente. |
 
 Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
@@ -297,17 +301,17 @@ Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: e
 
 ### Cobertura
 
-- Observado en la fuente: 37 años (26,6 % de los años de la serie).
-- Observado, reescalado para empalmar con la fuente siguiente: 40 años (28,8 % de los años de la serie).
-- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 62 años (44,6 % de los años de la serie).
+- Observado en la fuente: 76 años (55,9 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,7 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 59 años (43,4 % de los años de la serie).
 
 ### Relleno de huecos
 
-- 1886-1888: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1889. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+Esta serie no tiene años rellenados.
 
 ## Petróleo · Importaciones
 
-En India, las importaciones de petróleo salen de Mitchell, International Historical Statistics en 1879-1893, 1898, 1900 y 1914-1919, de Statistical Abstract del Reino Unido, colonias en 1894-1897, 1899 y 1901-1913, de BGS, World Mineral Statistics en 1920-1938 y 1944-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2022. De los 146 años de la serie, 139 tienen cifra de fuente; el resto son 5 años estimados y 2 años de espejo.
+En India, las importaciones de petróleo salen de Mitchell, International Historical Statistics en 1879-1893, 1898, 1900 y 1914-1919, de Statistical Abstract del Reino Unido, colonias en 1894-1897, 1899 y 1901-1913, de BGS, World Mineral Statistics en 1920-1938 y 1944-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2022. De los 146 años de la serie, 139 tienen cifra de fuente; el resto son 6 años estimados y 1 año de espejo.
 
 ### Fuentes
 
@@ -315,7 +319,7 @@ En India, las importaciones de petróleo salen de Mitchell, International Histor
 |---|---|---|---|---|---|
 | Mitchell, International Historical Statistics | 1879 | 1919 | 23 | 201,3 | Se cita la fuente; no se redistribuyen sus datos. |
 | Statistical Abstract del Reino Unido, colonias | 1894 | 1913 | 18 | 201,5 | Las cifras pueden publicarse citando la fuente. |
-| BGS, World Mineral Statistics | 1920 | 1960 | 34 | 1.434,0 | Licencia sin decidir. |
+| BGS, World Mineral Statistics | 1920 | 1960 | 34 | 1.434,0 | Se cita la fuente; no se redistribuyen sus datos. |
 | ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 219.651,2 | Las cifras pueden publicarse citando la fuente. |
 
 Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
@@ -332,8 +336,8 @@ Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: e
 ### Cobertura
 
 - Observado en la fuente: 135 años (92,5 % de los años de la serie).
-- Estimado desde lo que declara el país socio: 2 años (1,4 % de los años de la serie).
-- Estimado para rellenar un hueco (método aparte): 5 años (3,4 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (0,7 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 6 años (4,1 % de los años de la serie).
 - Suma de territorios: una parte observada y otra estimada o derivada: 4 años (2,7 % de los años de la serie).
 
 ### Relleno de huecos
@@ -343,18 +347,19 @@ Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: e
 - 1942-1943: Tendencia de la misma variable en otra fuente, anclada en dos cifras. Años de anclaje: 1938-1944. Serie guía: Mitchell, International Historical Statistics.
 - 1948-1949: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1947-1950. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
 - 1953-1954: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1952-1955. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
-- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+- 2023: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+- 2024: Cifra provisional de 2024: la de 2023 movida con el crecimiento de lo que declaran los socios comerciales. Año de anclaje: 2023. Serie guía: lo que declaran los socios comerciales.
 
 ## Petróleo · Exportaciones
 
-En India, las exportaciones de petróleo salen de Statistical Abstract del Reino Unido, colonias en 1894-1897, 1899 y 1901-1918, de BGS, World Mineral Statistics en 1920-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2022. De los 132 años de la serie, 126 tienen cifra de fuente; el resto son 4 años estimados y 2 años de espejo.
+En India, las exportaciones de petróleo salen de Statistical Abstract del Reino Unido, colonias en 1894-1897, 1899 y 1901-1918, de BGS, World Mineral Statistics en 1920-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2022. De los 132 años de la serie, 126 tienen cifra de fuente; el resto son 5 años estimados y 1 año de espejo.
 
 ### Fuentes
 
 | Fuente | Desde | Hasta | Años | PJ | Licencia |
 |---|---|---|---|---|---|
 | Statistical Abstract del Reino Unido, colonias | 1894 | 1918 | 23 | 8,1 | Las cifras pueden publicarse citando la fuente. |
-| BGS, World Mineral Statistics | 1920 | 1949 | 30 | 33,8 | Licencia sin decidir. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 30 | 33,8 | Se cita la fuente; no se redistribuyen sus datos. |
 | ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 49.713,3 | Las cifras pueden publicarse citando la fuente. |
 
 Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
@@ -372,8 +377,8 @@ Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: e
 
 - Observado en la fuente: 113 años (85,6 % de los años de la serie).
 - Observado, sin año de solape para empalmar: 5 años (3,8 % de los años de la serie).
-- Estimado desde lo que declara el país socio: 2 años (1,5 % de los años de la serie).
-- Estimado para rellenar un hueco (método aparte): 4 años (3,0 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (0,8 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 5 años (3,8 % de los años de la serie).
 - Cero impreso en la fuente: 8 años (6,1 % de los años de la serie).
 
 ### Relleno de huecos
@@ -382,7 +387,8 @@ Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: e
 - 1898: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1897-1899.
 - 1900: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1899-1901.
 - 1919: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1918. Serie guía: la producción del territorio.
-- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+- 2023: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+- 2024: Cifra provisional de 2024: la de 2023 movida con el crecimiento de lo que declaran los socios comerciales. Año de anclaje: 2023. Serie guía: lo que declaran los socios comerciales.
 
 ## Petróleo · Consumo aparente
 
@@ -432,13 +438,13 @@ Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: e
 
 ## Gas · Importaciones
 
-En India, las importaciones de gas salen de AIE, World Energy Balances Highlights en 2003-2012, de ONU, Estadísticas de energía (desde 1950) en 2013-2023 y de EIA, International Energy Statistics en 2024. De los 55 años de la serie, 22 tienen cifra de fuente; el resto son 33 años con cero por regla.
+En India, las importaciones de gas salen de AIE, World Energy Balances Highlights en 1990-1995 y 2003-2012, de ONU, Estadísticas de energía (desde 1950) en 2013-2023 y de EIA, International Energy Statistics en 2024. De los 61 años de la serie, 28 tienen cifra de fuente; el resto son 33 años con cero por regla.
 
 ### Fuentes
 
 | Fuente | Desde | Hasta | Años | PJ | Licencia |
 |---|---|---|---|---|---|
-| AIE, World Energy Balances Highlights | 2003 | 2012 | 10 | 3.053,2 | Se cita la fuente; no se redistribuyen sus datos. |
+| AIE, World Energy Balances Highlights | 1990 | 2012 | 16 | 3.053,2 | Se cita la fuente; no se redistribuyen sus datos. |
 | ONU, Estadísticas de energía (desde 1950) | 2013 | 2023 | 11 | 10.042,7 | Las cifras pueden publicarse citando la fuente. |
 | EIA, International Energy Statistics | 2024 | 2024 | 1 | 1.395,2 | Las cifras pueden publicarse citando la fuente. |
 
@@ -452,8 +458,9 @@ No hay ejemplos de lectura en un PDF para esta serie.
 
 - Observado en la fuente: 11 años (16,2 % de los años de la serie).
 - Observado, reescalado para empalmar con la fuente siguiente: 11 años (16,2 % de los años de la serie).
+- Cero impreso en la fuente: 6 años (8,8 % de los años de la serie).
 - Cero puesto por una regla, sin cifra impresa: 33 años (48,5 % de los años de la serie).
-- Sin dato: 13 años (19,1 % de los años de la serie).
+- Sin dato: 7 años (10,3 % de los años de la serie).
 
 ### Relleno de huecos
 
@@ -461,13 +468,13 @@ Esta serie no tiene años rellenados.
 
 ## Gas · Exportaciones
 
-En India, las exportaciones de gas salen de AIE, World Energy Balances Highlights desde 2015. De los 42 años de la serie, 9 tienen cifra de fuente; el resto son 33 años con cero por regla.
+En India, las exportaciones de gas salen de AIE, World Energy Balances Highlights en 1990-1995 y desde 2015. De los 48 años de la serie, 15 tienen cifra de fuente; el resto son 33 años con cero por regla.
 
 ### Fuentes
 
 | Fuente | Desde | Hasta | Años | PJ | Licencia |
 |---|---|---|---|---|---|
-| AIE, World Energy Balances Highlights | 2015 | 2023 | 9 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| AIE, World Energy Balances Highlights | 1990 | 2023 | 15 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
 
 Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
 
@@ -477,9 +484,9 @@ No hay ejemplos de lectura en un PDF para esta serie.
 
 ### Cobertura
 
-- Cero impreso en la fuente: 9 años (13,4 % de los años de la serie).
+- Cero impreso en la fuente: 15 años (22,4 % de los años de la serie).
 - Cero puesto por una regla, sin cifra impresa: 33 años (49,3 % de los años de la serie).
-- Sin dato: 25 años (37,3 % de los años de la serie).
+- Sin dato: 19 años (28,4 % de los años de la serie).
 
 ### Relleno de huecos
 
@@ -587,17 +594,17 @@ Esta sección compara el CO₂ de la quema de carbón, petróleo y gas de India 
 
 Tomamos como referencia la serie de CO₂ fósil del Global Carbon Project (GCP, edición 2026v11; Andrew y Peters 2026), que viene del CDIAC: parte de CDIAC‑FF (Gilfillan y Marland 2021; «CDIAC‑FF's data extended by growth rates derived from EI energy data effectively forms the starting point of GCP's dataset.», Andrew y Peters 2026, 5), cuya serie nacional anterior a 1950 es la de Andres et al. 1999. Desde 1950 es una serie muy fiable y CHE toma su cifra: el CO₂ de carbón, petróleo, gas y cemento de CHE es el del GCP tal cual, con tres excepciones: las antorchas de los años anteriores al primero en que el GCP las da (149 países, 1.184 Mt), el término «otros fósiles» desde 1970, que CHE estima con CEDS donde el GCP no lo da (202 países, 5.198 Mt), y una corrección a mano (gas de Argentina en 1950). Antes de 1950 las series históricas del GCP son limitadas: salen de la producción de Etemad y Luciani y del comercio de Mitchell, sin búnkeres ni variación de existencias («Note that for the pre-1950 time series the last two terms are set to zero since the original references contain no information on these transactions.», Andres et al. 1999, 760-761) y sin comercio donde Mitchell no lo trae. Por eso CHE construye la suya con el mismo método, energía por factores de emisión, desde su propia base de energía, y de 1949 hacia atrás hasta 1940 acerca su factor al que implica el GCP para que la serie empalme sin salto en 1950. India: antes de 1950 CHE suma 2.267 Mt de CO₂ de carbón, petróleo y gas y el GCP 1.925 Mt, así que CHE queda un 17,8 % por encima. Desde 1950 las dos series son la misma cifra. CHE estima también el término «otros fósiles» de 1970-2024 con CEDS (628,3 Mt).
 
-**Tipo de país: cambios pequeños.** Antes de 1950, las diferencias por combustible y periodo, sumadas sin signo, son 347,0 Mt, un 18,0 % del GCP de esos años. Vienen sobre todo de los factores, la cifra de producción o el territorio (65,2 % de ellas), no del comercio. Además de lo que usa el GCP (Etemad y Luciani, Mitchell), la energía de CHE antes de 1950 usa BGS, World Mineral Statistics, Statistical Abstract del Reino Unido, colonias y Imperial Institute, Statistical Summary (lectura anterior).
+**Tipo de país: cambios pequeños.** Antes de 1950, las diferencias por combustible y periodo, sumadas sin signo, son 347,0 Mt, un 18,0 % del GCP de esos años. Vienen sobre todo de los factores, la cifra de producción o el territorio (61,3 % de ellas), no del comercio. Además de lo que usa el GCP (Etemad y Luciani, Mitchell), la energía de CHE antes de 1950 usa BGS, World Mineral Statistics, Statistical Abstract del Reino Unido, colonias y Darmstadter y otros, Energy in the World Economy.
 
 #### Lo que importa antes de 1950
 
-- Petróleo, 1930-1949: CHE 137,6 Mt y GCP 18,1 Mt (CHE − GCP: +119,5 Mt, +662,1 %). De dónde sale el GCP: del CDIAC, pero no casa ni con nuestra producción ni con nuestro consumo: lo más probable es otro territorio u otra cifra de producción. Qué hace CHE: parte de su consumo aparente, con la importación de BGS, World Mineral Statistics y la exportación de BGS, World Mineral Statistics. Por partes: factores, producción y territorio +125,3 Mt. Ediciones: CDIAC NDP‑030, 1751-2010 cambia 40 años (1909-1949; −108,0 Mt); los ficheros del CDIAC no explican el cambio.
+- Petróleo, 1930-1949: CHE 137,6 Mt y GCP 18,1 Mt (CHE − GCP: +119,5 Mt, +662,1 %). De dónde sale el GCP: del CDIAC, pero no casa ni con nuestra producción ni con nuestro consumo: lo más probable es otro territorio u otra cifra de producción. Qué hace CHE: parte de su consumo aparente, con la importación de BGS, World Mineral Statistics y la exportación de BGS, World Mineral Statistics. Por partes: factores, producción y territorio +125,1 Mt. Ediciones: CDIAC NDP‑030, 1751-2010 cambia 40 años (1909-1949; −108,0 Mt); los ficheros del CDIAC no explican el cambio.
 
 Hay 5 diferencias menores antes de 1950 (por combustible y periodo) que no se comentan aquí; todas están en la tabla de líneas anuales del GCP.
 
 #### Empalme en 1950
 
-- Empalme en 1950, petróleo: el GCP pasa de 0,777 Mt en 1949 a 6,74 Mt en 1950 (+767,5 %); nuestro consumo cambia un −23,6 % esos mismos años. Salta sin causa clara en los datos de la base. Por ediciones, el cambio de 1949 a 1950 es: de CDIAC NDP‑030, 1751-2008 a CDIAC NDP‑030, 1751-2009 −18,0 %, CDIAC NDP‑030, 1751-2010 +822,2 %, de CDIAC NDP‑030, 1751-2011 a CDIAC‑FF 1751-2017 +825,5 %, de CDIAC‑FF 1750-2022 (primera versión) a CDIAC‑FF 1750-2022 +767,5 %, de GCP 2021v34 a GCP 2025v15 +825,5 % y GCP 2026v11 +767,5 %. CHE no salta: de 1949 hacia atrás hasta 1940 acerca su factor al que implica el GCP.
+- Empalme en 1950, petróleo: el GCP pasa de 0,777 Mt en 1949 a 6,74 Mt en 1950 (+767,5 %); nuestro consumo cambia un −23,7 % esos mismos años. Salta sin causa clara en los datos de la base. Por ediciones, el cambio de 1949 a 1950 es: de CDIAC NDP‑030, 1751-2008 a CDIAC NDP‑030, 1751-2009 −18,0 %, CDIAC NDP‑030, 1751-2010 +822,2 %, de CDIAC NDP‑030, 1751-2011 a CDIAC‑FF 1751-2017 +825,5 %, de CDIAC‑FF 1750-2022 (primera versión) a CDIAC‑FF 1750-2022 +767,5 %, de GCP 2021v34 a GCP 2025v15 +825,5 % y GCP 2026v11 +767,5 %. CHE no salta: de 1949 hacia atrás hasta 1940 acerca su factor al que implica el GCP.
 
 #### Desde 1950
 
@@ -644,7 +651,7 @@ Salto en la serie del GCP: su cifra cambia respecto del año anterior en un coci
 | 1878 | Carbón | +1,77 | — | Otro cambio brusco, sin causa identificada aquí | Otra fuente del GCP (ver su etiqueta) |
 | 1878 | Total de carbón, petróleo y gas | +1,77 | — | Otro cambio brusco, sin causa identificada aquí | Varios orígenes: ver cada combustible |
 | 1895 | Carbón | +1,25 | +25,5 | Sigue a la producción del país, que el GCP cuenta como consumo sin restar el comercio | Otra fuente del GCP (ver su etiqueta) |
-| 1895 | Total de carbón, petróleo y gas | +1,42 | +25,2 | Sigue a la producción del país, que el GCP cuenta como consumo sin restar el comercio | Varios orígenes: ver cada combustible |
+| 1895 | Total de carbón, petróleo y gas | +1,42 | +25,2 | Sigue al consumo de energía del país en nuestra base: un cambio real del uso | Varios orígenes: ver cada combustible |
 | 1909 | Petróleo | +0,802 | +30,0 | Ese año Mitchell empieza o deja de dar comercio del país (coincidencia en el tiempo, no prueba) | CDIAC: los datos no dejan saber si lleva comercio |
 | 1910 | Petróleo | −0,964 | −27,7 | Ese año Mitchell empieza o deja de dar comercio del país (coincidencia en el tiempo, no prueba) | CDIAC: los datos no dejan saber si lleva comercio |
 | 1920 | Carbón | −8,13 | −20,6 | Sigue a la producción del país, que el GCP cuenta como consumo sin restar el comercio | Otra fuente del GCP (ver su etiqueta) |
@@ -682,9 +689,9 @@ Entre 1850 y 1949, CHE suma 2.267 Mt y el GCP 1.925 Mt: CHE queda un 17,8 % por 
 
 | Periodo | CHE (Mt) | GCP (Mt) | CHE − GCP (Mt) | Diferencia (%) | Años sin energía (Mt) | CHE frente a energía × factores (Mt) | Energía × factores frente al GCP (Mt) |
 |---|---|---|---|---|---|---|---|
-| 1850-1899 | 174,8 | 103,1 | +71,8 | +69,6 | +0,631 | +3,40 | +67,7 |
-| 1900-1929 | 992,8 | 893,2 | +99,5 | +11,1 | 0 | +46,3 | +53,2 |
-| 1930-1949 | 1.099 | 928,4 | +170,9 | +18,4 | 0 | −1,15 | +172,0 |
+| 1850-1899 | 174,8 | 103,1 | +71,8 | +69,6 | +0,631 | +4,45 | +66,7 |
+| 1900-1929 | 992,8 | 893,2 | +99,5 | +11,1 | 0 | +66,9 | +32,7 |
+| 1930-1949 | 1.099 | 928,4 | +170,9 | +18,4 | 0 | +0,526 | +170,3 |
 
 En los 10 años previos a 1950, CHE ajusta el factor para empalmar con el GCP de 1950; esa parte cae en «CHE frente a energía × factores».
 
@@ -693,17 +700,17 @@ En los 10 años previos a 1950, CHE ajusta el factor para empalmar con el GCP de
 | Periodo | Combustible | CHE (Mt) | GCP (Mt) | Energía × factores (Mt) | CHE − GCP (Mt) | Diferencia (%) |
 |---|---|---|---|---|---|---|
 | 1850-1899 | Carbón | 165,1 | 90,9 | 161,4 | +74,2 | +81,6 |
-| 1850-1899 | Petróleo | 9,76 | 12,2 | 8,38 | −2,41 | −19,8 |
-| 1900-1929 | Carbón | 887,6 | 809,6 | 864,2 | +78,0 | +9,6 |
-| 1900-1929 | Petróleo | 105,1 | 83,6 | 82,2 | +21,5 | +25,7 |
-| 1930-1949 | Carbón | 961,7 | 910,4 | 982,8 | +51,3 | +5,6 |
-| 1930-1949 | Petróleo | 137,6 | 18,1 | 117,6 | +119,5 | +662,1 |
+| 1850-1899 | Petróleo | 9,76 | 12,2 | 7,31 | −2,41 | −19,8 |
+| 1900-1929 | Carbón | 887,6 | 809,6 | 849,3 | +78,0 | +9,6 |
+| 1900-1929 | Petróleo | 105,1 | 83,6 | 76,6 | +21,5 | +25,7 |
+| 1930-1949 | Carbón | 961,7 | 910,4 | 981,7 | +51,3 | +5,6 |
+| 1930-1949 | Petróleo | 137,6 | 18,1 | 117,1 | +119,5 | +662,1 |
 
 #### Por qué hay diferencias grandes
 
-- 1850-1899: CHE queda un 69,6 % por encima del GCP (174,8 Mt frente a 103,1 Mt). De la diferencia, +67,7 Mt vienen de la energía y de los factores: en los años con energía, la energía por los factores da 169,8 Mt y el GCP 102,0 Mt; en carbón, con nuestra energía el GCP implica 52,7 t/TJ frente a los 94,6 t/TJ del método. Con los datos de esta base no se puede separar la diferencia de energía de la de factor. Además, en ese periodo el 100,0 % de la energía de este país llega a las fronteras de hoy por reparto de un territorio histórico mayor (British India (to 1886); India (1893-1914); British India (1886-1893)); el GCP puede usar otras fronteras para esos años.
-- 1900-1929: CHE queda un 11,1 % por encima del GCP (992,8 Mt frente a 893,2 Mt). De la diferencia, +53,2 Mt vienen de la energía y de los factores: en los años con energía, la energía por los factores da 946,4 Mt y el GCP 893,2 Mt; en carbón, con nuestra energía el GCP implica 88,6 t/TJ frente a los 94,6 t/TJ del método. Con los datos de esta base no se puede separar la diferencia de energía de la de factor. De la diferencia, +46,3 Mt vienen de los años con energía, donde el CO₂ de CHE no es la energía por los factores: CHE reparte entre sus países el CO₂ de un territorio mayor (unidad sin nombre propio en la base) con las cuotas nacionales del GCP de cada año, mientras que la energía de este país es la que le llega en las fronteras de hoy. Además, en ese periodo el 100,0 % de la energía de este país llega a las fronteras de hoy por reparto de un territorio histórico mayor (India (1914-1937); India (1893-1914)); el GCP puede usar otras fronteras para esos años.
-- 1930-1949: CHE queda un 18,4 % por encima del GCP (1.099 Mt frente a 928,4 Mt). De la diferencia, +172,0 Mt vienen de la energía y de los factores: en los años con energía, la energía por los factores da 1.100 Mt y el GCP 928,4 Mt; en petróleo, con nuestra energía el GCP implica 11,1 t/TJ frente a los 72,2 t/TJ del método. Con los datos de esta base no se puede separar la diferencia de energía de la de factor. Además, en ese periodo el 87,7 % de la energía de este país llega a las fronteras de hoy por reparto de un territorio histórico mayor (India (1937-1947); India (1914-1937)); el GCP puede usar otras fronteras para esos años.
+- 1850-1899: CHE queda un 69,6 % por encima del GCP (174,8 Mt frente a 103,1 Mt). De la diferencia, +66,7 Mt vienen de la energía y de los factores: en los años con energía, la energía por los factores da 168,7 Mt y el GCP 102,0 Mt; en carbón, con nuestra energía el GCP implica 52,7 t/TJ frente a los 94,6 t/TJ del método. Con los datos de esta base no se puede separar la diferencia de energía de la de factor. Además, en ese periodo el 100,0 % de la energía de este país llega a las fronteras de hoy por reparto de un territorio histórico mayor (British India (to 1886); India (1893-1914); British India (1886-1893)); el GCP puede usar otras fronteras para esos años.
+- 1900-1929: CHE queda un 11,1 % por encima del GCP (992,8 Mt frente a 893,2 Mt). De la diferencia, +66,9 Mt vienen de los años con energía, donde el CO₂ de CHE no es la energía por los factores: CHE reparte entre sus países el CO₂ de un territorio mayor (unidad sin nombre propio en la base) con las cuotas nacionales del GCP de cada año, mientras que la energía de este país es la que le llega en las fronteras de hoy. De la diferencia, +32,7 Mt vienen de la energía y de los factores: en los años con energía, la energía por los factores da 925,9 Mt y el GCP 893,2 Mt; en carbón, con nuestra energía el GCP implica 90,2 t/TJ frente a los 94,6 t/TJ del método. Con los datos de esta base no se puede separar la diferencia de energía de la de factor. Además, en ese periodo el 100,0 % de la energía de este país llega a las fronteras de hoy por reparto de un territorio histórico mayor (India (1914-1937); India (1893-1914)); el GCP puede usar otras fronteras para esos años.
+- 1930-1949: CHE queda un 18,4 % por encima del GCP (1.099 Mt frente a 928,4 Mt). De la diferencia, +170,3 Mt vienen de la energía y de los factores: en los años con energía, la energía por los factores da 1.099 Mt y el GCP 928,4 Mt; en petróleo, con nuestra energía el GCP implica 11,1 t/TJ frente a los 72,2 t/TJ del método. Con los datos de esta base no se puede separar la diferencia de energía de la de factor. Además, en ese periodo el 87,7 % de la energía de este país llega a las fronteras de hoy por reparto de un territorio histórico mayor (India (1937-1947); India (1914-1937)); el GCP puede usar otras fronteras para esos años.
 
 ### Desde 1950: control de la energía de CHE
 
@@ -712,12 +719,12 @@ Desde 1950, CHE usa las cifras nacionales del GCP, así que CHE y GCP coinciden.
 | Periodo | Combustible | GCP, igual que CHE (Mt) | Energía × factores (Mt) | Energía × factores − GCP (Mt) | Diferencia (%) | Factor que implica el GCP (t/TJ) | Factor del método (t/TJ) | Años comparados |
 |---|---|---|---|---|---|---|---|---|
 | 1950-1974 | Carbón | 2.411 | 2.781 | +370,1 | +15,3 | 82,0 | 94,6 | 25 |
-| 1950-1974 | Petróleo | 740,0 | 806,4 | +66,4 | +9,0 | 66,3 | 72,2 | 25 |
+| 1950-1974 | Petróleo | 740,0 | 792,3 | +52,3 | +7,1 | 67,4 | 72,2 | 25 |
 | 1950-1974 | Gas | 8,62 | 9,61 | +0,992 | +11,5 | 49,3 | 55,0 | 16 |
 | 1975-1999 | Carbón | 8.071 | 9.333 | +1.262 | +15,6 | 81,8 | 94,6 | 25 |
-| 1975-1999 | Petróleo | 3.787 | 4.126 | +339,3 | +9,0 | 66,3 | 72,2 | 25 |
+| 1975-1999 | Petróleo | 3.787 | 4.077 | +290,7 | +7,7 | 67,1 | 72,2 | 25 |
 | 1975-1999 | Gas | 450,4 | 453,0 | +2,63 | +0,6 | 54,7 | 55,0 | 25 |
-| 2000-2024 | Carbón | 30.419 | 33.012 | +2.593 | +8,5 | 87,2 | 94,6 | 25 |
+| 2000-2024 | Carbón | 30.419 | 33.006 | +2.587 | +8,5 | 87,2 | 94,6 | 25 |
 | 2000-2024 | Petróleo | 12.280 | 13.372 | +1.092 | +8,9 | 66,3 | 72,2 | 25 |
 | 2000-2024 | Gas | 2.574 | 2.440 | −134,6 | −5,2 | 58,0 | 55,0 | 25 |
 
@@ -740,9 +747,9 @@ Antes de 1950, el GCP no mide el consumo de energía de cada país: parte de la 
 |---|---|---|---|---|---|
 | 1850-1899 | Carbón | No casa con producción ni consumo (territorio u otra causa) | - | importación 0 de 40; exportación 0 de 40 | importación: Statistical Abstract del Reino Unido, colonias (100 %); exportación: Statistical Abstract del Reino Unido, colonias (100 %) |
 | 1850-1899 | Petróleo | Consumo con comercio (producción más importación menos exportación) | 0,96 | importación 21 de 21; exportación 0 de 21 | importación: Mitchell, International Historical Statistics (64 %); exportación: Statistical Abstract del Reino Unido, colonias (100 %) |
-| 1900-1929 | Carbón | No se distingue: el comercio pesa poco frente al uso | 0,94 | importación 0 de 30; exportación 0 de 30 | importación: Statistical Abstract del Reino Unido, colonias (53 %); exportación: Statistical Abstract del Reino Unido, colonias (68 %) |
+| 1900-1929 | Carbón | No se distingue: el comercio pesa poco frente al uso | 0,96 | importación 0 de 30; exportación 0 de 30 | importación: Statistical Abstract del Reino Unido, colonias (53 %); exportación: Statistical Abstract del Reino Unido, colonias (80 %) |
 | 1900-1929 | Petróleo | No casa con producción ni consumo (territorio u otra causa) | - | importación 29 de 30; exportación 0 de 30 | importación: BGS, World Mineral Statistics (55 %); exportación: BGS, World Mineral Statistics (77 %) |
-| 1930-1949 | Carbón | No se distingue: el comercio pesa poco frente al uso | 0,92 | importación 0 de 20; exportación 0 de 20 | importación: BGS, World Mineral Statistics (100 %); exportación: BGS, World Mineral Statistics (100 %) |
+| 1930-1949 | Carbón | No se distingue: el comercio pesa poco frente al uso | 0,93 | importación 0 de 20; exportación 0 de 20 | importación: BGS, World Mineral Statistics (100 %); exportación: BGS, World Mineral Statistics (100 %) |
 | 1930-1949 | Petróleo | No casa con producción ni consumo (territorio u otra causa) | - | importación 19 de 20; exportación 0 de 20 | importación: BGS, World Mineral Statistics (100 %); exportación: BGS, World Mineral Statistics (100 %) |
 
 Cada fila dice qué lectura de nuestra energía reproduce mejor la serie del GCP en ese tramo. «Razón GCP/lectura» es la razón mediana entre el GCP y esa lectura con los factores de CHE (uno significa que coincide; los factores del GCP pueden diferir unos puntos de los nuestros). «Mitchell trae» cuenta los años con energía propia en los que la captura de Mitchell que usa CHE imprime importación o exportación de este país y combustible. «Comercio de CHE» es la fuente que más energía pone en nuestra importación y nuestra exportación de ese tramo, con su peso.
@@ -751,28 +758,28 @@ Cada fila dice qué lectura de nuestra energía reproduce mejor la serie del GCP
 
 | Periodo | Combustible | CHE (Mt) | GCP (Mt) | CHE − GCP (Mt) | Diferencia (%) | Comercio que el GCP no tiene (Mt) | Búnkeres y existencias (Mt) | Factores y otras (Mt) | Años sin energía, empalme y reparto (Mt) |
 |---|---|---|---|---|---|---|---|---|---|
-| 1850-1899 | Carbón | 165,1 | 90,9 | +74,2 | +81,6 | 0 | −8,84 | +80,4 | +2,65 |
-| 1850-1899 | Petróleo | 9,76 | 12,2 | −2,41 | −19,8 | 0 | −2,68 | −1,11 | +1,38 |
-| 1850-1899 | Total | 174,8 | 103,1 | +71,8 | +69,6 | 0 | −11,5 | +79,3 | +4,03 |
-| 1900-1929 | Carbón | 887,6 | 809,6 | +78,0 | +9,6 | 0 | −44,7 | +99,4 | +23,4 |
-| 1900-1929 | Petróleo | 105,1 | 83,6 | +21,5 | +25,7 | 0 | −27,5 | +26,1 | +22,9 |
-| 1900-1929 | Total | 992,8 | 893,2 | +99,5 | +11,1 | 0 | −72,2 | +125,4 | +46,3 |
-| 1930-1949 | Carbón | 961,7 | 910,4 | +51,3 | +5,6 | 0 | −31,3 | +103,8 | −21,1 |
-| 1930-1949 | Petróleo | 137,6 | 18,1 | +119,5 | +662,1 | 0 | −25,7 | +125,3 | +20,0 |
-| 1930-1949 | Total | 1.099 | 928,4 | +170,9 | +18,4 | 0 | −57,0 | +229,0 | −1,15 |
+| 1850-1899 | Carbón | 165,1 | 90,9 | +74,2 | +81,6 | 0 | −8,84 | +80,4 | +2,64 |
+| 1850-1899 | Petróleo | 9,76 | 12,2 | −2,41 | −19,8 | 0 | −3,22 | −1,63 | +2,44 |
+| 1850-1899 | Total | 174,8 | 103,1 | +71,8 | +69,6 | 0 | −12,1 | +78,8 | +5,08 |
+| 1900-1929 | Carbón | 887,6 | 809,6 | +78,0 | +9,6 | 0 | −60,2 | +99,9 | +38,3 |
+| 1900-1929 | Petróleo | 105,1 | 83,6 | +21,5 | +25,7 | 0 | −32,7 | +25,7 | +28,5 |
+| 1900-1929 | Total | 992,8 | 893,2 | +99,5 | +11,1 | 0 | −92,9 | +125,6 | +66,9 |
+| 1930-1949 | Carbón | 961,7 | 910,4 | +51,3 | +5,6 | 0 | −32,6 | +103,9 | −20,0 |
+| 1930-1949 | Petróleo | 137,6 | 18,1 | +119,5 | +662,1 | 0 | −26,1 | +125,1 | +20,5 |
+| 1930-1949 | Total | 1.099 | 928,4 | +170,9 | +18,4 | 0 | −58,7 | +229,0 | +0,526 |
 
 Las cuatro últimas columnas suman la diferencia CHE − GCP. «Comercio que el GCP no tiene» es nuestra producción más importación menos exportación frente a lo que el GCP cuenta, según la clase de la tabla anterior; si la clase no se distingue, el comercio no se atribuye y va a «factores y otras». «Búnkeres y existencias» es nuestro consumo aparente menos esa suma, solo donde la base trae los tres flujos. «Factores y otras» es lo que queda en los años con energía: la diferencia de factores, de producción o de territorio, y el consumo que la base no desglosa en flujos. «Años sin energía, empalme y reparto» recoge los años en que CHE tiene CO₂ sin energía del país y los repartos y encadenados del empalme con el GCP.
 
 #### Qué explica cada diferencia grande
 
 - 1850-1899, carbón: CHE da 165,1 Mt y el GCP 90,9 Mt, un 81,6 % por encima. El GCP no casa con la producción ni con el consumo de carbón de India (la mejor lectura queda, de media, un 167 % lejos): la causa más probable es el territorio que cubre cada serie, no el comercio. Por partes: factores y otras causas +80,4 Mt.
-- 1850-1899, petróleo: CHE da 9,76 Mt y el GCP 12,2 Mt, un 19,8 % por debajo. El GCP cuenta como consumo de petróleo de India su producción más la importación menos la exportación. El GCP sí cuenta el comercio, así que la diferencia no viene de ahí sino de búnkeres y existencias −2,68 Mt y años sin energía, empalme y reparto +1,38 Mt.
-- 1900-1929, petróleo: CHE da 105,1 Mt y el GCP 83,6 Mt, un 25,7 % por encima. El GCP no casa con la producción ni con el consumo de petróleo de India (la mejor lectura queda, de media, un 47 % lejos): la causa más probable es el territorio que cubre cada serie, no el comercio. Por partes: búnkeres y existencias −27,5 Mt y factores y otras causas +26,1 Mt.
-- 1930-1949, petróleo: CHE da 137,6 Mt y el GCP 18,1 Mt, un 662,1 % por encima. El GCP no casa con la producción ni con el consumo de petróleo de India (la mejor lectura queda, de media, un 37 % lejos): la causa más probable es el territorio que cubre cada serie, no el comercio. Por partes: factores y otras causas +125,3 Mt.
+- 1850-1899, petróleo: CHE da 9,76 Mt y el GCP 12,2 Mt, un 19,8 % por debajo. El GCP cuenta como consumo de petróleo de India su producción más la importación menos la exportación. El GCP sí cuenta el comercio, así que la diferencia no viene de ahí sino de búnkeres y existencias −3,22 Mt y años sin energía, empalme y reparto +2,44 Mt.
+- 1900-1929, petróleo: CHE da 105,1 Mt y el GCP 83,6 Mt, un 25,7 % por encima. El GCP no casa con la producción ni con el consumo de petróleo de India (la mejor lectura queda, de media, un 48 % lejos): la causa más probable es el territorio que cubre cada serie, no el comercio. Por partes: búnkeres y existencias −32,7 Mt y años sin energía, empalme y reparto +28,5 Mt.
+- 1930-1949, petróleo: CHE da 137,6 Mt y el GCP 18,1 Mt, un 662,1 % por encima. El GCP no casa con la producción ni con el consumo de petróleo de India (la mejor lectura queda, de media, un 36 % lejos): la causa más probable es el territorio que cubre cada serie, no el comercio. Por partes: factores y otras causas +125,1 Mt.
 
 #### Saltos del GCP
 
-- Petróleo: entre 1949 y 1950 el GCP pasa de 0,777 Mt a 6,74 Mt (+767,5 %). Nuestra energía varía un −23,6 % entre esos dos años.
+- Petróleo: entre 1949 y 1950 el GCP pasa de 0,777 Mt a 6,74 Mt (+767,5 %). Nuestra energía varía un −23,7 % entre esos dos años.
 
 ### Fuentes de la sección
 
@@ -780,13 +787,13 @@ GCP: Andrew, R. M.; Peters, G. P. (2026): The Global Carbon Project's fossil CO2
 
 ## Bibliografía
 
-- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
 - Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
-- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (por completar). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
 - U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
 - Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
 - International Energy Agency (IEA) (2024). World Energy Balances Highlights (2024 edition). International Energy Agency (IEA). https://www.iea.org/data-and-statistics/data-product/world-energy-balances-highlights
 - Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- HMSO; organismo responsable por volumen (por completar). Statistical Abstracts: Foreign Countries; Colonial and Other Possessions.
 - Board of Trade (Statistical Department), London: HMSO (por completar). Statistical Abstract for the several Colonial and other Possessions of the United Kingdom (luego British Colonies, Possessions and Protectorates; Oversea Dominions and Protectorates; British Empire). Board of Trade (Statistical Department), London: HMSO.
 - United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
 - U.S. Geological Survey (por completar). Mineral Resources of the United States, Part 2: Nonmetals.

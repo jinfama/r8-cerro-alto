@@ -9,7 +9,7 @@
 // VETA, el equipo y las publicaciones están en acerca.html.
 import {
   cabecera, pie, idx, cargar, ESTADO, cantidad, num, pct, esc, lotePais, resumenPais, valor, estado, ultimoAnio, tip,
-  etiquetaBase, REGION_ES, geoMundo, centroidePrincipal,
+  etiquetaBase, REGION_ES, geoMundo, centroidePrincipal, aviso, origenDato, estadoDato,
 } from './comun.js';
 import { pintarWiki, fuenteLarga, fuenteCorta, ticksAnios, sinT, listaFuentesHTML } from './wiki.js';
 // piezas de cada familia, tomadas de las metodologías de sus bases y de sus visores (ver la cabecera de cada módulo):
@@ -30,6 +30,11 @@ const ESTADO_ENTRADA = {
   sellada_local: ['sellada', 'sellada en local', 'copia sellada en local'],
   sellada_interna: ['sellada', 'sellada en local', 'copia sellada en local, de uso interno'],
   ratificada_v2: ['ratificada', 'ratificada', 'publicación ratificada por Juan, sin sello'],
+  prototipo: ['otra','prototipo','fichas generadas con las series de energía de la versión indicada'],
+  borrador_firmado: ['otra','borrador','fichas pendientes de revisión por el autor'],
+  tabla_publicacion: ['otra','tabla de trabajo','tabla del documento de trabajo'],
+  documentacion: ['otra','documentación','documentación de la base'],
+  config: ['otra','configuración','configuración de la base'],
   configuracion: ['otra', 'configuración', 'tabla de configuración vigente de la base'],
   clasificacion: ['otra', 'clasificación', 'clasificación auxiliar: no cambia ninguna cifra'],
   sin_sellar: ['trabajo', 'tabla de trabajo', 'tabla de trabajo sin sellar'],
@@ -42,7 +47,7 @@ const pill = (estado) => {
 // Notas de versión: solo se enseñan si la versión leída es esa (al cambiar de versión, se callan).
 const NOTA_VERSION = {
   'min_long@v2.3.0': 'Aceptada por Juan y sellada en local el 9 de noviembre de 2026; sustituye a la v2.2.0. No se ha publicado.',
-  'fos_long@v2.1.0': 'Datos y metodología confirmados por Juan el 7 de noviembre de 2026 y sellados en local el 9 de noviembre. Uso interno, sin difusión.',
+  'fos_long@v2.3.0': 'Datos y metodología confirmados por Juan y sellados en local el 10 de diciembre de 2026; sustituye a la v2.1.0. Uso interno, sin difusión.',
   'agr_cultivos@crops 2026-11-17_d64c88dc1d10_acf8a3c2c0': 'Ratificada por Juan el 17 de noviembre de 2026.',
   'agr_comercio@trade_direct 2026-11-16_478239d8b64e': 'Ratificada por Juan el 16 de noviembre de 2026.',
 };
@@ -450,18 +455,20 @@ async function descargarDatos(I, t, boton) {
   const txt0 = boton.textContent;
   boton.disabled = true; boton.textContent = 'Preparando…';
   try {
-    const filas = [['territorio_id', 'territorio', 'base', 'producto_id', 'producto', 'detalle', 'unidad', 'flujo', 'anio', 'valor', 'estado', 'estado_texto', 'origen']];
+    const filas = [['territorio_id', 'territorio', 'base', 'producto_id', 'producto', 'detalle', 'unidad', 'flujo', 'anio', 'valor', 'estado', 'estado_texto', 'origen','aviso','proyecto','entrada','version','sha256']];
     for (const lote of t.lotes || []) {
       const L = await lotePais(t.id, lote);
+      if (!L?.productos) throw new Error('No se pudo leer el lote ' + lote);
       for (const [pid, fl] of Object.entries(L?.productos || {})) {
         const p = I.prod.get(pid);
         for (const [f, s] of Object.entries(fl)) {
           if (!s?.v) continue;
+          const traza = Object.values(origenDato(I, pid, f, t.id));
           const origen = p?.agregado_visor ? 'suma del visor' : (pid.startsWith('agr:') && f === 'consumo') ? 'calculado por el visor (producción + importaciones − exportaciones)' : 'serie de la base';
           for (let i = 0; i < s.v.length; i++) {
             const e = s.e?.[i] || '.', v = s.v[i];
             if (v == null && e === '.') continue;
-            filas.push([t.id, t.nombre, LOTE_NOM[lote] || lote, pid, p?.nombre || pid, p?.detalle || '', p?.unidad || '', FL_NOM[f] || f, s.a0 + i, v ?? '', e, ESTADO[e]?.t || e, origen]);
+            filas.push([t.id, t.nombre, LOTE_NOM[lote] || lote, pid, p?.nombre || pid, p?.detalle || '', p?.unidad || '', FL_NOM[f] || f, s.a0 + i, v ?? '', e, estadoDato(p, e), origen, aviso(s, s.a0+i), ...traza]);
           }
         }
       }
@@ -501,10 +508,10 @@ const urlDe = (e) => {
 
 async function montarMetodologia(I) {
   const terr = I.territorios;
-  const conFicha = (t) => !!(t.ficha_fos || t.ficha_min);
+  const conFicha = (t) => t.bases.every((b) => t[{ agricultura:'ficha_agr', minerales:'ficha_min', fosiles:'ficha_fos' }[b]]);
   const n = (k) => terr.filter((t) => t[k]).length;
   // los de prueba: primero los que tienen las tres fichas, luego las entidades históricas (solo minerales)
-  const prueba = terr.filter(conFicha).sort((a, b) => (b.ficha_fos ? 1 : 0) - (a.ficha_fos ? 1 : 0) || a.nombre.localeCompare(b.nombre, 'es'));
+  const prueba = ['ESP','CHL','GBR','IND','ZAF','BOL','USA','SUN','IND_BRITISH'].map(k => I.terr.get(k)).filter(t => t && conFicha(t));
   const paises = terr.filter((t) => t.tipo === 'pais');
   const otros = terr.filter((t) => t.tipo !== 'pais').sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
   const regiones = d3.groups(paises, (t) => t.region_m || '').sort((a, b) => (a[0] ? 0 : 1) - (b[0] ? 0 : 1) || (REGION_ES[a[0]] || a[0]).localeCompare(REGION_ES[b[0]] || b[0], 'es'));
@@ -533,7 +540,7 @@ async function montarMetodologia(I) {
     return inp;
   };
   $('wk-sel').innerHTML = `<div class="mg-busca"></div>
-    <p class="mh-sel-t">Con ficha de prueba en todas sus bases</p>
+    <p class="mh-sel-t">Ejemplos con fichas en todas sus bases</p>
     <div class="wk-chips">${prueba.map((t) => `<button type="button" class="btn" data-terr="${esc(t.id)}">${esc(corto(t))}</button>`).join('')}</div>
     <a class="mh-todos" href="#wk-todos-g" data-abrir-todos>Los ${num(terr.length)} territorios, por región <span>↓</span></a>
     <ul class="mh-fichas">${fichas.map(([f, k, u, x]) => `<li style="--c:var(--${f})" title="${esc(x)}"><b>${num(k)}</b> ${u}</li>`).join('')}</ul>`;
@@ -715,6 +722,7 @@ try {
         ['Fronteras', `Entidades tal como existieron: la URSS, Yugoslavia, Checoslovaquia, la India británica o la RFA son territorios propios, con su nombre, y nunca se reparten entre los países de hoy. En el visor: ${num(tipMin.pais || 0)} países de hoy, ${num(tipMin.historica || 0)} entidades históricas y ${num(tipMin.agregado || 0)} agregados de fuente.`],
         ['Fuentes principales', 'UN Comtrade (comercio); British Geological Survey (anuarios de 1913-1969 y World Mineral Statistics, 1970-2024); USGS y US Bureau of Mines (Minerals Yearbook); Mitchell (International Historical Statistics); World Mining Data; y fuentes nacionales históricas que solo rellenan donde ninguna otra trae dato. Una cifra «de fuente» puede ser la de una compilación como estas, no necesariamente la estadística nacional original.'],
         ['Límites conocidos', lista([
+          'La tabla de minerales v2.3.0 conserva fuente y método. Falta la columna de marcas del proveedor para BGS API, USGS/USBM y World Mining Data. «Observado» indica cómo clasifica la fila el proyecto. El proveedor pudo estimarla.',
           'Muchos huecos de producción no tienen todavía ninguna fuente localizada que los tape. Un hueco nunca se convierte en cero.',
           'Donde UN Comtrade se queda muy corto frente al BGS y a lo que declaran los socios, entra el BGS; los saltos que deja ese cambio están documentados celda a celda.',
           'Pendientes para la versión siguiente: la fluorita de España en 2018 y la recuperación de pesos de Comtrade (unas 3.000 cifras, sobre todo mena de hierro de China y Brasil).',
@@ -755,7 +763,7 @@ try {
         ['Límites conocidos', lista([
           'Antes de 1961 gran parte de la producción está estimada, sobre todo con retroproyecciones guiadas por la población nacional, la tendencia propia de la serie o cultivos análogos.',
           'Aviso de la base: la capa tomada de los anuarios del IIA y de la FAO tiene una tasa medida de erratas del 2,0 % de las cifras (intervalo del 95 %: 1,1-2,7 %), en corrección.',
-          'Límite declarado del comercio: cinco exportaciones de seda cruda de China (1892-1896) están multiplicadas por diez por un error heredado de conversión; se corrigen en la versión siguiente.',
+          'La base advierte que cinco exportaciones de seda cruda de China (1892–1896) están multiplicadas por diez. El empalme de 1897–1925 también requiere revisión. La serie y el total mundial conservan el aviso y los valores ratificados.',
           'No incluye residuos de cosecha, pastos ni madera.',
         ])],
       ],

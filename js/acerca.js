@@ -67,7 +67,7 @@ const ESTADO_ENTRADA = {
 };
 const NOTA_VERSION = {
   'min_long@v2.3.0': 'Aceptada por Juan y sellada en local el 9 de noviembre de 2026.',
-  'fos_long@v2.1.0': 'Datos y metodología confirmados por Juan el 7 de noviembre de 2026; sellada en local el 9 de noviembre.',
+  'fos_long@v2.3.0': 'Datos y metodología confirmados por Juan; sellada en local el 10 de diciembre de 2026.',
   'agr_cultivos@crops 2026-11-17_d64c88dc1d10_acf8a3c2c0': 'Ratificada el 17 de noviembre de 2026.',
   'agr_comercio@trade_direct 2026-11-16_478239d8b64e': 'Ratificada el 16 de noviembre de 2026.',
 };

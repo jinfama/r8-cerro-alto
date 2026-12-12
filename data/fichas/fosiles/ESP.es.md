@@ -4,7 +4,7 @@ Esta ficha se genera desde la serie sellada de combustibles fósiles históricos
 
 ## Resumen
 
-España: 12 series (combustible por flujo) entre 1800 y 2024; el 34,6 % de los valores es observado en la fuente, el 23,4 % derivado, el 7,2 % estimado, el 17,5 % cero (publicado o por regla) y el 14,2 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y Mitchell, International Historical Statistics.
+España: 12 series (combustible por flujo) entre 1800 y 2024; el 34,2 % de los valores es observado en la fuente, el 21,7 % derivado, el 8,7 % estimado, el 19,1 % cero (publicado o por regla) y el 14,6 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), Nadal (dir.), Atlas de la industrialización de España, 1750-2000 y BGS, World Mineral Statistics.
 
 ## Fronteras
 
@@ -17,12 +17,13 @@ España: 12 series (combustible por flujo) entre 1800 y 2024; el 34,6 % de los v
 - De 1904 a 1930, las exportaciones de carbón de España son la cifra de Spain, el territorio de ese tramo.
 - De 1931 a 1932, las exportaciones de carbón de España son la suma de 2 territorios históricos: Spain + Canary Islands.
 - De 1933 a 1941, las exportaciones de carbón de España son la cifra de Spain, el territorio de ese tramo.
-- De 1942 a 1949, las exportaciones de carbón de España son la suma de 2 territorios históricos: Spain + Ceuta.
+- De 1942 a 1947, las exportaciones de carbón de España son la suma de 2 territorios históricos: Spain + Ceuta.
+- En 1948, las exportaciones de carbón de España son la suma de 3 territorios históricos: Spain + Canary Islands + Ceuta.
+- En 1949, las exportaciones de carbón de España son la suma de 2 territorios históricos: Spain + Ceuta.
 - De 1950 a 1962, las exportaciones de carbón de España son la suma de 3 territorios históricos: Spain + Canary Islands + Ceuta.
 - De 1963 a 1964, las exportaciones de carbón de España son la suma de 2 territorios históricos: Spain + Ceuta.
 - En 1965, las exportaciones de carbón de España son la suma de 3 territorios históricos: Spain + Canary Islands + Ceuta.
-- De 1966 a 2022, las exportaciones de carbón de España son la suma de 2 territorios históricos: Spain + Ceuta.
-- De 2023 a 2024, las exportaciones de carbón de España son la cifra de Spain, el territorio de ese tramo.
+- De 1966 a 2024, las exportaciones de carbón de España son la suma de 2 territorios históricos: Spain + Ceuta.
 
 **Carbón · Importaciones**
 
@@ -35,48 +36,47 @@ España: 12 series (combustible por flujo) entre 1800 y 2024; el 34,6 % de los v
 - De 1944 a 1962, las importaciones de carbón de España son la suma de 4 territorios históricos: Spain + Canary Islands + Ceuta + Melilla.
 - De 1963 a 1964, las importaciones de carbón de España son la suma de 3 territorios históricos: Spain + Ceuta + Melilla.
 - De 1965 a 1969, las importaciones de carbón de España son la suma de 4 territorios históricos: Spain + Canary Islands + Ceuta + Melilla.
-- De 1970 a 2022, las importaciones de carbón de España son la suma de 2 territorios históricos: Spain + Ceuta.
-- De 2023 a 2024, las importaciones de carbón de España son la cifra de Spain, el territorio de ese tramo.
+- De 1970 a 2024, las importaciones de carbón de España son la suma de 2 territorios históricos: Spain + Ceuta.
 
 **Carbón · Producción**
 
-- De 1830 a 2024, la producción de carbón de España es la cifra de Spain, el territorio de ese tramo.
+- De 1826 a 2024, la producción de carbón de España es la cifra de Spain, el territorio de ese tramo.
 
 **Gas · Consumo aparente**
 
-- De 1913 a 2024, el consumo aparente de gas de España es la cifra de Spain, el territorio de ese tramo.
+- De 1963 a 2024, el consumo aparente de gas de España es la cifra de Spain, el territorio de ese tramo.
 
 **Gas · Exportaciones**
 
 - De 1800 a 1962, las exportaciones de gas de España son la cifra de Spain, el territorio de ese tramo.
 - De 1964 a 1965, las exportaciones de gas de España son la cifra de Spain, el territorio de ese tramo.
-- De 1967 a 1970, las exportaciones de gas de España son la cifra de Spain, el territorio de ese tramo.
+- De 1967 a 1977, las exportaciones de gas de España son la cifra de Spain, el territorio de ese tramo.
+- En 1988, las exportaciones de gas de España son la cifra de Spain, el territorio de ese tramo.
 - De 2008 a 2024, las exportaciones de gas de España son la cifra de Spain, el territorio de ese tramo.
 
 **Gas · Importaciones**
 
-- De 1800 a 1949, las importaciones de gas de España son la cifra de Spain, el territorio de ese tramo.
-- De 1969 a 2024, las importaciones de gas de España son la cifra de Spain, el territorio de ese tramo.
+- De 1800 a 1965, las importaciones de gas de España son la cifra de Spain, el territorio de ese tramo.
+- De 1968 a 2024, las importaciones de gas de España son la cifra de Spain, el territorio de ese tramo.
 
 **Gas · Producción**
 
-- De 1913 a 2024, la producción de gas de España es la cifra de Spain, el territorio de ese tramo.
+- De 1950 a 2024, la producción de gas de España es la cifra de Spain, el territorio de ese tramo.
 
 **Petróleo · Consumo aparente**
 
-- De 1879 a 2024, el consumo aparente de petróleo de España es la cifra de Spain, el territorio de ese tramo.
+- De 1869 a 2024, el consumo aparente de petróleo de España es la cifra de Spain, el territorio de ese tramo.
 
 **Petróleo · Exportaciones**
 
-- De 1920 a 1930, las exportaciones de petróleo de España son la cifra de Spain, el territorio de ese tramo.
+- De 1883 a 1930, las exportaciones de petróleo de España son la cifra de Spain, el territorio de ese tramo.
 - De 1931 a 1932, las exportaciones de petróleo de España son la suma de 2 territorios históricos: Spain + Canary Islands.
 - En 1933, las exportaciones de petróleo de España son la cifra de Spain, el territorio de ese tramo.
 - En 1934, las exportaciones de petróleo de España son la suma de 2 territorios históricos: Spain + Canary Islands.
 - De 1935 a 1944, las exportaciones de petróleo de España son la cifra de Spain, el territorio de ese tramo.
 - De 1945 a 1965, las exportaciones de petróleo de España son la suma de 4 territorios históricos: Spain + Canary Islands + Ceuta + Melilla.
 - De 1966 a 1969, las exportaciones de petróleo de España son la suma de 3 territorios históricos: Spain + Canary Islands + Melilla.
-- De 1970 a 2022, las exportaciones de petróleo de España son la suma de 2 territorios históricos: Spain + Melilla.
-- De 2023 a 2024, las exportaciones de petróleo de España son la cifra de Spain, el territorio de ese tramo.
+- De 1970 a 2024, las exportaciones de petróleo de España son la suma de 2 territorios históricos: Spain + Melilla.
 
 **Petróleo · Importaciones**
 
@@ -89,23 +89,23 @@ España: 12 series (combustible por flujo) entre 1800 y 2024; el 34,6 % de los v
 - De 1935 a 1944, las importaciones de petróleo de España son la cifra de Spain, el territorio de ese tramo.
 - En 1945, las importaciones de petróleo de España son la suma de 3 territorios históricos: Spain + Ceuta + Melilla.
 - De 1946 a 1969, las importaciones de petróleo de España son la suma de 4 territorios históricos: Spain + Canary Islands + Ceuta + Melilla.
-- De 1970 a 2022, las importaciones de petróleo de España son la suma de 3 territorios históricos: Spain + Ceuta + Melilla.
-- De 2023 a 2024, las importaciones de petróleo de España son la cifra de Spain, el territorio de ese tramo.
+- De 1970 a 2024, las importaciones de petróleo de España son la suma de 3 territorios históricos: Spain + Ceuta + Melilla.
 
 **Petróleo · Producción**
 
-- De 1879 a 2024, la producción de petróleo de España es la cifra de Spain, el territorio de ese tramo.
+- De 1869 a 2024, la producción de petróleo de España es la cifra de Spain, el territorio de ese tramo.
 
 ## Carbón · Producción
 
-En España, la producción de carbón sale de Mitchell, International Historical Statistics en 1839-1840, 1842, 1844-1845, 1847-1848, 1850, 1854-1856, 1858, 1860-1919 y 1936-1937, de BGS, World Mineral Statistics en 1920-1935 y 1938-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2018, de AIE, World Energy Balances Highlights en 2019-2023 y de Energy Institute, Statistical Review of World Energy en 2024. De los 195 años de la serie, 177 tienen cifra de fuente; el resto son 18 años estimados.
+En España, la producción de carbón sale de Nadal (dir.), Atlas de la industrialización de España, 1750-2000 en 1826-1859 y 1880-1949, de Etemad y Luciani, World Energy Production en 1861-1868, de Mitchell, International Historical Statistics en 1869-1870 y 1873, de ONU, Estadísticas de energía (desde 1950) en 1950-2018, de AIE, World Energy Balances Highlights en 2019-2023 y de Energy Institute, Statistical Review of World Energy en 2024. De los 199 años de la serie, 190 tienen cifra de fuente; el resto son 8 años observados y reescalados y 1 año estimado.
 
 ### Fuentes
 
 | Fuente | Desde | Hasta | Años | PJ | Licencia |
 |---|---|---|---|---|---|
-| Mitchell, International Historical Statistics | 1839 | 1937 | 74 | 2.957,8 | Se cita la fuente; no se redistribuyen sus datos. |
-| BGS, World Mineral Statistics | 1920 | 1949 | 28 | 5.202,9 | Licencia sin decidir. |
+| Nadal (dir.), Atlas de la industrialización de España, 1750-2000 | 1826 | 1949 | 104 | 7.968,9 | Licencia sin decidir. |
+| Etemad y Luciani, World Energy Production | 1861 | 1868 | 8 | 85,1 | Las cifras pueden publicarse citando la fuente. |
+| Mitchell, International Historical Statistics | 1869 | 1873 | 3 | 42,2 | Se cita la fuente; no se redistribuyen sus datos. |
 | ONU, Estadísticas de energía (desde 1950) | 1950 | 2018 | 69 | 22.684,8 | Las cifras pueden publicarse citando la fuente. |
 | AIE, World Energy Balances Highlights | 2019 | 2023 | 5 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
 | Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 0,8 | Se cita la fuente; no se redistribuyen sus datos. |
@@ -114,41 +114,34 @@ Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: e
 
 ### Ver en la fuente
 
-- BGS, World Mineral Statistics, 1949: cifra impresa 12.045.864 Long tons, página 70 (dos lectores automáticos independientes que coinciden).
-- BGS, World Mineral Statistics, 1946: cifra impresa 12.009.824 Long tons, página 70 (dos lectores automáticos independientes que coinciden).
-- BGS, World Mineral Statistics, 1945: cifra impresa 11.991.587 Long tons, página 70 (dos lectores automáticos independientes que coinciden).
+- Etemad y Luciani, World Energy Production, 1868: cifra impresa 620 (thousand metric tons), página 98 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1867: cifra impresa 584 (thousand metric tons), página 98 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1865: cifra impresa 495 (thousand metric tons), página 98 (transcripción cotejada con el original). La imagen original es de uso interno.
 
 ### Cobertura
 
-- Observado en la fuente: 69 años (35,4 % de los años de la serie).
-- Observado, reescalado para empalmar con la fuente siguiente: 103 años (52,8 % de los años de la serie).
-- Estimado para rellenar un hueco (método aparte): 18 años (9,2 % de los años de la serie).
-- Cero impreso en la fuente: 5 años (2,6 % de los años de la serie).
+- Observado en la fuente: 176 años (88,4 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 8 años (4,0 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 9 años (4,5 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (0,5 % de los años de la serie).
+- Cero impreso en la fuente: 5 años (2,5 % de los años de la serie).
 
 ### Relleno de huecos
 
-- 1830-1838: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1839. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
-- 1841: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1840-1842. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
-- 1843: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1842-1844. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
-- 1846: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1845-1847. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
-- 1849: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1848-1850. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
-- 1851-1853: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1850-1854. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
-- 1857: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1856-1858. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
-- 1859: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1858-1860. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1860: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1859. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
 
 ## Carbón · Importaciones
 
-En España, las importaciones de carbón salen de Mitchell, International Historical Statistics en 1830-1912, 1918 y 1930-1933, de BGS, World Mineral Statistics en 1913-1917, 1919, 1934 y 1942-1949, de Darmstadter y otros, Energy in the World Economy en 1937-1938, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 195 años de la serie, 180 tienen cifra de fuente; el resto son 12 años estimados y 3 años observados y reescalados.
+En España, las importaciones de carbón salen de Mitchell, International Historical Statistics en 1830-1912, 1918 y 1930-1933, de BGS, World Mineral Statistics en 1913-1917, 1919, 1934 y 1942-1949, de Darmstadter y otros, Energy in the World Economy en 1937-1938 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 195 años de la serie, 179 tienen cifra de fuente; el resto son 13 años estimados y 3 años observados y reescalados.
 
 ### Fuentes
 
 | Fuente | Desde | Hasta | Años | PJ | Licencia |
 |---|---|---|---|---|---|
 | Mitchell, International Historical Statistics | 1830 | 1933 | 88 | 2.015,9 | Se cita la fuente; no se redistribuyen sus datos. |
-| BGS, World Mineral Statistics | 1913 | 1969 | 35 | 456,7 | Licencia sin decidir. |
+| BGS, World Mineral Statistics | 1913 | 1969 | 35 | 456,7 | Se cita la fuente; no se redistribuyen sus datos. |
 | Darmstadter y otros, Energy in the World Economy | 1937 | 1938 | 2 | 28,6 | Las cifras pueden publicarse citando la fuente. |
 | ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 17.106,4 | Las cifras pueden publicarse citando la fuente. |
-| EIA, International Energy Statistics | 2024 | 2024 | 1 | 134,6 | Las cifras pueden publicarse citando la fuente. |
 
 Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
 
@@ -162,11 +155,11 @@ Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: e
 
 ### Cobertura
 
-- Observado en la fuente: 26 años (13,3 % de los años de la serie).
-- Observado, reescalado para empalmar con la fuente siguiente: 88 años (45,1 % de los años de la serie).
+- Observado en la fuente: 25 años (12,8 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 87 años (44,6 % de los años de la serie).
 - Observado, sin año de solape para empalmar: 4 años (2,1 % de los años de la serie).
-- Estimado para rellenar un hueco (método aparte): 12 años (6,2 % de los años de la serie).
-- Suma de territorios: una parte observada y otra estimada o derivada: 65 años (33,3 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 13 años (6,7 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 66 años (33,8 % de los años de la serie).
 
 ### Relleno de huecos
 
@@ -179,17 +172,20 @@ Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: e
 - 1960-2022: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1959. Serie guía: el índice de África (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
 - 1960: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1959-1961. La cifra está dentro de una suma de partes o de un reparto.
 - 1963-1964: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1962-1965. Serie guía: el índice de África (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 2023: Cifra provisional de 2023: la última cifra del territorio movida con el crecimiento del mismo flujo y combustible en su región (continente). Año de anclaje: 2022. Serie guía: el crecimiento de África. La cifra está dentro de una suma de partes o de un reparto.
+- 2024: Cifra provisional de 2024: la última cifra del territorio movida con el crecimiento del mismo flujo y combustible en su región (continente). Año de anclaje: 2022. Serie guía: el crecimiento de África. La cifra está dentro de una suma de partes o de un reparto.
+- 2024: Cifra provisional de 2024: la de 2023 movida con el crecimiento de una sola fuente para todos los términos del balance, para no mezclar fuentes. Año de anclaje: 2023. Serie guía: EIA, International Energy Statistics. La cifra está dentro de una suma de partes o de un reparto.
 
 ## Carbón · Exportaciones
 
-En España, las exportaciones de carbón salen de BGS, World Mineral Statistics en 1920-1922, 1925-1935 y 1942-1949, de Imperial Institute, Statistical Summary (lectura anterior) en 1923-1924, de Darmstadter y otros, Energy in the World Economy en 1937-1938 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 121 años de la serie, 100 tienen cifra de fuente; el resto son 20 años estimados y 1 año de espejo.
+En España, las exportaciones de carbón salen de BGS, World Mineral Statistics en 1920-1922, 1925-1935 y 1942-1949, de Imperial Institute, Statistical Summary (lectura anterior) en 1923-1924, de Darmstadter y otros, Energy in the World Economy en 1937-1938 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 121 años de la serie, 100 tienen cifra de fuente; el resto son 21 años estimados.
 
 ### Fuentes
 
 | Fuente | Desde | Hasta | Años | PJ | Licencia |
 |---|---|---|---|---|---|
-| BGS, World Mineral Statistics | 1920 | 1965 | 36 | 19,5 | Licencia sin decidir. |
-| Imperial Institute, Statistical Summary (lectura anterior) | 1923 | 1924 | 2 | 1,0 | Licencia sin decidir. |
+| BGS, World Mineral Statistics | 1920 | 1965 | 36 | 16,4 | Se cita la fuente; no se redistribuyen sus datos. |
+| Imperial Institute, Statistical Summary (lectura anterior) | 1923 | 1924 | 2 | 1,0 | Se cita la fuente; no se redistribuyen sus datos. |
 | Darmstadter y otros, Energy in the World Economy | 1937 | 1938 | 2 | 0,0 | Las cifras pueden publicarse citando la fuente. |
 | ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 506,9 | Las cifras pueden publicarse citando la fuente. |
 
@@ -201,30 +197,29 @@ Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: e
 - Imperial Institute, Statistical Summary (lectura anterior), 1924: cifra impresa 20.931 Long ton, página 75 (transcripción cotejada con el original).
 - BGS, World Mineral Statistics, 1926: cifra impresa 159.583 Long ton, página 82 (dos lectores automáticos independientes que coinciden).
 - BGS, World Mineral Statistics, 1920: cifra impresa 150.049 Long ton, página 164 (dos lectores automáticos independientes que coinciden).
-- BGS, World Mineral Statistics, 1948: cifra impresa 120.426 Long tons, página 83 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1921: cifra impresa 95.711 Long ton, página 164 (dos lectores automáticos independientes que coinciden).
 - Darmstadter y otros, Energy in the World Economy, 1937: cifra impresa 0 10^3 m.t. coal equiv., página 334 (lectura automática de la tabla del PDF).
 - Darmstadter y otros, Energy in the World Economy, 1938: cifra impresa 0 10^3 m.t. coal equiv., página 334 (lectura automática de la tabla del PDF).
 
 ### Cobertura
 
-- Observado en la fuente: 15 años (12,4 % de los años de la serie).
+- Observado en la fuente: 14 años (11,6 % de los años de la serie).
 - Observado, sin año de solape para empalmar: 14 años (11,6 % de los años de la serie).
-- Estimado desde lo que declara el país socio: 1 año (0,8 % de los años de la serie).
-- Estimado para rellenar un hueco (método aparte): 20 años (16,5 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 21 años (17,4 % de los años de la serie).
 - Cero impreso en la fuente: 2 años (1,7 % de los años de la serie).
-- Suma de territorios: una parte observada y otra estimada o derivada: 69 años (57,0 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 70 años (57,9 % de los años de la serie).
 
 ### Relleno de huecos
 
-- 1904: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1920. Serie guía: la producción del territorio.
-- 1905: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1920. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
-- 1906-1919: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1920. Serie guía: la producción del territorio.
+- 1904-1919: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1920. Serie guía: la producción del territorio.
 - 1936: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1935-1937.
 - 1939-1941: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1938-1944.
 - 1942-1943: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1938-1944. La cifra está dentro de una suma de partes o de un reparto.
 - 1945-1948: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1944-1949. La cifra está dentro de una suma de partes o de un reparto.
 - 1960-2022: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1959. Serie guía: el índice de África (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
-- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+- 2023: Cifra provisional de 2023: la última cifra del territorio movida con el crecimiento del mismo flujo y combustible en su región (continente). Año de anclaje: 2022. Serie guía: el crecimiento de África. La cifra está dentro de una suma de partes o de un reparto.
+- 2024: Cifra provisional de 2024: la última cifra del territorio movida con el crecimiento del mismo flujo y combustible en su región (continente). Año de anclaje: 2022. Serie guía: el crecimiento de África. La cifra está dentro de una suma de partes o de un reparto.
+- 2024: Cifra provisional de 2024: la de 2023 movida con el crecimiento de una sola fuente para todos los términos del balance, para no mezclar fuentes. Año de anclaje: 2023. Serie guía: EIA, International Energy Statistics. La cifra está dentro de una suma de partes o de un reparto.
 
 ## Carbón · Consumo aparente
 
@@ -244,14 +239,14 @@ Esta serie no tiene años rellenados.
 
 ## Petróleo · Producción
 
-En España, la producción de petróleo sale de Darmstadter y otros, Energy in the World Economy (lectura anterior) en 1925, 1929, 1933 y 1937-1938, de BGS, World Mineral Statistics en 1931-1932 y 1934, de ONU, World Energy Supplies 1929-1950 en 1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 146 años de la serie, 84 tienen cifra de fuente; el resto son 62 años estimados.
+En España, la producción de petróleo sale de Darmstadter y otros, Energy in the World Economy (lectura anterior) en 1925, 1929, 1933 y 1937-1938, de BGS, World Mineral Statistics en 1931-1932 y 1934, de ONU, World Energy Supplies 1929-1950 en 1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 156 años de la serie, 84 tienen cifra de fuente; el resto son 72 años estimados.
 
 ### Fuentes
 
 | Fuente | Desde | Hasta | Años | PJ | Licencia |
 |---|---|---|---|---|---|
 | Darmstadter y otros, Energy in the World Economy (lectura anterior) | 1925 | 1938 | 5 | 1,2 | Las cifras pueden publicarse citando la fuente. |
-| BGS, World Mineral Statistics | 1931 | 1934 | 3 | 0,6 | Licencia sin decidir. |
+| BGS, World Mineral Statistics | 1931 | 1934 | 3 | 0,6 | Se cita la fuente; no se redistribuyen sus datos. |
 | ONU, World Energy Supplies 1929-1950 | 1949 | 1949 | 1 | 0,2 | Las cifras pueden publicarse citando la fuente. |
 | ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 1.909,7 | Las cifras pueden publicarse citando la fuente. |
 | EIA, International Energy Statistics | 2024 | 2024 | 1 | 0,0 | Las cifras pueden publicarse citando la fuente. |
@@ -270,19 +265,16 @@ Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: e
 
 ### Cobertura
 
-- Observado en la fuente: 74 años (50,7 % de los años de la serie).
-- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,7 % de los años de la serie).
-- Observado, sin año de solape para empalmar: 9 años (6,2 % de los años de la serie).
-- Estimado para rellenar un hueco (método aparte): 62 años (42,5 % de los años de la serie).
+- Observado en la fuente: 74 años (47,4 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,6 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 9 años (5,8 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 72 años (46,2 % de los años de la serie).
 
 ### Relleno de huecos
 
-- 1879: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1925. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
-- 1880-1881: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1925. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
-- 1882-1889: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1925. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
-- 1890: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1925. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
-- 1891-1894: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1925. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
-- 1895-1924: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1925. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1869: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1925. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1870-1871: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1925. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1872-1924: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1925. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
 - 1926-1928: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1925-1929. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
 - 1930: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1929. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
 - 1935: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1934. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
@@ -292,14 +284,14 @@ Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: e
 
 ## Petróleo · Importaciones
 
-En España, las importaciones de petróleo salen de Mitchell, International Historical Statistics en 1869-1874, 1876-1912, 1914-1935, 1945, 1947 y 1949, de BGS, World Mineral Statistics en 1946 y 1948 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 156 años de la serie, 144 tienen cifra de fuente; el resto son 10 años estimados y 2 años de espejo.
+En España, las importaciones de petróleo salen de Mitchell, International Historical Statistics en 1869-1874, 1876-1912, 1914-1935, 1945, 1947 y 1949, de BGS, World Mineral Statistics en 1946 y 1948 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 156 años de la serie, 144 tienen cifra de fuente; el resto son 11 años estimados y 1 año de espejo.
 
 ### Fuentes
 
 | Fuente | Desde | Hasta | Años | PJ | Licencia |
 |---|---|---|---|---|---|
-| Mitchell, International Historical Statistics | 1869 | 1949 | 70 | 664,0 | Se cita la fuente; no se redistribuyen sus datos. |
-| BGS, World Mineral Statistics | 1922 | 1969 | 31 | 3.847,1 | Licencia sin decidir. |
+| Mitchell, International Historical Statistics | 1869 | 1949 | 70 | 673,1 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1922 | 1969 | 31 | 3.759,4 | Se cita la fuente; no se redistribuyen sus datos. |
 | ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 163.708,4 | Las cifras pueden publicarse citando la fuente. |
 
 Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
@@ -312,34 +304,36 @@ Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: e
 
 ### Cobertura
 
-- Observado en la fuente: 20 años (12,8 % de los años de la serie).
-- Observado, reescalado para empalmar con la fuente siguiente: 59 años (37,8 % de los años de la serie).
-- Estimado desde lo que declara el país socio: 2 años (1,3 % de los años de la serie).
-- Estimado para rellenar un hueco (método aparte): 10 años (6,4 % de los años de la serie).
-- Suma de territorios: una parte observada y otra estimada o derivada: 65 años (41,7 % de los años de la serie).
+- Observado en la fuente: 78 años (50,0 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (0,6 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 11 años (7,1 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 66 años (42,3 % de los años de la serie).
 
 ### Relleno de huecos
 
-- 1875: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1874-1876.
+- 1875: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1874-1876.
 - 1913: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1911-1915. Serie guía: EE. UU..
 - 1936-1937: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1935-1945. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
 - 1938: Tendencia de la misma variable en otra fuente, anclada en dos cifras. Años de anclaje: 1935-1945. Serie guía: Darmstadter y otros, Energy in the World Economy.
 - 1939-1944: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1935-1945. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
-- 1949: Importación subida hasta la exportación (reexportación) en un territorio sin producción. La cifra está dentro de una suma de partes o de un reparto.
+- 1949: Importación subida hasta la exportación más los búnkeres, como cota mínima, porque el consumo aparente salía negativo. La cifra está dentro de una suma de partes o de un reparto.
 - 1950: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1949-1951. Serie guía: el índice de África (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1960-1969: Importación subida hasta la exportación más los búnkeres, como cota mínima, porque el consumo aparente salía negativo. La cifra está dentro de una suma de partes o de un reparto.
 - 1960-2022: Prolongación después de la última cifra con la tasa del índice de la región. Años de anclaje: 1959-1969. Serie guía: el índice de África (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
-- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+- 2023: Cifra provisional de 2023: la última cifra del territorio movida con el crecimiento del mismo flujo y combustible en su región (continente). Año de anclaje: 2022. Serie guía: el crecimiento de África. La cifra está dentro de una suma de partes o de un reparto.
+- 2024: Cifra provisional de 2024: la de 2023 movida con el crecimiento de lo que declaran los socios comerciales. Año de anclaje: 2023. Serie guía: lo que declaran los socios comerciales. La cifra está dentro de una suma de partes o de un reparto.
+- 2024: Cifra provisional de 2024: la última cifra del territorio movida con el crecimiento mundial de un flujo relacionado en el Energy Institute (producción o consumo). Año de anclaje: 2022. La cifra está dentro de una suma de partes o de un reparto.
 
 ## Petróleo · Exportaciones
 
-En España, las exportaciones de petróleo salen de BGS, World Mineral Statistics en 1920-1923, 1925-1934 y 1946-1959, de Imperial Institute, Statistical Summary (lectura anterior) en 1924, de Darmstadter y otros, Energy in the World Economy en 1937-1938, de Mitchell, International Historical Statistics en 1945 y de ONU, Estadísticas de energía (desde 1950) en 1960-2023. De los 105 años de la serie, 96 tienen cifra de fuente; el resto son 8 años estimados y 1 año de espejo.
+En España, las exportaciones de petróleo salen de BGS, World Mineral Statistics en 1920-1923, 1925-1934 y 1946-1959, de Imperial Institute, Statistical Summary (lectura anterior) en 1924, de Darmstadter y otros, Energy in the World Economy en 1937-1938, de Mitchell, International Historical Statistics en 1945 y de ONU, Estadísticas de energía (desde 1950) en 1960-2023. De los 142 años de la serie, 96 tienen cifra de fuente; el resto son 46 años estimados.
 
 ### Fuentes
 
 | Fuente | Desde | Hasta | Años | PJ | Licencia |
 |---|---|---|---|---|---|
-| BGS, World Mineral Statistics | 1920 | 1969 | 39 | 719,9 | Licencia sin decidir. |
-| Imperial Institute, Statistical Summary (lectura anterior) | 1924 | 1924 | 1 | 0,1 | Licencia sin decidir. |
+| BGS, World Mineral Statistics | 1920 | 1969 | 39 | 711,7 | Se cita la fuente; no se redistribuyen sus datos. |
+| Imperial Institute, Statistical Summary (lectura anterior) | 1924 | 1924 | 1 | 0,1 | Se cita la fuente; no se redistribuyen sus datos. |
 | Darmstadter y otros, Energy in the World Economy | 1937 | 1938 | 2 | 4,4 | Las cifras pueden publicarse citando la fuente. |
 | Mitchell, International Historical Statistics | 1945 | 1946 | 2 | 1,9 | Se cita la fuente; no se redistribuyen sus datos. |
 | ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 26.844,4 | Las cifras pueden publicarse citando la fuente. |
@@ -357,27 +351,28 @@ Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: e
 
 ### Cobertura
 
-- Observado en la fuente: 6 años (5,7 % de los años de la serie).
-- Observado, sin año de solape para empalmar: 14 años (13,3 % de los años de la serie).
-- Estimado desde lo que declara el país socio: 1 año (1,0 % de los años de la serie).
-- Estimado para rellenar un hueco (método aparte): 8 años (7,6 % de los años de la serie).
-- Suma de territorios: una parte observada y otra estimada o derivada: 76 años (72,4 % de los años de la serie).
+- Observado en la fuente: 5 años (3,5 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 14 años (9,9 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 46 años (32,4 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 77 años (54,2 % de los años de la serie).
 
 ### Relleno de huecos
 
+- 1883-1913: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1920. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1914-1919: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1920. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
 - 1935: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1934. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
 - 1936: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1937. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
 - 1939-1941: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1938. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
-- 1942-1943: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1945. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
-- 1944: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1945. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
-- 1947: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1946. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1942-1944: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1945. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1947: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1946. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
 - 1948: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1946. Serie guía: BGS, World Mineral Statistics. La cifra está dentro de una suma de partes o de un reparto.
-- 1949: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1950. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1949: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1950. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
 - 1949-1950: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1948. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
-- 1950: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1949-1953. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
-- 1951-1952: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1949-1953. Serie guía: el índice de África (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1950: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1949-1951. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
 - 1951-2022: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1948. Serie guía: el índice de África (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
-- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+- 2023: Cifra provisional de 2023: la última cifra del territorio movida con el crecimiento del mismo flujo y combustible en su región (continente). Año de anclaje: 2022. Serie guía: el crecimiento de África. La cifra está dentro de una suma de partes o de un reparto.
+- 2024: Cifra provisional de 2024: la de 2023 movida con el crecimiento de lo que declaran los socios comerciales. Año de anclaje: 2023. Serie guía: lo que declaran los socios comerciales. La cifra está dentro de una suma de partes o de un reparto.
+- 2024: Cifra provisional de 2024: la última cifra del territorio movida con el crecimiento mundial de un flujo relacionado en el Energy Institute (producción o consumo). Año de anclaje: 2022. La cifra está dentro de una suma de partes o de un reparto.
 
 ## Petróleo · Consumo aparente
 
@@ -389,7 +384,7 @@ No hay ejemplos de lectura en un PDF para esta serie.
 
 ### Cobertura
 
-- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 146 años (100,0 % de los años de la serie).
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 156 años (100,0 % de los años de la serie).
 
 ### Relleno de huecos
 
@@ -397,13 +392,12 @@ Esta serie no tiene años rellenados.
 
 ## Gas · Producción
 
-En España, la producción de gas sale de Etemad y Luciani, World Energy Production en 1913-1921, 1926-1928 y 1930-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 112 años de la serie, 107 tienen cifra de fuente; el resto son 5 años estimados.
+En España, la producción de gas sale de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 75 años de la serie, todos tienen cifra de fuente.
 
 ### Fuentes
 
 | Fuente | Desde | Hasta | Años | PJ | Licencia |
 |---|---|---|---|---|---|
-| Etemad y Luciani, World Energy Production | 1913 | 1949 | 32 | 160,3 | Las cifras pueden publicarse citando la fuente. |
 | ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 483,1 | Las cifras pueden publicarse citando la fuente. |
 | EIA, International Energy Statistics | 2024 | 2024 | 1 | 0,9 | Las cifras pueden publicarse citando la fuente. |
 
@@ -411,32 +405,27 @@ Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: e
 
 ### Ver en la fuente
 
-- Etemad y Luciani, World Energy Production, 1949: cifra impresa 256 (millions cubic meters), página 132 (transcripción cotejada con el original). La imagen original es de uso interno.
-- Etemad y Luciani, World Energy Production, 1948: cifra impresa 234 (millions cubic meters), página 132 (transcripción cotejada con el original). La imagen original es de uso interno.
-- Etemad y Luciani, World Energy Production, 1947: cifra impresa 214 (millions cubic meters), página 132 (transcripción cotejada con el original). La imagen original es de uso interno.
+No hay ejemplos de lectura en un PDF para esta serie.
 
 ### Cobertura
 
-- Observado en la fuente: 61 años (54,5 % de los años de la serie).
-- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,9 % de los años de la serie).
-- Observado, sin año de solape para empalmar: 32 años (28,6 % de los años de la serie).
-- Estimado para rellenar un hueco (método aparte): 5 años (4,5 % de los años de la serie).
-- Cero impreso en la fuente: 13 años (11,6 % de los años de la serie).
+- Observado en la fuente: 61 años (81,3 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,3 % de los años de la serie).
+- Cero impreso en la fuente: 13 años (17,3 % de los años de la serie).
 
 ### Relleno de huecos
 
-- 1922-1925: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1921-1926. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
-- 1929: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1928-1930. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+Esta serie no tiene años rellenados.
 
 ## Gas · Importaciones
 
-En España, las importaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1969-2023 y de EIA, International Energy Statistics en 2024. De los 206 años de la serie, 56 tienen cifra de fuente; el resto son 150 años con cero por regla.
+En España, las importaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1950-1965 y 1968-2023 y de EIA, International Energy Statistics en 2024. De los 223 años de la serie, 73 tienen cifra de fuente; el resto son 150 años con cero por regla.
 
 ### Fuentes
 
 | Fuente | Desde | Hasta | Años | PJ | Licencia |
 |---|---|---|---|---|---|
-| ONU, Estadísticas de energía (desde 1950) | 1969 | 2023 | 55 | 33.335,5 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 72 | 33.335,5 | Las cifras pueden publicarse citando la fuente. |
 | EIA, International Energy Statistics | 2024 | 2024 | 1 | 1.098,9 | Las cifras pueden publicarse citando la fuente. |
 
 Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
@@ -448,8 +437,9 @@ No hay ejemplos de lectura en un PDF para esta serie.
 ### Cobertura
 
 - Observado en la fuente: 56 años (24,9 % de los años de la serie).
+- Cero impreso en la fuente: 17 años (7,6 % de los años de la serie).
 - Cero puesto por una regla, sin cifra impresa: 150 años (66,7 % de los años de la serie).
-- Sin dato: 19 años (8,4 % de los años de la serie).
+- Sin dato: 2 años (0,9 % de los años de la serie).
 
 ### Relleno de huecos
 
@@ -457,12 +447,13 @@ Esta serie no tiene años rellenados.
 
 ## Gas · Exportaciones
 
-En España, las exportaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 2008-2023 y de EIA, International Energy Statistics en 2024. De los 186 años de la serie, 17 tienen cifra de fuente; el resto son 169 años con cero por regla.
+En España, las exportaciones de gas salen de AIE, World Energy Balances Highlights en 1971-1977 y 1988, de ONU, Estadísticas de energía (desde 1950) en 2008-2023 y de EIA, International Energy Statistics en 2024. De los 194 años de la serie, 25 tienen cifra de fuente; el resto son 169 años con cero por regla.
 
 ### Fuentes
 
 | Fuente | Desde | Hasta | Años | PJ | Licencia |
 |---|---|---|---|---|---|
+| AIE, World Energy Balances Highlights | 1971 | 1988 | 8 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
 | ONU, Estadísticas de energía (desde 1950) | 2008 | 2023 | 16 | 1.962,8 | Las cifras pueden publicarse citando la fuente. |
 | EIA, International Energy Statistics | 2024 | 2024 | 1 | 107,0 | Las cifras pueden publicarse citando la fuente. |
 
@@ -475,8 +466,9 @@ No hay ejemplos de lectura en un PDF para esta serie.
 ### Cobertura
 
 - Observado en la fuente: 17 años (7,6 % de los años de la serie).
+- Cero impreso en la fuente: 8 años (3,6 % de los años de la serie).
 - Cero puesto por una regla, sin cifra impresa: 169 años (75,1 % de los años de la serie).
-- Sin dato: 39 años (17,3 % de los años de la serie).
+- Sin dato: 31 años (13,8 % de los años de la serie).
 
 ### Relleno de huecos
 
@@ -492,7 +484,7 @@ No hay ejemplos de lectura en un PDF para esta serie.
 
 ### Cobertura
 
-- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 112 años (100,0 % de los años de la serie).
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 62 años (100,0 % de los años de la serie).
 
 ### Relleno de huecos
 
@@ -583,11 +575,11 @@ Esta sección compara el CO₂ de la quema de carbón, petróleo y gas de Españ
 
 Tomamos como referencia la serie de CO₂ fósil del Global Carbon Project (GCP, edición 2026v11; Andrew y Peters 2026), que viene del CDIAC: parte de CDIAC‑FF (Gilfillan y Marland 2021; «CDIAC‑FF's data extended by growth rates derived from EI energy data effectively forms the starting point of GCP's dataset.», Andrew y Peters 2026, 5), cuya serie nacional anterior a 1950 es la de Andres et al. 1999. Desde 1950 es una serie muy fiable y CHE toma su cifra: el CO₂ de carbón, petróleo, gas y cemento de CHE es el del GCP tal cual, con tres excepciones: las antorchas de los años anteriores al primero en que el GCP las da (149 países, 1.184 Mt), el término «otros fósiles» desde 1970, que CHE estima con CEDS donde el GCP no lo da (202 países, 5.198 Mt), y una corrección a mano (gas de Argentina en 1950). Antes de 1950 las series históricas del GCP son limitadas: salen de la producción de Etemad y Luciani y del comercio de Mitchell, sin búnkeres ni variación de existencias («Note that for the pre-1950 time series the last two terms are set to zero since the original references contain no information on these transactions.», Andres et al. 1999, 760-761) y sin comercio donde Mitchell no lo trae. Por eso CHE construye la suya con el mismo método, energía por factores de emisión, desde su propia base de energía, y de 1949 hacia atrás hasta 1940 acerca su factor al que implica el GCP para que la serie empalme sin salto en 1950. España: antes de 1950 CHE suma 1.084 Mt de CO₂ de carbón, petróleo y gas y el GCP 1.116 Mt, así que CHE queda un 2,9 % por debajo. Desde 1950 las dos series son la misma cifra. Aparte de esta comparación, CHE estima las antorchas de este país en 1970-1985 (3,63 Mt), antes del primer año en que el GCP las da. CHE estima también el término «otros fósiles» de 1970-1989 con CEDS (46,5 Mt).
 
-**Tipo de país: por lo general, igual.** Antes de 1950, las diferencias por combustible y periodo, sumadas sin signo, son 41,3 Mt, un 3,7 % del GCP de esos años. Vienen sobre todo de los factores, la cifra de producción o el territorio (60,7 % de ellas), no del comercio.
+**Tipo de país: por lo general, igual.** Antes de 1950, las diferencias por combustible y periodo, sumadas sin signo, son 41,3 Mt, un 3,7 % del GCP de esos años. Vienen sobre todo de los factores, la cifra de producción o el territorio (59,6 % de ellas), no del comercio.
 
 #### Empalme en 1950
 
-- Empalme en 1950, petróleo: el GCP pasa de 6,79 Mt en 1949 a 4,96 Mt en 1950 (−27,0 %); nuestro consumo cambia un −18,8 % esos mismos años. Empalma sin salto. Por ediciones, el cambio de 1949 a 1950 es: de CDIAC NDP‑030, 1751-2008 a CDIAC‑FF 1751-2017 −22,3 %, de CDIAC‑FF 1750-2022 (primera versión) a CDIAC‑FF 1750-2022 −27,0 %, de GCP 2021v34 a GCP 2025v15 −22,3 % y GCP 2026v11 −27,0 %. CHE no salta: de 1949 hacia atrás hasta 1940 acerca su factor al que implica el GCP.
+- Empalme en 1950, petróleo: el GCP pasa de 6,79 Mt en 1949 a 4,96 Mt en 1950 (−27,0 %); nuestro consumo cambia un −20,0 % esos mismos años. Empalma sin salto. Por ediciones, el cambio de 1949 a 1950 es: de CDIAC NDP‑030, 1751-2008 a CDIAC‑FF 1751-2017 −22,3 %, de CDIAC‑FF 1750-2022 (primera versión) a CDIAC‑FF 1750-2022 −27,0 %, de GCP 2021v34 a GCP 2025v15 −22,3 % y GCP 2026v11 −27,0 %. CHE no salta: de 1949 hacia atrás hasta 1940 acerca su factor al que implica el GCP.
 - Empalme de CHE en 1950, gas: nuestra serie pasa de 0,490 Mt en 1949 a 0 Mt en 1950 (−100,0 %), 48,8 veces el cambio normal de esos años. Causa: el factor de enlace es el de una ventana de años o el mundial. No está declarado; entra en la revisión de saltos por cambio de fuente prevista para la v2.2 de la energía.
 
 #### Desde 1950
@@ -620,13 +612,11 @@ Antes de 1950, el CO₂ de CHE sale del consumo aparente de esta base, con el co
 
 - Carbón: importación, Mitchell, International Historical Statistics (1800-1849, 1850-1899 y 1900-1929) y BGS, World Mineral Statistics (1930-1949); exportación, BGS, World Mineral Statistics (1900-1929 y 1930-1949).
 - Petróleo: importación, Mitchell, International Historical Statistics (1850-1899, 1900-1929 y 1930-1949); exportación, BGS, World Mineral Statistics (1900-1929 y 1930-1949).
-- Gas: importación, sin cifras con fuente en la base; exportación, sin cifras con fuente en la base.
 
 #### Si Mitchell no trae comercio
 
 - Carbón: de los 120 años con energía antes de 1950, Mitchell trae importación en 116 y exportación en 0.
-- Petróleo: de los 71 años con energía antes de 1950, Mitchell trae importación en 61 y exportación en 2.
-- Gas: Mitchell no trae comercio de este país en ninguno de los 37 años con energía antes de 1950, así que el GCP no puede tenerlo de esa fuente; 0 de esos años los cuenta como producción sin comercio. CHE tampoco tiene comercio de ese combustible distinto de cero en esos años.
+- Petróleo: de los 81 años con energía antes de 1950, Mitchell trae importación en 70 y exportación en 2.
 
 #### Saltos de la serie del GCP hasta 1960
 
@@ -675,10 +665,10 @@ Entre 1800 y 1949, CHE suma 1.084 Mt y el GCP 1.116 Mt: CHE queda un 2,9 % por d
 
 | Periodo | CHE (Mt) | GCP (Mt) | CHE − GCP (Mt) | Diferencia (%) | Años sin energía (Mt) | CHE frente a energía × factores (Mt) | Energía × factores frente al GCP (Mt) |
 |---|---|---|---|---|---|---|---|
-| 1800-1849 | 3,11 | 2,25 | +0,868 | +38,7 | 0 | 0 | +0,868 |
-| 1850-1899 | 195,2 | 210,5 | −15,4 | −7,3 | 0 | +0,067 | −15,4 |
-| 1900-1929 | 457,9 | 476,2 | −18,3 | −3,8 | 0 | 0 | −18,3 |
-| 1930-1949 | 428,2 | 427,5 | +0,708 | +0,2 | 0 | −24,9 | +25,6 |
+| 1800-1849 | 3,11 | 2,25 | +0,868 | +38,7 | 0 | +0,023 | +0,845 |
+| 1850-1899 | 195,2 | 210,5 | −15,4 | −7,3 | 0 | −0,605 | −14,8 |
+| 1900-1929 | 457,9 | 476,2 | −18,3 | −3,8 | 0 | +4,22 | −22,5 |
+| 1930-1949 | 428,2 | 427,5 | +0,708 | +0,2 | 0 | −16,4 | +17,1 |
 
 En los 10 años previos a 1950, CHE ajusta el factor para empalmar con el GCP de 1950; esa parte cae en «CHE frente a energía × factores».
 
@@ -686,19 +676,19 @@ En los 10 años previos a 1950, CHE ajusta el factor para empalmar con el GCP de
 
 | Periodo | Combustible | CHE (Mt) | GCP (Mt) | Energía × factores (Mt) | CHE − GCP (Mt) | Diferencia (%) |
 |---|---|---|---|---|---|---|
-| 1800-1849 | Carbón | 3,11 | 2,25 | 3,11 | +0,868 | +38,7 |
-| 1850-1899 | Carbón | 192,5 | 207,8 | 192,5 | −15,3 | −7,4 |
-| 1850-1899 | Petróleo | 2,70 | 2,72 | 2,63 | −0,022 | −0,8 |
-| 1900-1929 | Carbón | 445,2 | 464,4 | 445,2 | −19,2 | −4,1 |
-| 1900-1929 | Petróleo | 10,9 | 10,7 | 10,9 | +0,145 | +1,4 |
-| 1900-1929 | Gas | 1,76 | 0,982 | 1,76 | +0,783 | +79,7 |
-| 1930-1949 | Carbón | 387,8 | 385,5 | 397,8 | +2,37 | +0,6 |
-| 1930-1949 | Petróleo | 33,0 | 35,1 | 47,6 | −2,12 | −6,0 |
-| 1930-1949 | Gas | 7,40 | 6,94 | 7,62 | +0,459 | +6,6 |
+| 1800-1849 | Carbón | 3,11 | 2,25 | 3,09 | +0,868 | +38,7 |
+| 1850-1899 | Carbón | 192,5 | 207,8 | 193,0 | −15,3 | −7,4 |
+| 1850-1899 | Petróleo | 2,70 | 2,72 | 2,74 | −0,022 | −0,8 |
+| 1900-1929 | Carbón | 445,2 | 464,4 | 442,8 | −19,2 | −4,1 |
+| 1900-1929 | Petróleo | 10,9 | 10,7 | 10,8 | +0,145 | +1,4 |
+| 1900-1929 | Gas | 1,76 | 0,982 | 0 | +0,783 | +79,7 |
+| 1930-1949 | Carbón | 387,8 | 385,5 | 403,7 | +2,37 | +0,6 |
+| 1930-1949 | Petróleo | 33,0 | 35,1 | 40,9 | −2,12 | −6,0 |
+| 1930-1949 | Gas | 7,40 | 6,94 | 0 | +0,459 | +6,6 |
 
 #### Por qué hay diferencias grandes
 
-- 1800-1849: CHE queda un 38,7 % por encima del GCP (3,11 Mt frente a 2,25 Mt). De la diferencia, +0,868 Mt vienen de la energía y de los factores: en los años con energía, la energía por los factores da 3,11 Mt y el GCP 2,25 Mt; en carbón, con nuestra energía el GCP implica 68,2 t/TJ frente a los 94,6 t/TJ del método. Con los datos de esta base no se puede separar la diferencia de energía de la de factor.
+- 1800-1849: CHE queda un 38,7 % por encima del GCP (3,11 Mt frente a 2,25 Mt). De la diferencia, +0,845 Mt vienen de la energía y de los factores: en los años con energía, la energía por los factores da 3,09 Mt y el GCP 2,25 Mt; en carbón, con nuestra energía el GCP implica 68,7 t/TJ frente a los 94,6 t/TJ del método. Con los datos de esta base no se puede separar la diferencia de energía de la de factor.
 
 ### Desde 1950: control de la energía de CHE
 
@@ -712,12 +702,12 @@ Desde 1950, CHE usa las cifras nacionales del GCP, así que CHE y GCP coinciden.
 | 1975-1999 | Carbón | 1.667 | 1.647 | −20,6 | −1,2 | 95,8 | 94,6 | 25 |
 | 1975-1999 | Petróleo | 3.223 | 3.564 | +341,4 | +10,6 | 65,3 | 72,2 | 25 |
 | 1975-1999 | Gas | 270,1 | 259,0 | −11,1 | −4,1 | 57,3 | 55,0 | 25 |
-| 2000-2024 | Carbón | 1.335 | 1.236 | −98,8 | −7,4 | 102,2 | 94,6 | 25 |
-| 2000-2024 | Petróleo | 3.766 | 4.234 | +468,1 | +12,4 | 64,2 | 72,2 | 25 |
+| 2000-2024 | Carbón | 1.335 | 1.230 | −105,5 | −7,9 | 102,7 | 94,6 | 25 |
+| 2000-2024 | Petróleo | 3.766 | 4.239 | +472,9 | +12,6 | 64,1 | 72,2 | 25 |
 | 2000-2024 | Gas | 1.548 | 1.529 | −19,0 | −1,2 | 55,7 | 55,0 | 25 |
 
 - 1975-1999, petróleo: la energía por los factores da 3.564 Mt, un 10,6 % por encima del GCP (3.223 Mt); con nuestra energía, el GCP implica 65,3 t/TJ frente a los 72,2 t/TJ del método. Con los datos de esta base no se puede separar la diferencia de energía de la de factor.
-- 2000-2024, petróleo: la energía por los factores da 4.234 Mt, un 12,4 % por encima del GCP (3.766 Mt); con nuestra energía, el GCP implica 64,2 t/TJ frente a los 72,2 t/TJ del método. Con los datos de esta base no se puede separar la diferencia de energía de la de factor.
+- 2000-2024, petróleo: la energía por los factores da 4.239 Mt, un 12,6 % por encima del GCP (3.766 Mt); con nuestra energía, el GCP implica 64,1 t/TJ frente a los 72,2 t/TJ del método. Con los datos de esta base no se puede separar la diferencia de energía de la de factor.
 
 ### Años con CO₂ y sin energía
 
@@ -732,14 +722,12 @@ Antes de 1950, el GCP no mide el consumo de energía de cada país: parte de la 
 | Periodo | Combustible | Qué cuenta el GCP | Razón GCP/lectura | Mitchell trae (años con energía) | Comercio de CHE |
 |---|---|---|---|---|---|
 | 1800-1849 | Carbón | No casa con producción ni consumo (territorio u otra causa) | - | importación 20 de 20; exportación 0 de 20 | importación: Mitchell, International Historical Statistics (100 %) |
-| 1850-1899 | Carbón | Consumo con comercio (producción más importación menos exportación) | 1,08 | importación 50 de 50; exportación 0 de 50 | importación: Mitchell, International Historical Statistics (100 %) |
-| 1850-1899 | Petróleo | Consumo con comercio (producción más importación menos exportación) | 0,99 | importación 21 de 21; exportación 0 de 21 | importación: Mitchell, International Historical Statistics (100 %) |
+| 1850-1899 | Carbón | Consumo con comercio (producción más importación menos exportación) | 1,07 | importación 50 de 50; exportación 0 de 50 | importación: Mitchell, International Historical Statistics (100 %) |
+| 1850-1899 | Petróleo | Consumo con comercio (producción más importación menos exportación) | 1,00 | importación 30 de 31; exportación 0 de 31 | importación: Mitchell, International Historical Statistics (100 %) |
 | 1900-1929 | Carbón | Consumo con comercio (producción más importación menos exportación) | 1,04 | importación 30 de 30; exportación 0 de 30 | importación: Mitchell, International Historical Statistics (72 %); exportación: BGS, World Mineral Statistics (93 %) |
-| 1900-1929 | Petróleo | Consumo con comercio (producción más importación menos exportación) | 0,95 | importación 29 de 30; exportación 0 de 30 | importación: Mitchell, International Historical Statistics (90 %); exportación: BGS, World Mineral Statistics (91 %) |
-| 1900-1929 | Gas | No casa con producción ni consumo (territorio u otra causa) | - | Mitchell no trae comercio de gas | - |
-| 1930-1949 | Carbón | No se distingue: el comercio pesa poco frente al uso | 0,97 | importación 16 de 20; exportación 0 de 20 | importación: BGS, World Mineral Statistics (45 %); exportación: BGS, World Mineral Statistics (100 %) |
-| 1930-1949 | Petróleo | No casa con producción ni consumo (territorio u otra causa) | - | importación 11 de 20; exportación 2 de 20 | importación: Mitchell, International Historical Statistics (59 %); exportación: BGS, World Mineral Statistics (95 %) |
-| 1930-1949 | Gas | No se distingue: el comercio pesa poco frente al uso | 0,91 | Mitchell no trae comercio de gas | - |
+| 1900-1929 | Petróleo | Consumo con comercio (producción más importación menos exportación) | 0,93 | importación 29 de 30; exportación 0 de 30 | importación: Mitchell, International Historical Statistics (90 %); exportación: BGS, World Mineral Statistics (91 %) |
+| 1930-1949 | Carbón | No se distingue: el comercio pesa poco frente al uso | 0,96 | importación 16 de 20; exportación 0 de 20 | importación: BGS, World Mineral Statistics (45 %); exportación: BGS, World Mineral Statistics (100 %) |
+| 1930-1949 | Petróleo | No casa con producción ni consumo (territorio u otra causa) | - | importación 11 de 20; exportación 2 de 20 | importación: Mitchell, International Historical Statistics (59 %); exportación: BGS, World Mineral Statistics (94 %) |
 
 Cada fila dice qué lectura de nuestra energía reproduce mejor la serie del GCP en ese tramo. «Razón GCP/lectura» es la razón mediana entre el GCP y esa lectura con los factores de CHE (uno significa que coincide; los factores del GCP pueden diferir unos puntos de los nuestros). «Mitchell trae» cuenta los años con energía propia en los que la captura de Mitchell que usa CHE imprime importación o exportación de este país y combustible. «Comercio de CHE» es la fuente que más energía pone en nuestra importación y nuestra exportación de ese tramo, con su peso.
 
@@ -747,30 +735,30 @@ Cada fila dice qué lectura de nuestra energía reproduce mejor la serie del GCP
 
 | Periodo | Combustible | CHE (Mt) | GCP (Mt) | CHE − GCP (Mt) | Diferencia (%) | Comercio que el GCP no tiene (Mt) | Búnkeres y existencias (Mt) | Factores y otras (Mt) | Años sin energía, empalme y reparto (Mt) |
 |---|---|---|---|---|---|---|---|---|---|
-| 1800-1849 | Carbón | 3,11 | 2,25 | +0,868 | +38,7 | 0 | 0 | +0,868 | 0 |
-| 1800-1849 | Total | 3,11 | 2,25 | +0,868 | +38,7 | 0 | 0 | +0,868 | 0 |
-| 1850-1899 | Carbón | 192,5 | 207,8 | −15,3 | −7,4 | 0 | 0 | −15,3 | 0 |
-| 1850-1899 | Petróleo | 2,70 | 2,72 | −0,022 | −0,8 | 0 | 0 | −0,023 | +0,001 |
-| 1850-1899 | Total | 195,2 | 210,5 | −15,4 | −7,3 | 0 | 0 | −15,4 | +0,001 |
-| 1900-1929 | Carbón | 445,2 | 464,4 | −19,2 | −4,1 | 0 | +1,15 | −20,4 | 0 |
-| 1900-1929 | Petróleo | 10,9 | 10,7 | +0,145 | +1,4 | +0,066 | −1,46 | +1,54 | 0 |
-| 1900-1929 | Gas | 1,76 | 0,982 | +0,783 | +79,7 | 0 | 0 | +0,783 | 0 |
-| 1900-1929 | Total | 457,9 | 476,2 | −18,3 | −3,8 | +0,066 | −0,313 | −18,1 | 0 |
-| 1930-1949 | Carbón | 387,8 | 385,5 | +2,37 | +0,6 | 0 | −7,02 | +19,4 | −10,00 |
-| 1930-1949 | Petróleo | 33,0 | 35,1 | −2,12 | −6,0 | 0 | −33,0 | +45,5 | −14,6 |
-| 1930-1949 | Gas | 7,40 | 6,94 | +0,459 | +6,6 | 0 | 0 | +0,678 | −0,219 |
-| 1930-1949 | Total | 428,2 | 427,5 | +0,708 | +0,2 | 0 | −40,0 | +65,6 | −24,9 |
+| 1800-1849 | Carbón | 3,11 | 2,25 | +0,868 | +38,7 | 0 | 0 | +0,845 | +0,023 |
+| 1800-1849 | Total | 3,11 | 2,25 | +0,868 | +38,7 | 0 | 0 | +0,845 | +0,023 |
+| 1850-1899 | Carbón | 192,5 | 207,8 | −15,3 | −7,4 | 0 | 0 | −14,8 | −0,561 |
+| 1850-1899 | Petróleo | 2,70 | 2,72 | −0,022 | −0,8 | +0,008 | −0,046 | +0,060 | −0,044 |
+| 1850-1899 | Total | 195,2 | 210,5 | −15,4 | −7,3 | +0,008 | −0,046 | −14,7 | −0,605 |
+| 1900-1929 | Carbón | 445,2 | 464,4 | −19,2 | −4,1 | 0 | +1,16 | −22,8 | +2,41 |
+| 1900-1929 | Petróleo | 10,9 | 10,7 | +0,145 | +1,4 | 0 | −1,69 | +1,79 | +0,044 |
+| 1900-1929 | Gas | 1,76 | 0,982 | +0,783 | +79,7 | 0 | 0 | 0 | +0,783 |
+| 1900-1929 | Total | 457,9 | 476,2 | −18,3 | −3,8 | 0 | −0,528 | −21,0 | +3,23 |
+| 1930-1949 | Carbón | 387,8 | 385,5 | +2,37 | +0,6 | 0 | −7,32 | +25,6 | −15,9 |
+| 1930-1949 | Petróleo | 33,0 | 35,1 | −2,12 | −6,0 | 0 | −31,7 | +37,6 | −7,95 |
+| 1930-1949 | Gas | 7,40 | 6,94 | +0,459 | +6,6 | 0 | 0 | 0 | +0,459 |
+| 1930-1949 | Total | 428,2 | 427,5 | +0,708 | +0,2 | 0 | −39,1 | +63,1 | −23,4 |
 
 Las cuatro últimas columnas suman la diferencia CHE − GCP. «Comercio que el GCP no tiene» es nuestra producción más importación menos exportación frente a lo que el GCP cuenta, según la clase de la tabla anterior; si la clase no se distingue, el comercio no se atribuye y va a «factores y otras». «Búnkeres y existencias» es nuestro consumo aparente menos esa suma, solo donde la base trae los tres flujos. «Factores y otras» es lo que queda en los años con energía: la diferencia de factores, de producción o de territorio, y el consumo que la base no desglosa en flujos. «Años sin energía, empalme y reparto» recoge los años en que CHE tiene CO₂ sin energía del país y los repartos y encadenados del empalme con el GCP.
 
 #### Qué explica cada diferencia grande
 
-- 1800-1849, carbón: CHE da 3,11 Mt y el GCP 2,25 Mt, un 38,7 % por encima. El GCP no casa con la producción ni con el consumo de carbón de España (la mejor lectura queda, de media, un 45 % lejos): la causa más probable es el territorio que cubre cada serie, no el comercio. Por partes: factores y otras causas +0,868 Mt.
-- 1900-1929, gas: CHE da 1,76 Mt y el GCP 0,982 Mt, un 79,7 % por encima. El GCP no casa con la producción ni con el consumo de gas de España (la mejor lectura queda, de media, un 364 % lejos): la causa más probable es el territorio que cubre cada serie, no el comercio. Por partes: factores y otras causas +0,783 Mt.
+- 1800-1849, carbón: CHE da 3,11 Mt y el GCP 2,25 Mt, un 38,7 % por encima. El GCP no casa con la producción ni con el consumo de carbón de España (la mejor lectura queda, de media, un 42 % lejos): la causa más probable es el territorio que cubre cada serie, no el comercio. Por partes: factores y otras causas +0,845 Mt.
+- 1900-1929, gas: CHE da 1,76 Mt y el GCP 0,982 Mt, un 79,7 % por encima. CHE no tiene energía propia de gas de España en todo este tramo: su CO₂ sale de un reparto o de un encadenado, y la sección anterior da el motivo año a año. Por partes: años sin energía, empalme y reparto +0,783 Mt.
 
 #### Saltos del GCP
 
-- Petróleo: entre 1949 y 1950 el GCP pasa de 6,79 Mt a 4,96 Mt (−27,0 %). Nuestra energía varía un −18,8 % entre esos dos años.
+- Petróleo: entre 1949 y 1950 el GCP pasa de 6,79 Mt a 4,96 Mt (−27,0 %). Nuestra energía varía un −20,0 % entre esos dos años.
 - En 1947 Mitchell deja de dar la exportación de petróleo de España y el GCP pasa de 1,62 Mt a 5,30 Mt (+227,1 %).
 
 Esto es una coincidencia en el tiempo, no una prueba: las guerras y los cambios de frontera también mueven la serie.
@@ -781,6 +769,7 @@ GCP: Andrew, R. M.; Peters, G. P. (2026): The Global Carbon Project's fossil CO2
 
 ## Bibliografía
 
+- Nadal, Jordi (dir.); Benaul, Josep M. (dir. adjunto); Sudrià, Carles (dir. adjunto) (2003). Atlas de la industrialización de España, 1750-2000 (CD-ROM). Fundación BBVA / Crítica (Barcelona).
 - Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
 - Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
 - Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
@@ -797,20 +786,20 @@ GCP: Andrew, R. M.; Peters, G. P. (2026): The Global Carbon Project's fossil CO2
 
 Comparamos nuestro consumo aparente de España, con las fronteras de hoy, con el consumo de energía que reconstruyen los historiadores del Energy History Project para el mismo país. La serie del proyecto es su consumo total en PJ por la cuota de cada combustible, tal como las publica. Razón = nuestra serie dividida por la del proyecto (1,00 = iguales).
 
-Carbón: 1850-1899: razón mediana 0,83 (no cuadra); 1900-1949: razón mediana 0,81 (no cuadra); 1950-2008: razón mediana 0,95 (difiere menos del 15 %).
+Carbón: 1850-1899: razón mediana 0,82 (no cuadra); 1900-1949: razón mediana 0,82 (no cuadra); 1950-2008: razón mediana 0,95 (difiere menos del 15 %).
 
-Petróleo: 1850-1899: razón mediana 1,27 (no cuadra); 1900-1949: razón mediana 1,09 (difiere menos del 15 %); 1950-2008: razón mediana 1,07 (difiere menos del 15 %).
+Petróleo: 1850-1899: razón mediana 1,19 (no cuadra); 1900-1949: razón mediana 1,08 (difiere menos del 15 %); 1950-2008: razón mediana 1,07 (difiere menos del 15 %).
 
 Gas: 1950-2008: razón mediana 1,02 (cuadra).
 
 | Combustible | Periodo | Años comparados | Razón mediana | Mínima | Máxima |
 |---|---|---|---|---|---|
-| Carbón | 1850-1899 | 50 | 0,83 | 0,55 | 1,24 |
-| Carbón | 1900-1949 | 46 | 0,81 | 0,70 | 0,87 |
+| Carbón | 1850-1899 | 50 | 0,82 | 0,69 | 1,17 |
+| Carbón | 1900-1949 | 46 | 0,82 | 0,69 | 0,88 |
 | Carbón | 1950-2008 | 59 | 0,95 | 0,79 | 1,14 |
 | Gas | 1950-2008 | 36 | 1,02 | 0,83 | 1,12 |
-| Petróleo | 1850-1899 | 21 | 1,27 | 0,51 | 1,47 |
-| Petróleo | 1900-1949 | 45 | 1,09 | 0,28 | 3,08 |
+| Petróleo | 1850-1899 | 30 | 1,19 | 0,05 | 1,50 |
+| Petróleo | 1900-1949 | 45 | 1,08 | 0,29 | 3,12 |
 | Petróleo | 1950-2008 | 59 | 1,07 | 0,78 | 1,15 |
 
 Causa probable de las diferencias: sin explicar con los datos de la base.
@@ -823,32 +812,32 @@ Fuente del proyecto: Elaborated by Mar Rubio for Kander, Astrid; Gales, Ben; Rub
 
 Razón entre nuestro consumo aparente y el del proyecto (Elaborated by Mar Rubio for Kander, Astrid; Gales, Ben; Rubio, Mar; Paolo Malanima, "North versus South: Energy transition and energy intensity in Europe over 200 years", European Review of Economic History 11/2, (2007)), por periodo; las cifras del proyecto no se publican aquí, solo se enseñan en gráfica.
 
-- Carbón, 1850-1899: razón mediana 0,83 (de 0,55 a 1,24; 50 años), no cuadra. La razón varía mucho de un año a otro (la mitad de los años entre 0,76 y 0,87): las cantidades difieren. Medido con los datos del proyecto y las obras de sus autores: con los factores que publica el autor del proyecto para España (Rubio) y nuestras toneladas no se llega a su cifra: haría falta mucha más producción o el doble de importación. La hoja del proyecto parece hecha con un factor más alto que el publicado; Rubio usó las toneladas de Carreras y del Atlas de la industrialización (ver la comparación con el Atlas). Con las toneladas del Atlas de la industrialización, que usó el autor del proyecto, nuestras toneladas de carbón cuadran (producción 1,02 y consumo aparente 0,95 de mediana en 1850-1899): la distancia con el proyecto es de factor, no de toneladas. Nuestra serie en ese periodo sale de Mitchell, International Historical Statistics.
-- Carbón, 1900-1949: razón mediana 0,81 (de 0,70 a 0,87; 46 años), no cuadra. La razón es estable (la mitad de los años entre 0,76 y 0,83): apunta a otra conversión a energía (poder calorífico) o a otra definición del consumo, más que a otras cantidades. Medido con los datos del proyecto y las obras de sus autores: con los factores que publica el autor del proyecto para España (Rubio) y nuestras toneladas no se llega a su cifra: haría falta mucha más producción o el doble de importación. La hoja del proyecto parece hecha con un factor más alto que el publicado; Rubio usó las toneladas de Carreras y del Atlas de la industrialización (ver la comparación con el Atlas). Con las toneladas del Atlas de la industrialización, que usó el autor del proyecto, nuestras toneladas de carbón cuadran (producción 1,00 y consumo aparente 0,96 de mediana en 1900-1949): la distancia con el proyecto es de factor, no de toneladas. Nuestra serie en ese periodo sale de BGS, World Mineral Statistics y Mitchell, International Historical Statistics.
+- Carbón, 1850-1899: razón mediana 0,82 (de 0,69 a 1,17; 50 años), no cuadra. La razón varía mucho de un año a otro (la mitad de los años entre 0,78 y 0,89): las cantidades difieren. Medido con los datos del proyecto y las obras de sus autores: con los factores que publica el autor del proyecto para España (Rubio) y nuestras toneladas no se llega a su cifra: haría falta mucha más producción o el doble de importación. La hoja del proyecto parece hecha con un factor más alto que el publicado; Rubio usó las toneladas de Carreras y del Atlas de la industrialización (ver la comparación con el Atlas). Con las toneladas del Atlas de la industrialización, que usó el autor del proyecto, nuestras toneladas de carbón cuadran (producción 0,99 y consumo aparente 0,95 de mediana en 1850-1899): la distancia con el proyecto es de factor, no de toneladas. Nuestra serie en ese periodo sale de Nadal (dir.), Atlas de la industrialización de España, 1750-2000 y Mitchell, International Historical Statistics.
+- Carbón, 1900-1949: razón mediana 0,82 (de 0,69 a 0,88; 46 años), no cuadra. La razón pasa de 0,73 antes de 1918 a 0,82 después, el año en que nuestra serie de importación cambia de BGS, World Mineral Statistics a Mitchell, International Historical Statistics. Medido con los datos del proyecto y las obras de sus autores: con los factores que publica el autor del proyecto para España (Rubio) y nuestras toneladas no se llega a su cifra: haría falta mucha más producción o el doble de importación. La hoja del proyecto parece hecha con un factor más alto que el publicado; Rubio usó las toneladas de Carreras y del Atlas de la industrialización (ver la comparación con el Atlas). Nuestra serie en ese periodo sale de Nadal (dir.), Atlas de la industrialización de España, 1750-2000 y Mitchell, International Historical Statistics.
 - Carbón, 1950-2008: razón mediana 0,95 (de 0,79 a 1,14; 59 años), difiere menos del 15 %. La razón varía mucho de un año a otro (la mitad de los años entre 0,86 y 1,02): las cantidades difieren. Medido con los datos del proyecto y las obras de sus autores: con los factores que publica el autor del proyecto para España (Rubio) y nuestras toneladas no se llega a su cifra: haría falta mucha más producción o el doble de importación. La hoja del proyecto parece hecha con un factor más alto que el publicado; Rubio usó las toneladas de Carreras y del Atlas de la industrialización (ver la comparación con el Atlas). Nuestra serie en ese periodo sale de ONU, Estadísticas de energía (desde 1950).
-- Petróleo, 1850-1899: razón mediana 1,27 (de 0,51 a 1,47; 21 años), no cuadra. El combustible pesa poco en nuestro consumo fósil de esos años (1,8 %): una diferencia pequeña da razones lejos de uno. La razón varía mucho de un año a otro (la mitad de los años entre 1,15 y 1,32): las cantidades difieren. Nuestra serie en ese periodo sale de Mitchell, International Historical Statistics.
-- Petróleo, 1900-1949: razón mediana 1,09 (de 0,28 a 3,08; 45 años), difiere menos del 15 %. La razón pasa de 1,90 antes de 1925 a 1,00 después, el año en que nuestra serie de exportación cambia de Imperial Institute, Statistical Summary (lectura anterior) a BGS, World Mineral Statistics. Nuestra serie en ese periodo sale de Mitchell, International Historical Statistics y BGS, World Mineral Statistics.
+- Petróleo, 1850-1899: razón mediana 1,19 (de 0,05 a 1,50; 30 años), no cuadra. El combustible pesa poco en nuestro consumo fósil de esos años (1,8 %): una diferencia pequeña da razones lejos de uno. La razón varía mucho de un año a otro (la mitad de los años entre 0,12 y 1,33): las cantidades difieren. Nuestra serie en ese periodo sale de Mitchell, International Historical Statistics.
+- Petróleo, 1900-1949: razón mediana 1,08 (de 0,29 a 3,12; 45 años), difiere menos del 15 %. La razón pasa de 1,92 antes de 1925 a 1,02 después, el año en que nuestra serie de exportación cambia de Imperial Institute, Statistical Summary (lectura anterior) a BGS, World Mineral Statistics. Nuestra serie en ese periodo sale de Mitchell, International Historical Statistics y BGS, World Mineral Statistics.
 - Petróleo, 1950-2008: razón mediana 1,07 (de 0,78 a 1,15; 59 años), difiere menos del 15 %. La razón varía mucho de un año a otro (la mitad de los años entre 0,99 y 1,10): las cantidades difieren. Medido con los datos del proyecto y las obras de sus autores: desde mediados de siglo el proyecto excluye los usos no energéticos del petróleo y del gas, y desde los años sesenta empalma con la Agencia Internacional de la Energía; nuestro consumo aparente los incluye: es una diferencia de definición. Nuestra serie en ese periodo sale de ONU, Estadísticas de energía (desde 1950) y BGS, World Mineral Statistics.
 
 ## Comparación con el Atlas de la industrialización de España (Nadal, dir., 2003)
 
 Las tablas de energía del Atlas de la industrialización de España, 1750-2000 (Nadal, dir., 2003; cuadros del CD) están extraídas en casa (extracción v3, huella f4c90ab0) y todavía no entran en la serie: lo harán en la v2.3. Aquí se compara nuestra serie con la del Atlas, en toneladas (o en toneladas equivalentes de carbón cuando el Atlas da solo esa unidad). Razón = nuestra serie dividida por la del Atlas (uno = iguales). Los derechos de las cifras del Atlas están sin resolver, así que no se publican: solo la razón por periodo.
 
-- Producción de carbón, 1830-1849: razón mediana 1,02 (de 0,83 a 1,79; 20 años), cuadra. Cuadro II.2.1.2 del Atlas (Fuente: Coll, S. y C. Sudrià, El carbón en España, 1770-1961. Una historia económica, Turner, Madrid, 1987). En ese cuadro las cifras de 1826-1860 se repiten por lustros: probablemente son medias quinquenales, todavía sin confirmar.
-- Producción de carbón, 1850-1899: razón mediana 1,02 (de 0,47 a 1,56; 50 años), cuadra. Cuadro II.2.1.2 del Atlas (Fuente: Coll, S. y C. Sudrià, El carbón en España, 1770-1961. Una historia económica, Turner, Madrid, 1987). En ese cuadro las cifras de 1826-1860 se repiten por lustros: probablemente son medias quinquenales, todavía sin confirmar.
-- Producción de carbón, 1900-1949: razón mediana 1,00 (de 0,90 a 1,08; 50 años), cuadra. Cuadro II.2.1.2, III.2.1.11 del Atlas (Fuente: Coll, S. y C. Sudrià, El carbón en España, 1770-1961. Una historia económica, Turner, Madrid, 1987).
+- Producción de carbón, 1826-1849: razón mediana 0,85 (de 0,84 a 0,86; 24 años), no cuadra. Cuadro II.2.1.2 del Atlas (Fuente: Coll, S. y C. Sudrià, El carbón en España, 1770-1961. Una historia económica, Turner, Madrid, 1987). Nuestra serie en ese periodo sale de Mitchell, International Historical Statistics y Nadal (dir.), Atlas de la industrialización de España, 1750-2000; el Atlas, de la estadística que cita su cuadro. En ese cuadro las cifras de 1826-1860 se repiten por lustros: probablemente son medias quinquenales, todavía sin confirmar.
+- Producción de carbón, 1850-1899: razón mediana 0,99 (de 0,85 a 1,28; 50 años), cuadra. Cuadro II.2.1.2 del Atlas (Fuente: Coll, S. y C. Sudrià, El carbón en España, 1770-1961. Una historia económica, Turner, Madrid, 1987). En ese cuadro las cifras de 1826-1860 se repiten por lustros: probablemente son medias quinquenales, todavía sin confirmar.
+- Producción de carbón, 1900-1949: razón mediana 0,85 (de 0,82 a 1,01; 50 años), no cuadra. Cuadro II.2.1.2, III.2.1.11 del Atlas (Fuente: Coll, S. y C. Sudrià, El carbón en España, 1770-1961. Una historia económica, Turner, Madrid, 1987). Nuestra serie en ese periodo sale de Nadal (dir.), Atlas de la industrialización de España, 1750-2000 y Mitchell, International Historical Statistics; el Atlas, de la estadística que cita su cuadro.
 - Producción de carbón, 1950-1975: razón mediana 1,00 (de 0,99 a 1,01; 26 años), cuadra. Cuadro III.2.1.11 del Atlas (Fuente: INE, Anuario estadístico de España, Madrid).
-- Importación de carbón, 1830-1849: razón mediana 0,89 (de 0,53 a 1,81; 20 años), difiere menos del 15 %. Cuadro II.2.1.10 del Atlas (Fuente: Coll, S. y C. Sudrià, El carbón en España, 1770-1961. Una historia económica, Turner, Madrid, 1987). Nuestra serie en ese periodo sale de Mitchell, International Historical Statistics; el Atlas, de la estadística que cita su cuadro. El cuadro no imprime la unidad de estas columnas: la extracción la deduce (miles de toneladas) porque su columna de carbón nacional coincide con la producción de otro cuadro, y lo marca con un aviso.
-- Importación de carbón, 1850-1899: razón mediana 0,89 (de 0,69 a 1,32; 50 años), difiere menos del 15 %. Cuadro II.2.1.10 del Atlas (Fuente: Coll, S. y C. Sudrià, El carbón en España, 1770-1961. Una historia económica, Turner, Madrid, 1987). Nuestra serie en ese periodo sale de Mitchell, International Historical Statistics; el Atlas, de la estadística que cita su cuadro. El cuadro no imprime la unidad de estas columnas: la extracción la deduce (miles de toneladas) porque su columna de carbón nacional coincide con la producción de otro cuadro, y lo marca con un aviso.
-- Importación de carbón, 1900-1935: razón mediana 0,89 (de 0,63 a 1,49; 36 años), difiere menos del 15 %. Cuadro II.2.1.10 del Atlas (Fuente: Coll, S. y C. Sudrià, El carbón en España, 1770-1961. Una historia económica, Turner, Madrid, 1987). Nuestra serie en ese periodo sale de Mitchell, International Historical Statistics y BGS, World Mineral Statistics; el Atlas, de la estadística que cita su cuadro. El cuadro no imprime la unidad de estas columnas: la extracción la deduce (miles de toneladas) porque su columna de carbón nacional coincide con la producción de otro cuadro, y lo marca con un aviso.
-- Consumo aparente de carbón, 1830-1849: razón mediana 0,94 (de 0,64 a 1,69; 20 años), difiere menos del 15 %. Cuadro II.2.1.10 del Atlas (Fuente: Coll, S. y C. Sudrià, El carbón en España, 1770-1961. Una historia económica, Turner, Madrid, 1987). Nuestra serie en ese periodo sale de Mitchell, International Historical Statistics; el Atlas, de la estadística que cita su cuadro. El cuadro no imprime la unidad de estas columnas: la extracción la deduce (miles de toneladas) porque su columna de carbón nacional coincide con la producción de otro cuadro, y lo marca con un aviso.
-- Consumo aparente de carbón, 1850-1899: razón mediana 0,95 (de 0,62 a 1,31; 50 años), cuadra. Cuadro II.2.1.10 del Atlas (Fuente: Coll, S. y C. Sudrià, El carbón en España, 1770-1961. Una historia económica, Turner, Madrid, 1987). El cuadro no imprime la unidad de estas columnas: la extracción la deduce (miles de toneladas) porque su columna de carbón nacional coincide con la producción de otro cuadro, y lo marca con un aviso.
-- Consumo aparente de carbón, 1900-1935: razón mediana 0,96 (de 0,83 a 1,05; 36 años), cuadra. Cuadro II.2.1.10 del Atlas (Fuente: Coll, S. y C. Sudrià, El carbón en España, 1770-1961. Una historia económica, Turner, Madrid, 1987). El cuadro no imprime la unidad de estas columnas: la extracción la deduce (miles de toneladas) porque su columna de carbón nacional coincide con la producción de otro cuadro, y lo marca con un aviso.
-- Consumo de petróleo, 1870-1899: razón mediana 1,22 (de 0,04 a 1,40; 30 años), no cuadra. Cuadro II.2.3.1 del Atlas (Fuentes: Dirección General de Aduanas, Estadística general del comercio exterior de España (años 1856-1926), Madrid, y Estadística del comercio exterior de España (años 1927-1934), Madrid, y elaboración propia). Nuestra serie en ese periodo sale de Mitchell, International Historical Statistics; el Atlas, de la estadística que cita su cuadro. El Atlas da el petróleo para usos energéticos; nuestra serie es producción más importación menos exportación de todo el petróleo, también el de usos no energéticos.
-- Consumo de petróleo, 1900-1935: razón mediana 1,32 (de 1,04 a 16,13; 36 años), no cuadra. Cuadro II.2.3.1 del Atlas (Fuentes: Dirección General de Aduanas, Estadística general del comercio exterior de España (años 1856-1926), Madrid, y Estadística del comercio exterior de España (años 1927-1934), Madrid, y elaboración propia). Nuestra serie en ese periodo sale de Mitchell, International Historical Statistics y BGS, World Mineral Statistics; el Atlas, de la estadística que cita su cuadro. El Atlas da el petróleo para usos energéticos; nuestra serie es producción más importación menos exportación de todo el petróleo, también el de usos no energéticos.
-- Consumo de carbón (en toneladas equivalentes de carbón), 1940-1949: razón mediana 0,83 (de 0,81 a 0,87; 10 años), no cuadra. Cuadro III.2.1.1 del Atlas (Fuente: Sudrià C., «Energy as a Limiting Factor to Growth», en Martín Aceña & Simpson, eds., The Economic Development of Spain since 1870, Edward Elgar, Aldershot, 1995). Nuestra serie en ese periodo sale de BGS, World Mineral Statistics; el Atlas, de la estadística que cita su cuadro. En toneladas equivalentes de carbón la razón depende además de cómo valora cada serie la tonelada: nosotros con el poder calorífico neto de nuestras fuentes, el Atlas con la equivalencia que usa su autor.
+- Importación de carbón, 1830-1849: razón mediana 0,89 (de 0,53 a 1,81; 20 años), difiere menos del 15 %. Cuadro II.2.1.10 del Atlas (Fuente: Coll, S. y C. Sudrià, El carbón en España, 1770-1961. Una historia económica, Turner, Madrid, 1987). Nuestra serie en ese periodo sale de Mitchell, International Historical Statistics y Nadal (dir.), Atlas de la industrialización de España, 1750-2000; el Atlas, de la estadística que cita su cuadro. El cuadro no imprime la unidad de estas columnas: la extracción la deduce (miles de toneladas) porque su columna de carbón nacional coincide con la producción de otro cuadro, y lo marca con un aviso.
+- Importación de carbón, 1850-1899: razón mediana 0,89 (de 0,69 a 1,32; 50 años), difiere menos del 15 %. Cuadro II.2.1.10 del Atlas (Fuente: Coll, S. y C. Sudrià, El carbón en España, 1770-1961. Una historia económica, Turner, Madrid, 1987). Nuestra serie en ese periodo sale de Nadal (dir.), Atlas de la industrialización de España, 1750-2000 y Mitchell, International Historical Statistics; el Atlas, de la estadística que cita su cuadro. El cuadro no imprime la unidad de estas columnas: la extracción la deduce (miles de toneladas) porque su columna de carbón nacional coincide con la producción de otro cuadro, y lo marca con un aviso.
+- Importación de carbón, 1900-1935: razón mediana 0,89 (de 0,63 a 1,49; 36 años), difiere menos del 15 %. Cuadro II.2.1.10 del Atlas (Fuente: Coll, S. y C. Sudrià, El carbón en España, 1770-1961. Una historia económica, Turner, Madrid, 1987). Nuestra serie en ese periodo sale de Nadal (dir.), Atlas de la industrialización de España, 1750-2000 y Mitchell, International Historical Statistics; el Atlas, de la estadística que cita su cuadro. El cuadro no imprime la unidad de estas columnas: la extracción la deduce (miles de toneladas) porque su columna de carbón nacional coincide con la producción de otro cuadro, y lo marca con un aviso.
+- Consumo aparente de carbón, 1830-1849: razón mediana 0,87 (de 0,64 a 1,19; 20 años), difiere menos del 15 %. Cuadro II.2.1.10 del Atlas (Fuente: Coll, S. y C. Sudrià, El carbón en España, 1770-1961. Una historia económica, Turner, Madrid, 1987). Nuestra serie en ese periodo sale de Mitchell, International Historical Statistics y Nadal (dir.), Atlas de la industrialización de España, 1750-2000; el Atlas, de la estadística que cita su cuadro. El cuadro no imprime la unidad de estas columnas: la extracción la deduce (miles de toneladas) porque su columna de carbón nacional coincide con la producción de otro cuadro, y lo marca con un aviso.
+- Consumo aparente de carbón, 1850-1899: razón mediana 0,95 (de 0,75 a 1,20; 50 años), cuadra. Cuadro II.2.1.10 del Atlas (Fuente: Coll, S. y C. Sudrià, El carbón en España, 1770-1961. Una historia económica, Turner, Madrid, 1987). El cuadro no imprime la unidad de estas columnas: la extracción la deduce (miles de toneladas) porque su columna de carbón nacional coincide con la producción de otro cuadro, y lo marca con un aviso.
+- Consumo aparente de carbón, 1900-1935: razón mediana 0,84 (de 0,73 a 0,94; 36 años), no cuadra. Cuadro II.2.1.10 del Atlas (Fuente: Coll, S. y C. Sudrià, El carbón en España, 1770-1961. Una historia económica, Turner, Madrid, 1987). Nuestra serie en ese periodo sale de Nadal (dir.), Atlas de la industrialización de España, 1750-2000 y Mitchell, International Historical Statistics; el Atlas, de la estadística que cita su cuadro. El cuadro no imprime la unidad de estas columnas: la extracción la deduce (miles de toneladas) porque su columna de carbón nacional coincide con la producción de otro cuadro, y lo marca con un aviso.
+- Consumo de petróleo, 1870-1899: razón mediana 1,25 (de 0,06 a 1,42; 30 años), no cuadra. Cuadro II.2.3.1 del Atlas (Fuentes: Dirección General de Aduanas, Estadística general del comercio exterior de España (años 1856-1926), Madrid, y Estadística del comercio exterior de España (años 1927-1934), Madrid, y elaboración propia). Nuestra serie en ese periodo sale de Mitchell, International Historical Statistics; el Atlas, de la estadística que cita su cuadro. El Atlas da el petróleo para usos energéticos; nuestra serie es producción más importación menos exportación de todo el petróleo, también el de usos no energéticos.
+- Consumo de petróleo, 1900-1935: razón mediana 1,25 (de 1,06 a 16,33; 36 años), no cuadra. Cuadro II.2.3.1 del Atlas (Fuentes: Dirección General de Aduanas, Estadística general del comercio exterior de España (años 1856-1926), Madrid, y Estadística del comercio exterior de España (años 1927-1934), Madrid, y elaboración propia). Nuestra serie en ese periodo sale de Mitchell, International Historical Statistics y BGS, World Mineral Statistics; el Atlas, de la estadística que cita su cuadro. El Atlas da el petróleo para usos energéticos; nuestra serie es producción más importación menos exportación de todo el petróleo, también el de usos no energéticos.
+- Consumo de carbón (en toneladas equivalentes de carbón), 1940-1949: razón mediana 0,84 (de 0,83 a 0,88; 10 años), no cuadra. Cuadro III.2.1.1 del Atlas (Fuente: Sudrià C., «Energy as a Limiting Factor to Growth», en Martín Aceña & Simpson, eds., The Economic Development of Spain since 1870, Edward Elgar, Aldershot, 1995). Nuestra serie en ese periodo sale de Nadal (dir.), Atlas de la industrialización de España, 1750-2000 y BGS, World Mineral Statistics; el Atlas, de la estadística que cita su cuadro. En toneladas equivalentes de carbón la razón depende además de cómo valora cada serie la tonelada: nosotros con el poder calorífico neto de nuestras fuentes, el Atlas con la equivalencia que usa su autor.
 - Consumo de carbón (en toneladas equivalentes de carbón), 1950-1975: razón mediana 0,86 (de 0,79 a 0,94; 26 años), difiere menos del 15 %. Cuadro III.2.1.1 del Atlas (Fuente: Sudrià C., «Energy as a Limiting Factor to Growth», en Martín Aceña & Simpson, eds., The Economic Development of Spain since 1870, Edward Elgar, Aldershot, 1995). Nuestra serie en ese periodo sale de ONU, Estadísticas de energía (desde 1950); el Atlas, de la estadística que cita su cuadro. En toneladas equivalentes de carbón la razón depende además de cómo valora cada serie la tonelada: nosotros con el poder calorífico neto de nuestras fuentes, el Atlas con la equivalencia que usa su autor.
-- Consumo de petróleo (en toneladas equivalentes de carbón), 1940-1949: razón mediana 0,58 (de 0,28 a 1,35; 10 años), no cuadra. Cuadro III.2.1.1 del Atlas (Fuente: Sudrià C., «Energy as a Limiting Factor to Growth», en Martín Aceña & Simpson, eds., The Economic Development of Spain since 1870, Edward Elgar, Aldershot, 1995). Nuestra serie en ese periodo sale de Mitchell, International Historical Statistics y BGS, World Mineral Statistics; el Atlas, de la estadística que cita su cuadro. En toneladas equivalentes de carbón la razón depende además de cómo valora cada serie la tonelada: nosotros con el poder calorífico neto de nuestras fuentes, el Atlas con la equivalencia que usa su autor.
+- Consumo de petróleo (en toneladas equivalentes de carbón), 1940-1949: razón mediana 0,51 (de 0,29 a 1,37; 10 años), no cuadra. Cuadro III.2.1.1 del Atlas (Fuente: Sudrià C., «Energy as a Limiting Factor to Growth», en Martín Aceña & Simpson, eds., The Economic Development of Spain since 1870, Edward Elgar, Aldershot, 1995). Nuestra serie en ese periodo sale de Mitchell, International Historical Statistics y BGS, World Mineral Statistics; el Atlas, de la estadística que cita su cuadro. En toneladas equivalentes de carbón la razón depende además de cómo valora cada serie la tonelada: nosotros con el poder calorífico neto de nuestras fuentes, el Atlas con la equivalencia que usa su autor.
 - Consumo de petróleo (en toneladas equivalentes de carbón), 1950-1975: razón mediana 0,99 (de 0,77 a 1,13; 26 años), cuadra. Cuadro III.2.1.1 del Atlas (Fuente: Sudrià C., «Energy as a Limiting Factor to Growth», en Martín Aceña & Simpson, eds., The Economic Development of Spain since 1870, Edward Elgar, Aldershot, 1995).
 - Consumo de gas natural (en toneladas equivalentes de carbón), 1963-1975: razón mediana 0,95 (de 0,64 a 1,20; 13 años), cuadra. Cuadro III.2.1.1 del Atlas (Fuente: Sudrià C., «Energy as a Limiting Factor to Growth», en Martín Aceña & Simpson, eds., The Economic Development of Spain since 1870, Edward Elgar, Aldershot, 1995).
 

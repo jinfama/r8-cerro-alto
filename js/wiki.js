@@ -346,7 +346,7 @@ export async function pintarWiki(caja, tid, op = {}) {
   if (!t) { raiz.innerHTML = '<div class="w-pend">Territorio desconocido.</div>'; return { redibujar() {}, abrir() {}, listo: Promise.resolve() }; }
   const enl = op.enlaceTerr || ((id) => `pais.html?id=${encodeURIComponent(id)}#f-wiki`);
   const proto = (k) => I.territorios.filter((x) => x[k]);
-  const nombres = (k) => lista(proto(k).map((x) => `<a href="${enl(x.id)}" data-wiki-terr="${esc(x.id)}">${esc(x.nombre.replace(/ \(.*\)$/, ''))}</a>`));
+  const nombres = (k) => lista(proto(k).slice(0, 5).map((x) => `<a href="${enl(x.id)}" data-wiki-terr="${esc(x.id)}">${esc(x.nombre.replace(/ \(.*\)$/, ''))}</a>`));
   const mientras = (k) => (t.bases.includes(k === 'fos' ? 'fosiles' : 'minerales') && op.mientras?.[k] ? ` ${op.mientras[k](t)}` : '');
   const claves = op.claves || {};
   const abiertas = { agr: 1, fos: 2, ...(op.abiertas || {}) };
@@ -377,17 +377,17 @@ export async function pintarWiki(caja, tid, op = {}) {
     }
     if (k === 'fos') {
       if (!t.ficha_fos) {
-        d.innerHTML = `<div class="w-pend"><b>Ficha de fósiles: pendiente.</b> La unidad de combustibles fósiles prepara una ficha escrita por país con fuentes por tramo, fronteras, empalmes y relleno de huecos. Hoy hay prototipos de ${proto('ficha_fos').length} países: ${nombres('ficha_fos')}.${mientras('fos')}</div>`;
+        d.innerHTML = `<div class="w-pend"><b>Ficha de fósiles: pendiente.</b> La unidad de combustibles fósiles prepara una ficha escrita por país con fuentes por tramo, fronteras, empalmes y relleno de huecos. Hoy hay prototipos de ${proto('ficha_fos').length} países, entre ellos ${nombres('ficha_fos')}.${mientras('fos')}</div>`;
         return null;
       }
       d.innerHTML = '<p class="nota">Cargando…</p>';
       const txt = await leerTexto(`data/fichas/fosiles/${tid}.es.md`);
       if (!txt) { d.innerHTML = '<div class="w-pend">No se pudo leer la ficha.</div>'; return null; }
-      montarFicha(d, txt, { abiertas: abiertas.fos, aviso: `<p class="w-aviso proto"><b>Prototipo de la unidad de fósiles</b> (ficha «wiki» de la base de fósiles, verificada contra su contrato, sobre la serie sellada v2.1.0). No es todavía la ficha oficial de la base: el formato puede cambiar.</p>` });
+      montarFicha(d, txt, { abiertas: abiertas.fos, aviso: `<p class="w-aviso proto"><b>Ficha de energía fósil</b> · ${esc(I.entradas.fos_wiki_contrato.version)}. Cifras de energía verificadas contra el contrato de la base. La reconstrucción de emisiones, cuando se menciona, tiene una versión independiente.</p>` });
       return null;
     }
     if (!t.ficha_min) {
-      d.innerHTML = `<div class="w-pend"><b>Ficha de minerales: pendiente.</b> La ficha oficial por territorio la prepara la base de minerales. Hoy el visor tiene un prototipo, hecho con la procedencia por celda de la base, para ${proto('ficha_min').length} territorios: ${nombres('ficha_min')}.${mientras('min')}</div>`;
+      d.innerHTML = `<div class="w-pend"><b>Ficha de minerales: pendiente.</b> La ficha oficial por territorio la prepara la base de minerales. Hoy el visor tiene un prototipo, hecho con la procedencia por celda de la base, para ${proto('ficha_min').length} territorios, entre ellos ${nombres('ficha_min')}.${mientras('min')}</div>`;
       return null;
     }
     d.innerHTML = '<p class="nota">Cargando…</p>';

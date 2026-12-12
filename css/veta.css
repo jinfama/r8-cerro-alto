@@ -59,6 +59,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .marca { display: flex; align-items: baseline; gap: 10px; text-decoration: none; }
 .marca b { font-family: var(--display); font-weight: 900; font-size: 25px; letter-spacing: .14em; }
 .marca span { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: #8b96a1; text-transform: uppercase; }
+@media (min-width:981px) and (max-width:1230px) {
+  .cab .marca span { display:none }
+  body .cab { gap:14px; padding-inline:18px }
+  body .cab nav a { padding-inline:8px }
+}
 .cab nav { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
 .cab nav a { text-decoration: none; font-size: 14px; padding: 7px 12px; color: #c4ccd4; border-bottom: 2px solid transparent; }
 .cab nav a:hover { color: #fff; }

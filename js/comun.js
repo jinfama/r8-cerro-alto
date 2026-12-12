@@ -24,7 +24,8 @@ export const ESTADO = {
 const cache = new Map();
 export function cargar(ruta) {
   if (!cache.has(ruta)) {
-    cache.set(ruta, fetch(ruta).then((r) => { if (!r.ok) throw new Error(`${r.status} ${ruta}`); return r.json(); }));
+    cache.set(ruta, fetch(ruta).then((r) => { if (!r.ok) throw new Error(`${r.status} ${ruta}`); return r.json(); })
+      .catch((e) => { cache.delete(ruta); throw e; }));
   }
   return cache.get(ruta);
 }
@@ -59,18 +60,44 @@ export function estado(s, a) {
   const i = a - s.a0;
   return i >= 0 && i < s.e.length ? s.e[i] : '.';
 }
-// avisos por año del consumo aparente (VETA-48), aparte del estado: los escribe build_veta.py en «a»
+// avisos por año, aparte del estado (VETA-48 y VETA-22): los escribe build_veta.py en «a» (un código por año) y, con el
+// texto de la base para esa cifra, en «nt» ({año: aviso}; errores conocidos de la base de fósiles)
 export const AVISO = {
   n: 'consumo aparente negativo: la exportación supera a la producción más la importación',
   x: 'consumo aparente negativo, marcado por la base: la exportación supera a la producción más la importación (reexportaciones o existencias)',
+  f: 'consumo aparente negativo, declarado por la base: producción más importación menos exportación, búnkeres y existencias da menos de cero; marcado «a revisión»',
+  r: 'marcada «a revisión» por la base: pendiente de revisar a mano, sin cambiar la cifra',
+  q: 'año provisional y cifra marcada «a revisión» por la base',
+  p: 'año provisional según la base',
+  0: 'cifra que es cero: resto de redondeo del cálculo (lo dice la base; en su versión siguiente pasa a cero exacto)',
 };
 export function aviso(s, a) {
-  if (!s || !s.a) return null;
-  const i = a - s.a0;
-  return i >= 0 && i < s.a.length && AVISO[s.a[i]] ? AVISO[s.a[i]] : null;
+  if (!s) return null;
+  const i = a - s.a0, t = [];
+  if (s.a && i >= 0 && i < s.a.length && AVISO[s.a[i]]) t.push(AVISO[s.a[i]]);
+  if (s.nt && s.nt[a]) t.push(s.nt[a]);
+  return t.length ? t.join(' · ') : null;
 }
 // el estado en palabras y, si lo hay, su aviso: para las ventanas emergentes
 export const estadoYAviso = (s, a) => [ESTADO[estado(s, a)]?.t, aviso(s, a)].filter(Boolean).join(' · ');
+// Los ficheros de salida identifican la versión y los paneles que permiten reproducir cada operación.
+// La ruta y las observaciones internas de los proveedores quedan fuera.
+export function origenDato(I, pid, flujo, territorio = '', pc = false) {
+  const p = I.prod.get(pid);
+  const agro = p?.base === 'agricultura';
+  const claves = pid.startsWith('irp:') ? ['irp_gmfd'] : p?.base === 'fosiles' ? ['fos_long']
+    : p?.base === 'minerales' ? [territorio === 'MUNDO' && !p.agregado_visor ? 'min_mundo' : 'min_long']
+    : agro ? (flujo === 'consumo' ? ['agr_cultivos','agr_comercio'] : [flujo === 'produccion' ? 'agr_cultivos' : 'agr_comercio']) : [];
+  if (pc) claves.push('poblacion');
+  const origen = claves.map((k) => I.entradas[k]);
+  return { proyecto: [...new Set(origen.map((e) => e.unidad))].join('|'), entrada: claves.join('|'),
+    version: origen.map((e) => e.version).join('|'), sha256: origen.map((e) => e.sha256).join('|') };
+}
+export function estadoDato(p, e) {
+  if (p?.agregado_visor && e === 'o') return 'suma del visor sin mayoría estimada';
+  if (p?.agregado_visor && e === 'e') return 'suma del visor con al menos la mitad estimada';
+  return ESTADO[e]?.t || e;
+}
 export function ultimoAnio(s) {
   if (!s) return null;
   for (let i = s.v.length - 1; i >= 0; i--) if (s.v[i] != null) return s.a0 + i;
@@ -129,16 +156,18 @@ export function etiquetaBase(b) {
 
 // ───────── cabecera y pie ─────────
 const PAGINAS = [
-  ['index.html', 'Portada'], ['series.html', 'Series'], ['pais.html', 'Países'], ['producto.html', 'Productos'],
+  ['index.html', 'Portada'], ['focos.html', 'Focos'], ['series.html', 'Series'], ['pais.html', 'Países'], ['producto.html', 'Productos'],
   ['analisis.html', 'Análisis'], ['metodo.html', 'Metodología'], ['acerca.html', 'Acerca de'],
 ];
 export function cabecera(activa, { flotante = false } = {}) {
   const h = document.createElement('header');
   h.className = 'cab' + (flotante ? ' flotante' : '');
   h.innerHTML = `<a class="marca" href="index.html"><b>VETA</b><span>atlas histórico de la extracción</span></a>
-    <nav>${PAGINAS.map(([u, t]) => `<a href="${u}" class="${u === activa ? 'activa' : ''}">${t}</a>`).join('')}</nav>
-    <span class="provisional" title="Cifras de trabajo de bases sin publicar: no citar">provisional · sin sello</span>`;
+    <nav aria-label="Atlas">${PAGINAS.map(([u, t]) => `<a href="${u}" class="${u === activa ? 'activa' : ''}" ${u === activa ? 'aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
+    <span class="provisional" title="Cifras de trabajo de bases sin publicar. No citar ni redistribuir.">Provisional</span>`;
   document.body.prepend(h);
+  const a = h.querySelector('.activa');
+  if (a) h.querySelector('nav').scrollLeft = Math.max(0, a.offsetLeft - h.clientWidth / 2);
 }
 export function pie(el) {
   (el || document.body).insertAdjacentHTML('beforeend', `<footer class="pie envoltura">

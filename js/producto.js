@@ -12,7 +12,7 @@
 // Todo eje de años rotula siempre el primer y el último año.
 import {
   cabecera, idx, producto, cargar, valor, estado, cantidad, pct, num, tip, esc, param, ponerParam, geoMundo,
-  centroidePrincipal, PUNTOS_EXTRA, HEX, ESTADO, FLUJO_NOMBRE, FLUJO_CORTO, escalaUnidad, ranking, slug, estadoYAviso,
+  centroidePrincipal, PUNTOS_EXTRA, HEX, ESTADO, FLUJO_NOMBRE, FLUJO_CORTO, escalaUnidad, ranking, slug, estadoYAviso, origenDato, estadoDato, aviso,
 } from './comun.js';
 import { iconoSVG, claveIcono, fichaSVG, pintarFicha } from './iconos.js';
 
@@ -2307,20 +2307,20 @@ async function estudio(P, M) {
   }
   function descargar(flujos) {
     const q = (s) => { const t = String(s ?? ''); return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
-    const L = ['producto_id,producto,detalle,base_fisica,unidad,flujo,territorio_id,territorio,tipo_territorio,anio,valor,estado,estado_texto'];
+    const L = ['producto_id,producto,detalle,base_fisica,unidad,flujo,territorio_id,territorio,tipo_territorio,anio,valor,estado,estado_texto,aviso,proyecto,entrada,version,sha256'];
     const pre = [P.id, P.nombre, P.detalle, P.base_fisica, P.unidad].map(q).join(',');
     for (const f of flujos) {
       const o = calc(f); if (!o) continue;
       for (let a = o.A0; a <= o.A1; a++) {
         const v = o.mundo(a); if (v == null) continue;
-        L.push([pre, f, 'MUNDO', 'Mundo', 'total', a, v, '', (o.etiq(a) === 'suma de los territorios' ? 'suma de los territorios (visor)' : o.etiq(a)) + (o.parc.has(a) ? '; total parcial según la base' : '')].map((x, i) => (i ? q(x) : x)).join(','));
+        L.push([pre, f, 'MUNDO', 'Mundo', 'total', a, v, '', (o.etiq(a) === 'suma de los territorios' ? 'suma de los territorios (visor)' : o.etiq(a)) + (o.parc.has(a) ? '; total parcial según la base' : ''), aviso(o.m,a), ...Object.values(origenDato(I,P.id,f,'MUNDO'))].map((x, i) => (i ? q(x) : x)).join(','));
       }
       for (const [id, s] of Object.entries(o.terr)) {
         const t = I.terr.get(id);
         for (let i = 0; i < s.v.length; i++) {
           if (s.v[i] == null) continue;
           const e = s.e ? s.e[i] : '';
-          L.push([pre, f, id, t?.nombre || id, t?.tipo || '', s.a0 + i, s.v[i], e, ESTADO[e]?.t || ''].map((x, j) => (j ? q(x) : x)).join(','));
+          L.push([pre, f, id, t?.nombre || id, t?.tipo || '', s.a0 + i, s.v[i], e, estadoDato(P,e), aviso(s,s.a0+i), ...Object.values(origenDato(I,P.id,f,id))].map((x, j) => (j ? q(x) : x)).join(','));
         }
       }
     }

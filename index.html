@@ -4,8 +4,8 @@
 <meta charset="utf-8">
   <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VETA · Atlas histórico de la extracción</title>
-<meta name="description" content="Las venas abiertas: lo que sale de la tierra de unos países y llega a otros, recurso a recurso, desde 1850.">
+<title>Las venas abiertas · VETA</title>
+<meta name="description" content="Un atlas interactivo de la extracción y el intercambio desigual de recursos. Explora las exportaciones e importaciones netas de cada territorio a lo largo del tiempo.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="css/veta.css">
 <link rel="stylesheet" href="css/portada.css">
@@ -15,105 +15,113 @@
 </script>
 </head>
 <body class="portada">
-<section class="hero" id="hero">
-  <div class="lienzo" id="lienzo">
-    <div id="venas" role="img" aria-label="Las venas abiertas: bajo el suelo, una raíz de sangre por cada exportador neto del recurso; sobre el suelo, una tubería por cada importador neto, que baja a alimentar su fábrica. Gira y acerca con el ratón; pasa por una vena para ver su cifra.">
-      <div id="rotulos" aria-hidden="true"></div>
-    </div>
-
-    <div class="hud hud-izq">
-      <p class="lema">Las venas abiertas</p>
-      <p class="sublema">Lo que sale de la tierra de unos países y llega, hecho prosperidad, a otros.</p>
-      <div class="recurso">
-        <div class="rec-grupo" id="rec-grupo"></div>
-        <h1 id="rec-nombre">&nbsp;</h1>
-        <div class="rec-detalle" id="rec-detalle"></div>
+<main>
+<section class="hero" id="hero" aria-label="Comercio mundial en tres dimensiones">
+  <div class="escena">
+    <article class="texto">
+      <p class="folio">Geografía del extractivismo</p>
+      <h1>Las venas<br><i>abiertas</i></h1>
+      <p class="pregunta">¿Quién alimenta a quién?</p>
+      <p class="lede">El cobre sale. Las escombreras se quedan. ¿Qué costes del extractivismo quedan fuera de la balanza comercial?</p>
+      <div class="selector">
+        <label for="recurso">Recurso</label>
+        <div class="elegir">
+          <span id="icono" aria-hidden="true"></span>
+          <select id="recurso" aria-label="Recurso"></select>
+          <svg width="16" height="9" viewBox="0 0 16 9" aria-hidden="true"><path d="M1 1l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+        <p id="rec-detalle"></p>
+        <p id="rec-nota"></p>
       </div>
-      <div class="anio mono" id="anio">&nbsp;</div>
-      <div class="cifras">
-        <div class="cf sale"><i></i><span><b>Sale</b> de <em id="sale-n"></em></span><b class="mono" id="sale-v">—</b></div>
-        <div class="cf llega"><i></i><span><b>Llega</b> a <em id="llega-n"></em></span><b class="mono" id="llega-v">—</b></div>
-        <div class="cf mundo"><i></i><span id="mundo-n"></span><b class="mono" id="mundo-v">—</b></div>
+      <button id="ayuda" class="enlace"><span aria-hidden="true">?</span> Cómo leer la escena</button>
+    </article>
+    <div class="lienzo">
+      <div id="venas" tabindex="0" role="group" aria-label="Escultura 3D de saldos comerciales. Arrastra para girar, usa la rueda para acercar, o las flechas y los botones de vista.">
+        <svg id="rotulos" aria-hidden="true"></svg>
       </div>
-      <p class="rec-nota" id="rec-nota"></p>
-      <p class="sombra">Ninguna cifra de estas bases mide lo que costó abrir cada vena.</p>
+      <div class="herramientas">
+        <div class="vista" aria-label="Vista de la escultura" role="group">
+          <button id="girar" title="Giro automático" aria-label="Giro automático" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 8C1 10 1 14 6 16s16 1 16-4c0-3-5-5-10-5m3-3-3 3 3 3M6 13l1 4-4 1"/></svg></button>
+          <button id="menos" aria-label="Alejar" title="Alejar">−</button>
+          <button id="mas" aria-label="Acercar" title="Acercar">+</button>
+          <button id="centrar" title="Restablecer vista" aria-label="Restablecer vista"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+        <span class="gestos">Arrastra para girar · Pulsa una vena</span>
+      </div>
+      <p id="fallo" role="status" hidden></p>
     </div>
-  </div>
-
-  <aside class="hud hud-der" id="lectura" aria-label="Lectura del año">
-    <div class="lista">
-      <h3 id="top-x-t">Raíces · lo que sale</h3>
-      <ol id="top-x"></ol>
-    </div>
-    <div class="lista">
-      <h3 id="top-m-t">Tuberías · lo que llega</h3>
-      <ol id="top-m"></ol>
-    </div>
-    <div class="escala" id="escala" role="group" aria-label="Escala del grosor">
-      <span>Grosor</span>
-      <span class="seg"><button data-e="fija" title="La misma escala en todos los años: se ve crecer el comercio">escala fija</button><button data-e="anual" title="El tronco siempre igual de grueso: se ve el reparto de cada año">reparto del año</button></span>
-    </div>
-
-    <div class="clave">
-      <h3>Explicación de los signos</h3>
-      <p class="metafora">La forma es una metáfora; los grosores son las cifras.</p>
-      <ul>
-        <li><i class="sw raiz"></i><span><b>Raíz</b>, bajo el suelo: un exportador neto (exportaciones − importaciones)</span></li>
-        <li><i class="sw rama"></i><span><b>Tubería</b>, sobre el suelo: un importador neto (baja a su fábrica)</span></li>
-        <li><i class="sw apagada"></i><span>Apagada: cifra estimada por la base</span></li>
-        <li><i class="sw trazos"></i><span>A trazos: la base solo trae una de las dos cifras (va la bruta)</span></li>
-      </ul>
-      <details>
-        <summary>Más sobre cómo se lee</summary>
-        <p>El área de la sección de cada vena es proporcional a su cifra, como un caudal que corre a velocidad fija; el
-          tronco suma las raíces por debajo del suelo y las tuberías por encima. Las gotas corren a la misma velocidad en
-          todas las venas: cuantas más, más volumen. Las exportaciones y las importaciones son del mismo producto y en
-          la misma unidad.</p>
-        <p>Cada sector del círculo del suelo es una región del mundo; los territorios pequeños de cada región van juntos
-          en una vena («resto»). Las venas no dicen quién vende a quién: la base no trae el comercio por pares de países.</p>
-        <p>Cada recurso empieza en el primer año con al menos dos exportadores y dos importadores con cifra, y se para en
-          el último año en que la base tiene cifras de casi todos los territorios.</p>
-        <p>El tronco, el corazón, el latido y el pulso de las raíces, sus raicillas y sus puntas, la boca de pozo, los codos
-          y las bridas de las tuberías, las fábricas y su humo (crecen con su tubería), los estratos de tierra, el suelo, la
-          longitud y la curva de cada vena y el sombreado son decorado.</p>
-      </details>
-    </div>
-  </aside>
-
-  <div class="hud hud-abajo">
-    <div class="recursos" id="recursos" role="group" aria-label="Recurso"></div>
-    <div class="linea-tiempo">
-      <button class="btn play" id="play" aria-label="Pausa">❚❚</button>
-      <svg id="linea" role="img" aria-label="Lo que sale y lo que llega cada año"></svg>
-      <p class="linea-clave"><span class="s"></span>sale <span class="l"></span>llega</p>
-      <div class="escala estilo" id="estilo" role="group" aria-label="Estética de la portada">
-        <span>Estética</span>
-        <span class="seg"><button data-s="a" title="Tinta y hueso">A</button><button data-s="b" title="Nocturno sobrio">B</button><button data-s="c" title="Grabado contemporáneo">C</button></span>
+    <aside id="lectura" aria-label="Mayores saldos comerciales del año">
+      <div class="lado entra">
+        <h2><i></i>Importadores netos</h2>
+        <div class="sum"><span id="llega-n"></span><strong id="llega-v"></strong></div>
+        <ol id="top-m"></ol>
+      </div>
+      <div class="lado sale">
+        <h2><i></i>Exportadores netos</h2>
+        <div class="sum"><span id="sale-n"></span><strong id="sale-v"></strong></div>
+        <ol id="top-x"></ol>
+      </div>
+      <a class="enlace" href="#balance">Comparar territorios <span aria-hidden="true">↓</span></a>
+      <a class="enlace ir-focos" id="ir-focos" href="focos.html">Extracción y consumo <span aria-hidden="true">↗</span></a>
+    </aside>
+    <div id="tiempo">
+      <div class="reloj">
+        <button id="play" title="Reproducir la historia" aria-label="Reproducir"><svg viewBox="0 0 22 22"><path d="M5 2l14 9-14 9Z"/></svg></button>
+        <div class="fecha"><button id="anterior" title="Año anterior" aria-label="Año anterior">‹</button><output id="anio" for="barra"></output><button id="siguiente" title="Año siguiente" aria-label="Año siguiente">›</button></div>
+      </div>
+      <div class="historia">
+        <svg id="linea" aria-hidden="true"></svg>
+        <input type="range" aria-label="Año del comercio" id="barra" min="1850" max="2024">
+      </div>
+      <div class="escala">
+        <span>Grosor de las venas</span>
+        <div id="escala" role="group" aria-label="Grosor de las venas"><button data-e="fija" title="Escala común para todos los años">Fijo</button><button data-e="anual" title="Comparar el reparto dentro de cada año">Por año</button></div>
       </div>
     </div>
   </div>
-  <a class="bajar" href="#entrar" aria-label="Bajar">▾</a>
-</section>
-
-<section class="entrar" id="entrar">
-  <div class="envoltura">
-    <p class="antetitulo">Tres bases históricas, un atlas</p>
-    <h2 class="titular">Extracción, comercio y consumo de cada recurso, país a país, desde 1850</h2>
-    <p class="entradilla" id="cifras-dentro"></p>
-    <div class="puertas">
-      <a class="puerta" href="series.html"><span class="n">01</span><b>Series</b>
-        <em>Todos los productos, sus categorías y las cuentas MFA, con las opciones de dibujo de CHE.</em></a>
-      <a class="puerta" href="pais.html"><span class="n">02</span><b>Países</b>
-        <em>La ficha y la wiki de cada país y de cada entidad histórica, frente al mundo.</em></a>
-      <a class="puerta" href="producto.html"><span class="n">03</span><b>Productos</b>
-        <em>El estudio de cada recurso: quién lo extrajo, cuándo, a dónde fue y con qué cifras.</em></a>
-      <a class="puerta" href="analisis.html"><span class="n">04</span><b>Análisis</b>
-        <em>Extractivismo según Gudynas, fronteras de la mercancía, materiales críticos y desacoplamiento.</em></a>
-      <a class="puerta" href="metodo.html"><span class="n">05</span><b>Método</b>
-        <em>Las bases, sus versiones, el estado de cada cifra y lo que todavía falta.</em></a>
-    </div>
+  <div id="inspector" hidden>
+    <button class="cerrar" aria-label="Cerrar selección">×</button>
+    <div id="detalle"></div>
   </div>
 </section>
+<section id="balance">
+  <div class="bloque">
+    <p class="folio">La distribución del comercio</p>
+    <div class="titulo-balance"><h2 id="titulo-balance">El saldo físico</h2><a id="ver-series" href="series.html">Ver en Series ↗</a></div>
+    <div class="intro-balance">
+      <p id="concentracion"></p>
+      <p id="cobertura"></p>
+    </div>
+    <div class="filtros">
+      <input id="buscar" type="search" placeholder="Buscar un territorio…" aria-label="Buscar un territorio">
+      <select id="lado" aria-label="Filtrar por saldo">
+        <option value="todos">Todos los territorios</option><option value="sale">Exportadores netos</option>
+        <option value="entra">Importadores netos</option><option value="sin">Saldo desconocido</option>
+      </select>
+      <span id="conteo" role="status"></span>
+    </div>
+    <div class="tabla"><table><thead><tr><th>Territorio</th><th>Exporta</th><th>Importa</th><th>Saldo</th><th>Procedencia</th></tr></thead><tbody id="filas"></tbody></table></div>
+    <p class="aclaracion">Saldo físico = exportaciones − importaciones. Una raya indica falta de datos. El saldo positivo señala una salida neta. Los intercambios no identifican qué país compró a qué otro.</p>
+    <p class="aclaracion" id="version"></p>
+  </div>
+  <div class="bloque rutas">
+    <h2>Explorar el atlas</h2>
+    <p id="cifras-dentro"></p>
+    <div><a href="focos.html">Focos de extracción y consumo</a><a href="series.html">Series</a><a href="pais.html">Países</a><a href="producto.html">Productos</a><a href="analisis.html">Extractivismo</a><a href="metodo.html">Metodología</a></div>
+  </div>
+</section>
+</main>
+<dialog id="clave" aria-labelledby="clave-titulo">
+  <button class="cerrar" aria-label="Cerrar ayuda">×</button>
+  <p class="folio">Guía de lectura</p>
+  <h2 id="clave-titulo">Las venas abiertas</h2>
+  <p><b class="sale">Las raíces rojas</b> representan a los territorios que exportan más de lo que importan. <b class="entra">Las tuberías</b> alimentan a los importadores netos. El corazón representa el mercado mundial. Solo se calcula el saldo si se conocen ambos flujos. El comercio sin pareja aparece en la tabla.</p>
+  <p>La sección de cada vena crece en proporción al saldo. «Fijo» mantiene la referencia del periodo y «Por año» ajusta la escala al mayor total de los dos lados en ese año. El eje temporal dibuja ambos totales en una escala común. Con la reproducción en marcha, la forma cambia de manera continua entre años. Las cifras de los rótulos son anuales.</p>
+  <p>Cada porcentaje se calcula sobre la suma de su lado, con al menos tres participantes. Los saldos pueden no compensarse por diferencias de cobertura y registro. Se excluyen los agregados territoriales. Los territorios menores se agrupan por región en la escena. En la clasificación, <b>e</b> indica que interviene una estimación o un cero por regla. En las sumas se aplica la marca de la serie agregada. Los colores atenuados señalan venas con estimaciones.</p>
+  <p>El saldo mide el comercio. Para localizar la extracción o el consumo hacen falta otras series. Una reexportación también cuenta. La forma de las fábricas, las ramas, los estratos y el pulso son simbólicos. Estas series no miden quién captura el beneficio ni quién paga el coste ambiental.</p>
+  <a id="fuentes" href="metodo.html">Consultar fuentes y métodos ↗</a>
+  <div id="estilo" role="group" aria-label="Estética de la escena"><button data-s="d">Cobre</button><button data-s="a">Papel</button><button data-s="b">Nocturno</button><button data-s="c">Grabado</button></div>
+</dialog>
 <script type="module" src="js/portada.js"></script>
 </body>
 </html>

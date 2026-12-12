@@ -337,7 +337,7 @@ function globoSel(canvas, geo, o) {
 async function selector() {
   document.title = 'Países · VETA';
   document.body.classList.add('pag-sel');
-  const wikiTs = I.territorios.filter(conWiki);
+  const wikiTs = ['ESP','CHL','GBR','IND','ZAF','BOL','USA','SUN','IND_BRITISH'].map(k => I.terr.get(k)).filter(t => t && conWiki(t));
   app.innerHTML = `<section class="sel">
     <div class="sel-cab">
       <p class="antetitulo">Ficha por país</p>

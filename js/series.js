@@ -13,7 +13,7 @@
 // habitante y la altura de lo apilado. Nunca suma productos de unidad o base física distinta ni minerales distintos.
 import {
   idx, producto, resumenPais, cantidad, escalaUnidad, num, tip, geoMundo, centroidePrincipal, PUNTOS_EXTRA,
-  REGION_ES, mfaIrp, HEX, ESTADO, AVISO, cabecera, esc,
+  REGION_ES, mfaIrp, HEX, ESTADO, AVISO, cabecera, esc, origenDato,
 } from './comun.js';
 import { anosEje } from './graficas.js';
 
@@ -389,7 +389,7 @@ function serie(pid, terr, flujo) {
   else if (terr === RESTO) s = serieResto(pid, flujo);
   else if (terr.startsWith('R:')) s = serieRegion(pid, flujo, terr);
   else if (flujo === 'saldo') s = serieSaldo(F, terr);
-  else { const x = F.flujos?.[flujo]?.[terr]; s = x ? { a0: x.a0, v: x.v, e: x.e || '', a: x.a, tipo: 'terr' } : null; }
+  else { const x = F.flujos?.[flujo]?.[terr]; s = x ? { a0: x.a0, v: x.v, e: x.e || '', a: x.a, nt: x.nt, tipo: 'terr' } : null; }
   SER.set(k, s);
   return s;
 }
@@ -398,7 +398,7 @@ function serieMundo(F, pid, flujo) {
   if (!m) return null;
   const tope = a1b(pid, flujo), par = new Set(m.parcial || []);
   const v = m.v.map((x, i) => (m.a0 + i > tope ? null : x));
-  return { a0: m.a0, v, e: v.map((x, i) => (x == null ? '.' : par.has(m.a0 + i) ? 'p' : 'w')), n: m.n, tipo: 'mundo', nota: m.nota };
+  return { a0: m.a0, v, e: v.map((x, i) => (x == null ? '.' : par.has(m.a0 + i) ? 'p' : 'w')), n: m.n, nt: m.nt, tipo: 'mundo', nota: m.nota };
 }
 // saldo físico de un territorio: exportaciones − importaciones del mismo producto y año, solo donde están los dos
 function serieSaldo(F, terr) {
@@ -459,13 +459,13 @@ function terrConCifra(pid, flujo) {
   return Object.keys(F.flujos?.[flujo] || {});
 }
 const vAt = (s, y) => { if (!s) return null; const i = y - s.a0; return i >= 0 && i < s.v.length ? s.v[i] : null; };
-// cuota del mundo: solo en años con cifras de al menos tres territorios en el total mundial
+// Cuota del mundo solo si el total no se declara parcial y hay al menos tres territorios.
 function cuotaMundo(pid, flujo, y, v) {
   if (flujo === 'saldo' || v == null) return null;
   const w = serie(pid, 'MUNDO', flujo);
   if (!w) return null;
   const i = y - w.a0, wv = w.v[i], n = w.n?.[i];
-  return wv > 0 && (n == null || n >= 3) ? v / wv : null;
+  return wv > 0 && w.e?.[i] !== 'p' && (n == null || n >= 3) ? v / wv : null;
 }
 // población (base curada de población, en data/paises/<id>/resumen.json)
 const POB = new Map();
@@ -496,7 +496,7 @@ function filas(pid, terr, flujo, y0, y1, medida = E.medida) {
   for (let y = y0; y <= y1; y++) {
     const i = y - s.a0, x = i >= 0 && i < s.v.length ? s.v[i] : null;
     if (x == null) { out.push({ y, v: null }); continue; }
-    const f = { y, e: s.e[i] || 'o', crudo: x, n: s.n?.[i], pe: s.pe?.[i], tipo: s.tipo, nota: s.nota, av: s.a?.[i] };
+    const f = { y, e: s.e[i] || 'o', crudo: x, n: s.n?.[i], pe: s.pe?.[i], tipo: s.tipo, nota: s.nota, av: s.a?.[i], nt: s.nt?.[y] };
     f.cuota = terr === 'MUNDO' ? null : cuotaMundo(pid, flujo, y, x);
     f.v = medida === 'pc' ? porHab(pid, terr, y, x, s) : medida === 'indice' ? (bv > 0 ? (x / bv) * 100 : null)
       : medida === 'cuota' ? (f.cuota == null ? null : f.cuota * 100) : x;
@@ -526,7 +526,7 @@ function valorDe(pids, id, flujo, y) {
   if (v == null) return null;
   const uno = pids.length === 1;
   return { id, v, e, crudo: sum, cuota, n: uno ? s1?.n?.[y - s1.a0] : null, pe: uno ? s1?.pe?.[y - s1.a0] : null, nota: s1?.nota, tipo: uno ? s1?.tipo : id === 'MUNDO' ? 'mundo_suma' : 'suma',
-    av: uno ? s1?.a?.[y - s1.a0] : sum < 0 && flujo === 'consumo' ? 'n' : null };
+    av: uno ? s1?.a?.[y - s1.a0] : sum < 0 && flujo === 'consumo' ? 'n' : null, nt: uno ? s1?.nt?.[y] : null };
 }
 
 // ───────── colores: siguen a la entidad (al quitar una, las demás no cambian) ─────────
@@ -676,9 +676,11 @@ function fmtValor(v, pid, ui, corto = false) {
 }
 
 // ───────── procedencia en palabras ─────────
+// los avisos de la base para la cifra (código por año y, en fósiles, su error conocido en llano) van detrás del estado
 function estadoTxt(f, pid, html = true) {
-  const av = AVISO[f.av];
-  return av ? `${estadoTxt0(f, pid, html)} · ${html ? `<span class="t-est">${av}</span>` : av}` : estadoTxt0(f, pid, html);
+  const t = [AVISO[f.av], f.nt].filter(Boolean);
+  return t.length ? `${estadoTxt0(f, pid, html)} · ${t.map((x) => (html ? `<span class="t-est">${esc(x)}</span>` : x)).join(' · ')}`
+    : estadoTxt0(f, pid, html);
 }
 function estadoTxt0(f, pid, html = true) {
   const est = (t) => (html ? `<span class="t-est">${t}</span>` : t);
@@ -763,6 +765,8 @@ function plan() {
   if (sinF.length) notas.push(`Sin cifras de ${nombreFlujo(E.flujo)} en la base: ${sinF.map(nomP).join(', ')}.`);
   // notas de consumo que da la base del producto (VETA-48: la caña se exporta como azúcar)
   if (E.flujo === 'consumo') prods.forEach((p) => { if (PROD(p)?.nota_consumo) notas.push(`${nomP(p)}: ${PROD(p).nota_consumo}`); });
+  // avisos generales de la base de fósiles (errores conocidos de su versión: año provisional, rellenos que cruzan guerras), una vez
+  [...new Set(prods.flatMap((p) => PROD(p)?.avisos || []))].forEach((t) => notas.push(`Base de fósiles: ${t}`));
   prods = prods.filter((p) => tieneFlujo(p, E.flujo));
   if (!prods.length) return { vacio: ['Sin cifras de este flujo', `Lo marcado no tiene ${nombreFlujo(E.flujo)} en su base. Elige otro flujo en ②.`], notas };
   // el resto del mundo, siempre el último (arriba de la pila)
@@ -1197,7 +1201,7 @@ function vistaEvolucion(W, H, pl) {
     vistos.add(s.id);
     s.filas.forEach((f) => {
       if (f.v == null || f.y < E.desde || f.y > lim) return;
-      CSV.push({ territorio: nomT(s.terr), producto: nomP(s.pid), flujo: nombreFlujo(E.flujo, [s.pid]), anio: f.y, valor: f.v, unidad: s.pct ? '% de lo apilado' : unidadCruda(s.pid),
+      CSV.push({ territorio_id: s.terr, producto_id: s.pid, territorio: nomT(s.terr), producto: nomP(s.pid), flujo: nombreFlujo(E.flujo, [s.pid]), anio: f.y, valor: f.v, unidad: s.pct ? '% de lo apilado' : unidadCruda(s.pid),
         ...(s.pct ? { valor_apilado: f.med, unidad_apilado: unidadCruda(s.pid) } : {}),
         ...(E.medida !== 'abs' ? { cifra: f.crudo, unidad_cifra: PROD(s.pid).unidad } : {}),
         ...(f.cuota != null && E.medida !== 'cuota' ? { cuota_mundo_pct: f.cuota * 100 } : {}), estado: estadoTxt(f, s.pid, false) });
@@ -1310,7 +1314,7 @@ function vistaMapa(W, H) {
   const P0 = pids[0], u = unidadCruda(P0);
   const hist = datos.filter((d) => (tipoT(d.id) !== 'pais' || !GEO.porIso.has(d.id)) && d.v !== 0).sort((a, b) => Math.abs(b.v) - Math.abs(a.v));
   const enMapa = datos.filter((d) => tipoT(d.id) === 'pais' && GEO.porIso.has(d.id));
-  CSV = datos.map((d) => ({ territorio: nomT(d.id), producto: nombreMapa(), flujo: nombreFlujo(E.flujo, pids), anio: E.a, valor: d.v, unidad: u,
+  CSV = datos.map((d) => ({ territorio_id: d.id, producto_id: pids.join('|'), territorio: nomT(d.id), producto: nombreMapa(), flujo: nombreFlujo(E.flujo, pids), anio: E.a, valor: d.v, unidad: u,
     ...(d.cuota != null && E.medida !== 'cuota' ? { cuota_mundo_pct: d.cuota * 100 } : {}), estado: estadoTxt(d, P0, false) }));
   if (!datos.length) return vacio(`Sin cifras en ${E.a}`, 'Mueve el año en la barra de abajo.');
   const max = d3.max(datos, (d) => Math.abs(d.v)) || 1;
@@ -1440,7 +1444,7 @@ function vistaRanking(W, H) {
   if (!pids.length) return vacio('Nada que dibujar', 'Marca un producto con cifras de este flujo en ①.');
   const P0 = pids[0], fl = FS.ley;
   const todos = (E.rkReg ? Object.keys(REG).map((k) => valorDe(pids, `R:${k}`, E.flujo, E.a)).filter(Boolean) : valoresAnio(pids, E.a)).sort((a, b) => b.v - a.v);
-  CSV = todos.map((d, k) => ({ puesto: k + 1, territorio: nomT(d.id), producto: nombreMapa(), flujo: nombreFlujo(E.flujo, pids), anio: E.a, valor: d.v, unidad: unidadCruda(P0),
+  CSV = todos.map((d, k) => ({ puesto: k + 1, territorio_id: d.id, producto_id: pids.join('|'), territorio: nomT(d.id), producto: nombreMapa(), flujo: nombreFlujo(E.flujo, pids), anio: E.a, valor: d.v, unidad: unidadCruda(P0),
     ...(d.cuota != null && E.medida !== 'cuota' ? { cuota_mundo_pct: d.cuota * 100 } : {}), estado: estadoTxt(d, P0, false) }));
   if (!todos.length) return vacio(`Sin cifras en ${E.a}`, 'Mueve el año en la barra de abajo.');
   const nMax = Math.max(5, Math.min(40, Math.floor((H - fl * 3) / (fl * 1.6))));
@@ -1497,7 +1501,7 @@ function vistaTabla(W, H) {
   const filasT = [...primero.map(fila).filter((r) => r.c.some(Boolean)), ...elegidos.map(fila), ...resto];
   const max = d3.max(filasT.filter((r) => r.id !== 'MUNDO'), (r) => d3.max(r.c, (c) => (c ? Math.abs(c.v) : 0))) || 1;
   const ui = unidadEje(P0, max);
-  CSV = filasT.flatMap((r) => r.c.map((c, k) => (c ? { territorio: nomT(r.id), producto: nombreMapa(), flujo: nombreFlujo(E.flujo, pids), anio: anos[k], valor: c.v, unidad: unidadCruda(P0), estado: estadoTxt(c, P0, false) } : null)).filter(Boolean));
+  CSV = filasT.flatMap((r) => r.c.map((c, k) => (c ? { territorio_id: r.id, producto_id: pids.join('|'), territorio: nomT(r.id), producto: nombreMapa(), flujo: nombreFlujo(E.flujo, pids), anio: anos[k], valor: c.v, unidad: unidadCruda(P0), estado: estadoTxt(c, P0, false) } : null)).filter(Boolean));
   const celda = (c) => {
     if (!c) return '<td class="n">—</td>';
     const x = c.v / (ui.k || 1);
@@ -2430,6 +2434,11 @@ function descargarCSV() {
   const cab = [
     `# VETA · ${document.getElementById('vs-titulo').textContent} · ${document.getElementById('vs-sub').textContent}`,
     `# Fuente: ${fuentes(ps)}.`,
+    ...ps.map((pid) => {
+      const o = origenDato(I, pid, E.flujo, '', E.medida === 'pc');
+      return `# ${pid} · ${o.proyecto} · ${o.entrada} · ${o.version} · SHA-256 ${o.sha256}`;
+    }),
+    ...(ps.some(pid => I.prod.get(pid)?.base === 'minerales') && (E.medida === 'cuota' || CSV.some(r => r.territorio_id === 'MUNDO' || r.cuota_mundo_pct != null)) ? [`# Totales de la base de minerales · min_mundo · SHA-256 ${I.entradas.min_mundo.sha256}`] : []),
     '# Cifras de trabajo, provisionales y sin sello: no publicar ni redistribuir.',
     '# estado: observado en fuente, estimado por la base, cero por regla… (lo que dice la base de cada cifra). Un año sin fila es un año sin cifra, no un cero: el visor no rellena ni estima.',
     ...(ops.length ? [`# Operaciones del visor: ${ops.join('; ')}.`] : []),

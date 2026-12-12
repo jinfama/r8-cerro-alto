@@ -4,20 +4,20 @@ Esta ficha se genera desde la serie sellada de combustibles fósiles históricos
 
 ## Resumen
 
-Reino Unido: 12 series (combustible por flujo) entre 1800 y 2024; el 47,0 % de los valores es observado en la fuente, el 14,6 % derivado, el 5,7 % estimado, el 15,8 % cero (publicado o por regla) y el 14,3 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), Mitchell, International Historical Statistics y BGS, World Mineral Statistics.
+Reino Unido: 12 series (combustible por flujo) entre 1750 y 2024; el 47,9 % de los valores es observado en la fuente, el 13,9 % derivado, el 6,1 % estimado, el 15,6 % cero (publicado o por regla) y el 15,1 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), Mitchell, International Historical Statistics y BGS, World Mineral Statistics.
 
 ## Fronteras
 
-Hay tramos en los que el territorio histórico no coincide con el país de hoy y no se ha repartido; suman 347 PJ.
+Hay tramos en los que el territorio histórico no coincide con el país de hoy y no se ha repartido; suman 10.296 PJ.
 
 **Carbón · Consumo aparente**
 
-- De 1816 a 1920, el consumo aparente de carbón de Reino Unido es el 98,7 % del de United Kingdom (to 1921), con la cuota de 1921 aplicada a todos los años. La cuota queda a una distancia de hasta 105 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1804 a 1920, el consumo aparente de carbón de Reino Unido es el 98,6 % del de United Kingdom (to 1921), con la cuota de 1921 aplicada a todos los años. La cuota queda a una distancia de hasta 117 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
 - De 1921 a 2024, el consumo aparente de carbón de Reino Unido es la cifra de United Kingdom, el territorio de ese tramo.
 
 **Carbón · Exportaciones**
 
-- De 1816 a 1920, las exportaciones de carbón de Reino Unido son la cifra de United Kingdom (to 1921), el territorio de ese tramo.
+- De 1804 a 1920, las exportaciones de carbón de Reino Unido son la cifra de United Kingdom (to 1921), el territorio de ese tramo.
 - De 1921 a 2024, las exportaciones de carbón de Reino Unido son la cifra de United Kingdom, el territorio de ese tramo.
 
 **Carbón · Importaciones**
@@ -27,9 +27,12 @@ Hay tramos en los que el territorio histórico no coincide con el país de hoy y
 
 **Carbón · Producción**
 
-- En 1800, la producción de carbón de Reino Unido es la cifra de Kingdom of Great Britain (to 1800): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1750 a 1800, la producción de carbón de Reino Unido es la cifra de Kingdom of Great Britain (to 1800): el territorio histórico no coincide con el país de hoy y no se ha repartido.
 - De 1801 a 1803, la producción de carbón de Reino Unido es el 99,9 % del de United Kingdom (to 1921), con la cuota de 1921 aplicada a todos los años. La cuota queda a una distancia de hasta 120 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
-- De 1815 a 1920, la producción de carbón de Reino Unido es el 99,9 % del de United Kingdom (to 1921), con la cuota de 1921 aplicada a todos los años. La cuota queda a una distancia de hasta 106 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1804 a 1814, la producción de carbón de Reino Unido es la cifra de United Kingdom (to 1921), el territorio de ese tramo.
+- En 1815, la producción de carbón de Reino Unido es el 99,9 % del de United Kingdom (to 1921), con la cuota de 1921 aplicada a todos los años. La cuota queda a una distancia de hasta 106 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1816 a 1829, la producción de carbón de Reino Unido es la cifra de United Kingdom (to 1921), el territorio de ese tramo.
+- De 1830 a 1920, la producción de carbón de Reino Unido es el 99,9 % del de United Kingdom (to 1921), con la cuota de 1921 aplicada a todos los años. La cuota queda a una distancia de hasta 91 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
 - De 1921 a 2024, la producción de carbón de Reino Unido es la cifra de United Kingdom, el territorio de ese tramo.
 
 **Gas · Consumo aparente**
@@ -44,14 +47,13 @@ Hay tramos en los que el territorio histórico no coincide con el país de hoy y
 - En 1800, las exportaciones de gas de Reino Unido son la cifra de Kingdom of Great Britain (to 1800): el territorio histórico no coincide con el país de hoy y no se ha repartido.
 - De 1801 a 1920, las exportaciones de gas de Reino Unido son la cifra de United Kingdom (to 1921), el territorio de ese tramo.
 - De 1921 a 1964, las exportaciones de gas de Reino Unido son la cifra de United Kingdom, el territorio de ese tramo.
-- De 1992 a 2024, las exportaciones de gas de Reino Unido son la cifra de United Kingdom, el territorio de ese tramo.
+- De 1988 a 2024, las exportaciones de gas de Reino Unido son la cifra de United Kingdom, el territorio de ese tramo.
 
 **Gas · Importaciones**
 
 - En 1800, las importaciones de gas de Reino Unido son la cifra de Kingdom of Great Britain (to 1800): el territorio histórico no coincide con el país de hoy y no se ha repartido.
 - De 1801 a 1920, las importaciones de gas de Reino Unido son la cifra de United Kingdom (to 1921), el territorio de ese tramo.
-- De 1921 a 1949, las importaciones de gas de Reino Unido son la cifra de United Kingdom, el territorio de ese tramo.
-- De 1959 a 2024, las importaciones de gas de Reino Unido son la cifra de United Kingdom, el territorio de ese tramo.
+- De 1921 a 2024, las importaciones de gas de Reino Unido son la cifra de United Kingdom, el territorio de ese tramo.
 
 **Gas · Producción**
 
@@ -60,7 +62,7 @@ Hay tramos en los que el territorio histórico no coincide con el país de hoy y
 
 **Petróleo · Consumo aparente**
 
-- De 1879 a 1920, el consumo aparente de petróleo de Reino Unido es el 99,2 % del de United Kingdom (to 1921), con la cuota de 1924 aplicada a todos los años. La cuota queda a una distancia de hasta 45 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1862 a 1920, el consumo aparente de petróleo de Reino Unido es el 99,2 % del de United Kingdom (to 1921), con la cuota de 1924 aplicada a todos los años. La cuota queda a una distancia de hasta 62 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
 - De 1921 a 2024, el consumo aparente de petróleo de Reino Unido es la cifra de United Kingdom, el territorio de ese tramo.
 
 **Petróleo · Exportaciones**
@@ -75,7 +77,7 @@ Hay tramos en los que el territorio histórico no coincide con el país de hoy y
 
 **Petróleo · Producción**
 
-- De 1879 a 1920, la producción de petróleo de Reino Unido es el 100,0 % del de United Kingdom (to 1921), con la cuota de 1921 aplicada a todos los años. La cuota queda a una distancia de hasta 42 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1860 a 1920, la producción de petróleo de Reino Unido es el 100,0 % del de United Kingdom (to 1921), con la cuota de 1921 aplicada a todos los años. La cuota queda a una distancia de hasta 61 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
 - De 1921 a 2024, la producción de petróleo de Reino Unido es la cifra de United Kingdom, el territorio de ese tramo.
 
 ## Fuentes históricas y series existentes
@@ -201,13 +203,13 @@ Para cada obra se da el método, las fuentes primarias, el territorio, la base y
 
 **Etemad y Luciani (1991), World Energy Production 1800-1985.**
 
-- Método y fuentes primarias: no leído en el estudio; las notas de la obra no están en lo leído (estudio previo de la unidad de fósiles, según la línea base del estudio). Está en la base: sus cifras de producción del Reino Unido, impresas en miles de toneladas métricas, van de 1800 a 1985, y la serie de CHE las elige en 4 años.
+- Método y fuentes primarias: no leído en el estudio; las notas de la obra no están en lo leído (estudio previo de la unidad de fósiles, según la línea base del estudio). Está en la base: sus cifras de producción del Reino Unido, impresas en miles de toneladas métricas, van de 1800 a 1985, y la serie de CHE las elige en 2 años.
 - Territorio: Reino Unido (en 1800, Gran Bretaña, según el territorio de la base). Base: toneladas métricas. Años: los de la base, desde 1800. El estudio previo de la unidad vio que sus cifras antes de 1830 quedan por debajo de las de Flinn y las agrupó en una familia baja (estudio previo de la unidad de fósiles, según la línea base del estudio).
 
 **Mohr y colaboradores (2015), «Projection of world fossil fuels by country».**
 
 - Método y fuentes primarias: no leído; el editor pone un desafío antirrobots y hay que bajarlo desde el navegador (estudio del estado de la cuestión sobre el carbón británico, versión 0.1). El estudio previo de la unidad vio que sus partes dan Gran Bretaña y no el Reino Unido, con ceros de Irlanda hasta 1877 que no son ceros reales, y que antes de 1854 son tramos rectos entre años acabados en 5, con un nivel de un 20 % a un 28 % por debajo de Flinn (estudio previo de la unidad de fósiles, según la línea base del estudio).
-- En la base: la capa no tiene ninguna cifra de esta fuente para el carbón del Reino Unido ni de Gran Bretaña; solo tiene los ceros de Irlanda dentro del Reino Unido, de 1800 a 1920, de los que la serie usa 23.
+- En la base: la capa trae sus cifras de producción del Reino Unido de 1750 a 1839, como suma de Inglaterra y Gales y de Escocia, sin Irlanda. La serie de CHE no las toma como dato: usa su forma en 75 años (1750-1799, 1804-1814 y 1816-1829), reescalada entre las cifras impresas de los años de los lados, y esas casillas van como estimadas, no como observadas. En esos años, por lo que vio el estudio previo, las cifras de Mohr son tramos rectos de la propia fuente, no cifras anuales (estudio previo de la unidad de fósiles, según la línea base del estudio); Etemad y Luciani imprimen algunos de ellos, pero la serie no los toma (véase su apartado). También trae los ceros de Irlanda dentro del Reino Unido, de 1800 a 1920, de los que la serie usa 3.
 
 ### Las series de la base, del siglo XIX al siglo XXI
 
@@ -233,7 +235,7 @@ Para los siglos XIX y XX la base no parte de reconstrucciones sino de series ofi
 
 ### Niveles por año de referencia, frente a la serie de CHE
 
-La tabla pone, para cada año de referencia, la serie de CHE (producción y consumo aparente del Reino Unido de hoy), las cifras de las fuentes de la base que tienen cifra ese mismo año y las cifras publicadas por las reconstrucciones. La columna «CHE frente a la cifra» es la diferencia en porcentaje entre la serie de CHE y la cifra publicada, en las mismas unidades: miles de toneladas métricas, con el factor de la base de 25,016 PJ por millón de toneladas métricas. Las toneladas largas se pasan a métricas con 1,016; las demás cifras se toman tal como se publican, con la tonelada sin precisar. Cuando la cifra publicada es una media de decenio, se compara con la media de CHE de esos mismos años si los tiene todos. El consumo de CHE empieza en 1816, y antes de 1800 no hay producción.
+La tabla pone, para cada año de referencia, la serie de CHE (producción y consumo aparente del Reino Unido de hoy), las cifras de las fuentes de la base que tienen cifra ese mismo año y las cifras publicadas por las reconstrucciones. La columna «CHE frente a la cifra» es la diferencia en porcentaje entre la serie de CHE y la cifra publicada, en las mismas unidades: miles de toneladas métricas, con el factor de la base de 25,016 PJ por millón de toneladas métricas. Las toneladas largas se pasan a métricas con 1,016; las demás cifras se toman tal como se publican, con la tonelada sin precisar. Cuando la cifra publicada es una media de decenio, se compara con la media de CHE de esos mismos años si los tiene todos. El consumo de CHE empieza en 1804, y antes de 1750 no hay producción.
 
 | Año de referencia | Serie o reconstrucción | Año de la cifra | Qué mide y territorio | Cifra publicada | Miles de t métricas | CHE, miles de t métricas | CHE frente a la cifra, % | Cita |
 |---|---|---|---|---|---|---|---|---|
@@ -243,51 +245,56 @@ La tabla pone, para cada año de referencia, la serie de CHE (producción y cons
 |  | Flinn 1984, según Allen | 1700 | Producción. Gran Bretaña | 2.985 miles de t (tonelada sin precisar) | 2.985 | sin dato | sin dato | (Allen 2009, p. 96) |
 |  | Flinn 1984, según Mitchell | 1700 | Producción. «Reino Unido» en Mitchell Mitchell las da convertidas a toneladas métricas. | 3.033 miles de t métricas | 3.033 | sin dato | sin dato | (Mitchell 2013, cuadro D2 de Europa, nota 5, p. 4010) |
 |  | Fouquet y Pearson 1998, tabla 1 | 1700 | Consumo. Reino Unido El total deja fuera las pérdidas de la mina. | 2,6 millones de t largas | 2.642 | sin dato | sin dato | (Fouquet y Pearson 1998, pp. 13, 14) |
-| 1750 | Serie de CHE: producción | 1750 | Reino Unido de hoy | sin dato | sin dato |  |  |  |
+| 1750 | Serie de CHE: producción | 1750 | Reino Unido de hoy | 116,2 PJ | 4.645 |  |  |  |
 |  | Serie de CHE: consumo aparente | 1750 | Reino Unido de hoy | sin dato | sin dato |  |  |  |
-|  | Flinn 1984, tabla 1.2, según Wrigley | 1750-9: un año o unos años de ese decenio | Producción. Gran Bretaña | 5.230 miles de t (tonelada sin precisar) | 5.230 | sin dato | sin dato | (Wrigley 2010, p. 53) |
-|  | Flinn 1984, según Mitchell | 1750 | Producción. «Reino Unido» en Mitchell | 5.314 miles de t métricas | 5.314 | sin dato | sin dato | (Mitchell 2013, cuadro D2 de Europa, nota 5, p. 4010) |
-|  | Nef y Pollard, según Sieferle | 1751-60, media anual | Producción. Gran Bretaña Sieferle da la tabla sin separar qué cifra es de cada autor. | 4,3 millones de t (tonelada sin precisar) | 4.300 | sin dato | sin dato | (Sieferle 2001, pp. 99, 115) |
+|  | Mohr y colaboradores, proyección de combustibles fósiles (elegida) | 1750 | Producción. Cifra impresa en la fuente, con su unidad | 4.000.854 tonnes | 4.129 | 4.645 | 12,5 | cifra de la base |
+|  | Flinn 1984, tabla 1.2, según Wrigley | 1750-9: un año o unos años de ese decenio | Producción. Gran Bretaña | 5.230 miles de t (tonelada sin precisar) | 5.230 | 4.645 | -11,2 | (Wrigley 2010, p. 53) |
+|  | Flinn 1984, según Mitchell | 1750 | Producción. «Reino Unido» en Mitchell | 5.314 miles de t métricas | 5.314 | 4.645 | -12,6 | (Mitchell 2013, cuadro D2 de Europa, nota 5, p. 4010) |
+|  | Nef y Pollard, según Sieferle | 1751-60, media anual | Producción. Gran Bretaña Sieferle da la tabla sin separar qué cifra es de cada autor. | 4,3 millones de t (tonelada sin precisar) | 4.300 | 5.188 | 20,6 | (Sieferle 2001, pp. 99, 115) |
 |  | Fouquet y Pearson 1998, tabla 1 | 1750 | Consumo. Reino Unido El total deja fuera las pérdidas de la mina. | 4,3 millones de t largas | 4.369 | sin dato | sin dato | (Fouquet y Pearson 1998, p. 14) |
-| 1775 | Serie de CHE: producción | 1775 | Reino Unido de hoy | sin dato | sin dato |  |  |  |
+| 1775 | Serie de CHE: producción | 1775 | Reino Unido de hoy | 188,1 PJ | 7.521 |  |  |  |
 |  | Serie de CHE: consumo aparente | 1775 | Reino Unido de hoy | sin dato | sin dato |  |  |  |
-|  | Flinn 1984, según Mitchell | 1775 | Producción. «Reino Unido» en Mitchell | 8.992 miles de t métricas | 8.992 | sin dato | sin dato | (Mitchell 2013, cuadro D2 de Europa, nota 5, p. 4010) |
-|  | Buxton y Pollard, según Sieferle | 1771-80, media anual | Producción. Gran Bretaña | 6,4 millones de t (tonelada sin precisar) | 6.400 | sin dato | sin dato | (Sieferle 2001, p. 115) |
+|  | Mohr y colaboradores, proyección de combustibles fósiles (elegida) | 1775 | Producción. Cifra impresa en la fuente, con su unidad | 6.477.756 tonnes | 6.685 | 7.521 | 12,5 | cifra de la base |
+|  | Flinn 1984, según Mitchell | 1775 | Producción. «Reino Unido» en Mitchell | 8.992 miles de t métricas | 8.992 | 7.521 | -16,4 | (Mitchell 2013, cuadro D2 de Europa, nota 5, p. 4010) |
+|  | Buxton y Pollard, según Sieferle | 1771-80, media anual | Producción. Gran Bretaña | 6,4 millones de t (tonelada sin precisar) | 6.400 | 7.654 | 19,6 | (Sieferle 2001, p. 115) |
 | 1800 | Serie de CHE: producción | 1800 | Reino Unido de hoy | 346,9 PJ | 13.868 |  |  |  |
 |  | Serie de CHE: consumo aparente | 1800 | Reino Unido de hoy | sin dato | sin dato |  |  |  |
 |  | Etemad y Luciani, World Energy Production (elegida) | 1800 | Producción. Cifra impresa en la fuente, con su unidad | 13.868 miles de t métricas | 13.868 | 13.868 | 0,0 | cifra de la base |
+|  | Mohr y colaboradores, proyección de combustibles fósiles (no elegida) | 1800 | Producción. Cifra impresa en la fuente, con su unidad | 11.945.028 tonnes | 12.328 | 13.868 | 12,5 | cifra de la base |
 |  | Flinn 1984, según Allen y Wrigley | 1800 (columna 1800-9 en Wrigley) | Producción. Gran Bretaña | 15.045 miles de t (tonelada sin precisar) | 15.045 | 13.868 | -7,8 | (Allen 2009, p. 96; Wrigley 2010, p. 53) |
 |  | Flinn 1984, según Mitchell | 1800 | Producción. «Reino Unido» en Mitchell | 15.286 miles de t métricas | 15.286 | 13.868 | -9,3 | (Mitchell 2013, cuadro D2 de Europa, nota 5, p. 4010) |
 |  | Kander, Malanima y Warde 2013 | 1800 | Producción. Gran Bretaña Carbón extraído al año. | 15 millones de t (tonelada sin precisar) | 15.000 | 13.868 | -7,5 | (Kander, Malanima y Warde 2013, p. 127) |
 |  | Smyth 1867 y Comisión Real del Carbón 1871, según Galloway | 1800 | Producción. Reino Unido Estimación redonda, sin estadística exacta. | 10 millones de t (tonelada sin precisar) | 10.000 | 13.868 | 38,7 | (Galloway 1898, p. 398) |
-|  | Buxton y Pollard, según Sieferle | 1791-1800, media anual | Producción. Gran Bretaña | 10 millones de t (tonelada sin precisar) | 10.000 | sin dato | sin dato | (Sieferle 2001, p. 115) |
-|  | Nef y Pollard o Buxton y Pollard, según Sieferle | 1801-10, media anual | Producción. Gran Bretaña | 13,9 millones de t (tonelada sin precisar) | 13.900 | sin dato | sin dato | (Sieferle 2001, pp. 99, 115) |
+|  | Buxton y Pollard, según Sieferle | 1791-1800, media anual | Producción. Gran Bretaña | 10 millones de t (tonelada sin precisar) | 10.000 | 12.071 | 20,7 | (Sieferle 2001, p. 115) |
+|  | Nef y Pollard o Buxton y Pollard, según Sieferle | 1801-10, media anual | Producción. Gran Bretaña | 13,9 millones de t (tonelada sin precisar) | 13.900 | 15.384 | 10,7 | (Sieferle 2001, pp. 99, 115) |
 |  | Fouquet y Pearson 1998, tabla 1 | 1800 | Consumo. Reino Unido Lectura dudosa: el texto de la tabla salió del reconocimiento óptico con caracteres deformados. | 12,3 millones de t largas | 12.497 | sin dato | sin dato | (Fouquet y Pearson 1998, p. 14) |
 |  | Jevons 1865 | 1801 | Consumo. Reino Unido Consumo calculado hacia atrás con una tasa constante, no observado. | 10,225 millones de t (tonelada sin precisar) | 10.225 | sin dato | sin dato | (Jevons 1865, p. 140) |
-| 1815 | Serie de CHE: producción | 1815 | Reino Unido de hoy | 557,5 PJ | 22.285 |  |  |  |
-|  | Serie de CHE: consumo aparente | 1815 | Reino Unido de hoy | sin dato | sin dato |  |  |  |
-|  | Etemad y Luciani, World Energy Production (no elegida) | 1815 | Producción. Cifra impresa en la fuente, con su unidad | 17.266 miles de t métricas | 17.266 | 22.285 | 29,1 | cifra de la base |
-|  | Mitchell, International Historical Statistics (lectura anterior) (elegida) | 1815 | Producción. Cifra impresa en la fuente, con su unidad | 22,3 millones de t métricas | 22.300 | 22.285 | -0,1 | cifra de la base |
-|  | Chapman, según Galloway | 1815 | Consumo. Gran Bretaña Sin contar el desperdicio. | 13.040 miles de t (tonelada sin precisar) | 13.040 | sin dato | sin dato | (Galloway 1898, p. 484) |
-|  | Fouquet y Pearson 1998, tabla 1 | 1816 | Consumo. Reino Unido Lectura de la cuarta columna de la tabla en el reconocimiento óptico. | 17 millones de t largas | 17.273 | 22.224 | 28,7 | (Fouquet y Pearson 1998, p. 14) |
-|  | Buxton y Pollard, según Sieferle | 1811-20, media anual | Producción. Gran Bretaña | 17,5 millones de t (tonelada sin precisar) | 17.500 | sin dato | sin dato | (Sieferle 2001, p. 115) |
-| 1830 | Serie de CHE: producción | 1830 | Reino Unido de hoy | 762,5 PJ | 30.480 |  |  |  |
-|  | Serie de CHE: consumo aparente | 1830 | Reino Unido de hoy | 739,3 PJ | 29.554 |  |  |  |
-|  | Mitchell, International Historical Statistics (lectura anterior) (elegida) | 1830 | Producción. Cifra impresa en la fuente, con su unidad | 30,5 millones de t métricas | 30.500 | 30.480 | -0,1 | cifra de la base |
-|  | Fouquet y Pearson 1998, tabla A2 | 1830 | Consumo. Reino Unido Consumo primario del apéndice, en carbón equivalente. | 30,5 millones de t métricas de carbón equivalente | 30.500 | 29.554 | -3,1 | (Fouquet y Pearson 1998, p. 37) |
-|  | Buxton y Pollard, según Sieferle | 1821-30, media anual | Producción. Gran Bretaña | 22,6 millones de t (tonelada sin precisar) | 22.600 | 22.832 | 1,0 | (Sieferle 2001, p. 115) |
-|  | Jevons 1865 | 1831 | Consumo. Reino Unido Consumo calculado hacia atrás con una tasa constante, no observado. | 28,7 millones de t (tonelada sin precisar) | 28.700 | 30.529 | 6,4 | (Jevons 1865, p. 140) |
-|  | Hugh Taylor, según Galloway | 1829 | Consumo. Gran Bretaña Sin contar la exportación al extranjero ni las 700.000 t enviadas a Irlanda. | 14.880 miles de t (tonelada sin precisar) | 14.880 | 23.683 | 59,2 | (Galloway 1898, p. 502) |
+| 1815 | Serie de CHE: producción | 1815 | Reino Unido de hoy | 557,5 PJ | 22.286 |  |  |  |
+|  | Serie de CHE: consumo aparente | 1815 | Reino Unido de hoy | 544,3 PJ | 21.759 |  |  |  |
+|  | Etemad y Luciani, World Energy Production (no elegida) | 1815 | Producción. Cifra impresa en la fuente, con su unidad | 17.266 miles de t métricas | 17.266 | 22.286 | 29,1 | cifra de la base |
+|  | Mohr y colaboradores, proyección de combustibles fósiles (no elegida) | 1815 | Producción. Cifra impresa en la fuente, con su unidad | 17.660.140 tonnes | 18.226 | 22.286 | 22,3 | cifra de la base |
+|  | Mitchell, International Historical Statistics (lectura anterior) (elegida) | 1815 | Producción. Cifra impresa en la fuente, con su unidad | 22,3 millones de t métricas | 22.300 | 22.286 | -0,1 | cifra de la base |
+|  | Chapman, según Galloway | 1815 | Consumo. Gran Bretaña Sin contar el desperdicio. | 13.040 miles de t (tonelada sin precisar) | 13.040 | 21.759 | 66,9 | (Galloway 1898, p. 484) |
+|  | Fouquet y Pearson 1998, tabla 1 | 1816 | Consumo. Reino Unido Lectura de la cuarta columna de la tabla en el reconocimiento óptico. | 17 millones de t largas | 17.273 | 22.116 | 28,0 | (Fouquet y Pearson 1998, p. 14) |
+|  | Buxton y Pollard, según Sieferle | 1811-20, media anual | Producción. Gran Bretaña | 17,5 millones de t (tonelada sin precisar) | 17.500 | 22.100 | 26,3 | (Sieferle 2001, p. 115) |
+| 1830 | Serie de CHE: producción | 1830 | Reino Unido de hoy | 762,5 PJ | 30.481 |  |  |  |
+|  | Serie de CHE: consumo aparente | 1830 | Reino Unido de hoy | 738,6 PJ | 29.523 |  |  |  |
+|  | Mohr y colaboradores, proyección de combustibles fósiles (no elegida) | 1830 | Producción. Cifra impresa en la fuente, con su unidad | 27.487.142 tonnes | 28.368 | 30.481 | 7,4 | cifra de la base |
+|  | Mitchell, International Historical Statistics (lectura anterior) (elegida) | 1830 | Producción. Cifra impresa en la fuente, con su unidad | 30,5 millones de t métricas | 30.500 | 30.481 | -0,1 | cifra de la base |
+|  | Fouquet y Pearson 1998, tabla A2 | 1830 | Consumo. Reino Unido Consumo primario del apéndice, en carbón equivalente. | 30,5 millones de t métricas de carbón equivalente | 30.500 | 29.523 | -3,2 | (Fouquet y Pearson 1998, p. 37) |
+|  | Buxton y Pollard, según Sieferle | 1821-30, media anual | Producción. Gran Bretaña | 22,6 millones de t (tonelada sin precisar) | 22.600 | 27.210 | 20,4 | (Sieferle 2001, p. 115) |
+|  | Jevons 1865 | 1831 | Consumo. Reino Unido Consumo calculado hacia atrás con una tasa constante, no observado. | 28,7 millones de t (tonelada sin precisar) | 28.700 | 30.500 | 6,3 | (Jevons 1865, p. 140) |
+|  | Hugh Taylor, según Galloway | 1829 | Consumo. Gran Bretaña Sin contar la exportación al extranjero ni las 700.000 t enviadas a Irlanda. | 14.880 miles de t (tonelada sin precisar) | 14.880 | 28.833 | 93,8 | (Galloway 1898, p. 502) |
 |  | Buddle, según Galloway | 1829 | Consumo. Inglaterra y Gales Territorio distinto del de la serie de CHE: no se compara. | 15.300 miles de t (tonelada sin precisar) | 15.300 | sin dato | sin dato | (Galloway 1898, p. 502) |
-| 1850 | Serie de CHE: producción | 1850 | Reino Unido de hoy | 1.562,5 PJ | 62.459 |  |  |  |
-|  | Serie de CHE: consumo aparente | 1850 | Reino Unido de hoy | 1.455,6 PJ | 58.188 |  |  |  |
-|  | Etemad y Luciani, World Energy Production (no elegida) | 1850 | Producción. Cifra impresa en la fuente, con su unidad | 57.404 miles de t métricas | 57.404 | 62.459 | 8,8 | cifra de la base |
-|  | Mitchell, International Historical Statistics (lectura anterior) (elegida) | 1850 | Producción. Cifra impresa en la fuente, con su unidad | 62,5 millones de t métricas | 62.500 | 62.459 | -0,1 | cifra de la base |
-|  | Church 1986, tabla 1.1, según Wrigley | 1850-9, media del decenio | Producción. Gran Bretaña | 74.050 miles de t (tonelada sin precisar) | 74.050 | 74.222 | 0,2 | (Wrigley 2010, p. 53) |
-|  | Buxton y Pollard, según Sieferle | 1841-50, media anual | Producción. Gran Bretaña | 46,3 millones de t (tonelada sin precisar) | 46.300 | 51.786 | 11,8 | (Sieferle 2001, p. 115) |
-|  | Jevons 1865 | 1851 | Consumo. Reino Unido Consumo calculado hacia atrás con una tasa constante, no observado. | 57,107 millones de t (tonelada sin precisar) | 57.107 | 60.734 | 6,4 | (Jevons 1865, p. 140) |
-|  | Fouquet y Pearson 1998, tabla A2 | 1850 | Consumo. Reino Unido Consumo primario del apéndice, en carbón equivalente. | 60,2 millones de t métricas de carbón equivalente | 60.200 | 58.188 | -3,3 | (Fouquet y Pearson 1998, p. 37) |
-|  | Hunt, según Jevons | 1854 (primer año oficial) | Producción. Reino Unido Toneladas extraídas, sin el menudo quemado en las escombreras. | 64,661 millones de t (tonelada sin precisar) | 64.661 | 75.051 | 16,1 | (Jevons 1865, pp. 137, 138) |
+| 1850 | Serie de CHE: producción | 1850 | Reino Unido de hoy | 1.562,5 PJ | 62.460 |  |  |  |
+|  | Serie de CHE: consumo aparente | 1850 | Reino Unido de hoy | 1.454,2 PJ | 58.132 |  |  |  |
+|  | Etemad y Luciani, World Energy Production (no elegida) | 1850 | Producción. Cifra impresa en la fuente, con su unidad | 57.404 miles de t métricas | 57.404 | 62.460 | 8,8 | cifra de la base |
+|  | Mitchell, International Historical Statistics (lectura anterior) (elegida) | 1850 | Producción. Cifra impresa en la fuente, con su unidad | 62,5 millones de t métricas | 62.500 | 62.460 | -0,1 | cifra de la base |
+|  | Church 1986, tabla 1.1, según Wrigley | 1850-9, media del decenio | Producción. Gran Bretaña | 74.050 miles de t (tonelada sin precisar) | 74.050 | 74.223 | 0,2 | (Wrigley 2010, p. 53) |
+|  | Buxton y Pollard, según Sieferle | 1841-50, media anual | Producción. Gran Bretaña | 46,3 millones de t (tonelada sin precisar) | 46.300 | 51.787 | 11,9 | (Sieferle 2001, p. 115) |
+|  | Jevons 1865 | 1851 | Consumo. Reino Unido Consumo calculado hacia atrás con una tasa constante, no observado. | 57,107 millones de t (tonelada sin precisar) | 57.107 | 60.675 | 6,2 | (Jevons 1865, p. 140) |
+|  | Fouquet y Pearson 1998, tabla A2 | 1850 | Consumo. Reino Unido Consumo primario del apéndice, en carbón equivalente. | 60,2 millones de t métricas de carbón equivalente | 60.200 | 58.132 | -3,4 | (Fouquet y Pearson 1998, p. 37) |
+|  | Hunt, según Jevons | 1854 (primer año oficial) | Producción. Reino Unido Toneladas extraídas, sin el menudo quemado en las escombreras. | 64,661 millones de t (tonelada sin precisar) | 64.661 | 75.052 | 16,1 | (Jevons 1865, pp. 137, 138) |
 
 
 Cómo leerla. Las cifras de Flinn llegan por tres vías (Allen, Wrigley y Mitchell) y no son tres reconstrucciones independientes. Las filas de producción y las de consumo no se comparan entre sí. Las medias de decenio no son cifras de un año. Las filas de consumo calculado hacia atrás por Jevons no son observaciones. La serie anual de Warde, de Inglaterra y Gales, no está en la tabla por la licencia (véase más arriba), y la comparación con ella está en la sección siguiente de esta ficha.
@@ -300,38 +307,41 @@ Estos son los tramos de la serie de CHE para el carbón del Reino Unido, por flu
 
 | Años | Estado de la cifra | Fuente |
 |---|---|---|
+| 1750-1799 | Observado, reescalado para empalmar con la fuente siguiente | Mohr y colaboradores, proyección de combustibles fósiles |
 | 1800 | Observado en la fuente | Etemad y Luciani, World Energy Production |
 | 1801-1802 | Repartido entre los países de hoy con una cuota: el total es del territorio histórico | Sin cifra propia de una fuente en esos años: relleno de huecos |
 | 1803 | Repartido entre los países de hoy con una cuota: el total es del territorio histórico | Etemad y Luciani, World Energy Production |
-| 1804-1814 | Sin cifra en la serie |  |
+| 1804-1814 | Observado, reescalado para empalmar con la fuente siguiente | Mohr y colaboradores, proyección de combustibles fósiles |
 | 1815 | Repartido entre los países de hoy con una cuota: el total es del territorio histórico | Mitchell, International Historical Statistics (lectura anterior) |
-| 1816-1829 | Repartido entre los países de hoy con una cuota: el total es del territorio histórico | Sin cifra propia de una fuente en esos años: relleno de huecos |
+| 1816-1829 | Observado, reescalado para empalmar con la fuente siguiente | Mohr y colaboradores, proyección de combustibles fósiles |
 | 1830-1859 | Repartido entre los países de hoy con una cuota: el total es del territorio histórico | Mitchell, International Historical Statistics (lectura anterior) |
 | 1860-1912 | Repartido entre los países de hoy con una cuota: el total es del territorio histórico | Mitchell, International Historical Statistics |
 | 1913-1920 | Repartido entre los países de hoy con una cuota: el total es del territorio histórico | BGS, World Mineral Statistics |
 | 1921-1948 | Observado en la fuente | Mitchell, International Historical Statistics |
 | 1949 | Observado en la fuente | ONU, World Energy Supplies 1929-1950 |
 | 1950-2023 | Observado en la fuente | ONU, Estadísticas de energía (desde 1950) |
-| 2024 | Observado en la fuente | Energy Institute, Statistical Review of World Energy |
+| 2024 | Estimado para rellenar un hueco (método aparte) | Sin cifra propia de una fuente en esos años: relleno de huecos |
 
 **Consumo aparente**
 
 | Años | Estado de la cifra | Fuente |
 |---|---|---|
-| 1816-1920 | Repartido entre los países de hoy con una cuota: el total es del territorio histórico | Calculado desde la producción, las importaciones, las exportaciones, los búnkeres y las existencias |
+| 1804-1920 | Repartido entre los países de hoy con una cuota: el total es del territorio histórico | Calculado desde la producción, las importaciones, las exportaciones, los búnkeres y las existencias |
 | 1921-2024 | Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias) | Calculado desde la producción, las importaciones, las exportaciones, los búnkeres y las existencias |
 
 **Exportaciones**
 
 | Años | Estado de la cifra | Fuente |
 |---|---|---|
+| 1804-1815 | Estimado para rellenar un hueco (método aparte) | Sin cifra propia de una fuente en esos años: relleno de huecos |
 | 1816-1912 | Observado en la fuente | Mitchell, International Historical Statistics |
 | 1913-1919 | Observado en la fuente | BGS, World Mineral Statistics |
 | 1920 | Observado en la fuente | Mitchell, International Historical Statistics |
 | 1921-1944 | Observado en la fuente | BGS, World Mineral Statistics |
-| 1945-1949 | Observado en la fuente | Mitchell, International Historical Statistics |
+| 1945-1948 | Observado en la fuente | Mitchell, International Historical Statistics |
+| 1949 | Observado en la fuente | BGS, World Mineral Statistics |
 | 1950-2023 | Observado en la fuente | ONU, Estadísticas de energía (desde 1950) |
-| 2024 | Observado, reescalado para empalmar con la fuente siguiente | EIA, International Energy Statistics |
+| 2024 | Estimado para rellenar un hueco (método aparte) | Sin cifra propia de una fuente en esos años: relleno de huecos |
 
 **Importaciones**
 
@@ -344,13 +354,12 @@ Estos son los tramos de la serie de CHE para el carbón del Reino Unido, por flu
 | 1913-1914 | Estimado para rellenar un hueco (método aparte) | Sin cifra propia de una fuente en esos años: relleno de huecos |
 | 1915 | Cota mínima: suma de lo que se conoce | Sin cifra propia de una fuente en esos años: relleno de huecos |
 | 1916-1919 | Estimado para rellenar un hueco (método aparte) | Sin cifra propia de una fuente en esos años: relleno de huecos |
-| 1920-1944 | Observado en la fuente | BGS, World Mineral Statistics |
-| 1945-1949 | Observado, reescalado para empalmar con la fuente siguiente | BGS, World Mineral Statistics |
+| 1920-1949 | Observado en la fuente | BGS, World Mineral Statistics |
 | 1950-2023 | Observado en la fuente | ONU, Estadísticas de energía (desde 1950) |
-| 2024 | Observado, reescalado para empalmar con la fuente siguiente | EIA, International Energy Statistics |
+| 2024 | Estimado para rellenar un hueco (método aparte) | Sin cifra propia de una fuente en esos años: relleno de huecos |
 
 
-Entre 1829 y 1830 la producción de CHE cambia de fuente, de Etemad y Luciani, World Energy Production a Mitchell, International Historical Statistics (lectura anterior), y sube un 24,9 %. En una versión anterior de la serie, el estudio previo de la unidad atribuyó la caída de 1829 a un fallo de la cadena de fuentes (estudio previo de la unidad de fósiles, según la línea base del estudio); las series de Warde y de la Aire and Calder suben entre 1829 y 1830, lo que es compatible con tratarla como un artefacto, aunque no es una comprobación directa de la producción nacional (Warde 2007, p. 120; Zylberberg 2014, p. 276). Antes de 1800 la base no tiene cifra de producción, y entre 1800 y 1830 le faltan los años 1804-1814; el siglo XVIII queda fuera de la serie.
+Entre 1829 y 1830 la producción de CHE cambia de fuente, de Mohr y colaboradores, proyección de combustibles fósiles a Mitchell, International Historical Statistics (lectura anterior), y sube un 2,8 %. En una versión anterior de la serie, el estudio previo de la unidad atribuyó la caída de 1829 a un fallo de la cadena de fuentes (estudio previo de la unidad de fósiles, según la línea base del estudio); las series de Warde y de la Aire and Calder suben entre 1829 y 1830, lo que es compatible con tratarla como un artefacto, aunque no es una comprobación directa de la producción nacional (Warde 2007, p. 120; Zylberberg 2014, p. 276). Antes de 1750 la base no tiene cifra de producción, y entre 1750 y 1830 le faltan los años ; el siglo XVIII queda fuera de la serie.
 
 ### Fuentes de la base y por qué se eligen o no
 
@@ -358,16 +367,17 @@ La tabla da, para cada flujo del carbón del Reino Unido, cada fuente de la base
 
 | Flujo | Fuente | Años con cifra | Celdas con cifra | Celdas elegidas | Motivo principal de no elegirla |
 |---|---|---|---|---|---|
-| Producción | Etemad y Luciani, World Energy Production | 1800-1985 | 155 | 4 | Había otra fuente antes en el orden de fuentes. |
+| Producción | Mohr y colaboradores, proyección de combustibles fósiles | 1750-1839 | 90 | 75 | Otro motivo. |
+| Producción | Etemad y Luciani, World Energy Production | 1800-1985 | 155 | 2 | Había otra fuente antes en el orden de fuentes. |
 | Producción | Mitchell, International Historical Statistics (lectura anterior) | 1815-2008 | 180 | 31 | Había otra fuente antes en el orden de fuentes. |
 | Producción | Mitchell, International Historical Statistics | 1815-2008 | 180 | 81 | Había otra fuente antes en el orden de fuentes. |
 | Producción | Statistical Abstract del Reino Unido | 1868-1895 | 27 | 0 | No usada: total incompleto, con productos sin PJ. |
-| Producción | Our World in Data, Energy | 1900-2024 | 125 | 0 | Había otra fuente antes en el orden de fuentes. |
+| Producción | Our World in Data, Energy | 1900-2024 | 125 | 0 | Solo de contraste, por el orden de fuentes. |
 | Producción | BGS, World Mineral Statistics | 1913-2024 | 88 | 8 | Había otra fuente antes en el orden de fuentes. |
 | Producción | Imperial Institute, Statistical Summary (lectura anterior) | 1925-1928 | 3 | 0 | No usada: no tiene años de solape con la serie. |
 | Producción | Darmstadter y otros, Energy in the World Economy (lectura anterior) | 1925-1965 | 15 | 0 | Había otra fuente antes en el orden de fuentes. |
 | Producción | ONU, World Energy Supplies 1929-1950 | 1929-1950 | 4 | 0 | Había otra fuente antes en el orden de fuentes. |
-| Producción | Sociedad de Naciones, materias primas 1939 | 1935-1938 | 2 | 0 | No usada: total incompleto, con productos sin PJ. |
+| Producción | Sociedad de Naciones, materias primas 1939 | 1935-1938 | 2 | 0 | Había otra fuente antes en el orden de fuentes. |
 | Producción | USBM, Minerals Yearbook | 1943-1969 | 13 | 0 | Había otra fuente antes en el orden de fuentes. |
 | Producción | ONU, World Energy Supplies 1929-1950 | 1949-1950 | 2 | 1 | Había otra fuente antes en el orden de fuentes. |
 | Producción | ONU, Estadísticas de energía (desde 1950) | 1950-2023 | 74 | 74 | — |
@@ -384,10 +394,10 @@ La tabla da, para cada flujo del carbón del Reino Unido, cada fuente de la base
 | Importaciones | EIA, International Energy Statistics | 1980-2024 | 45 | 1 | Había otra fuente antes en el orden de fuentes. |
 | Importaciones | UN Comtrade | 1993-2024 | 30 | 0 | Había otra fuente antes en el orden de fuentes. |
 | Exportaciones | Mitchell, International Historical Statistics (lectura anterior) | 1816-2008 | 193 | 0 | Había otra fuente antes en el orden de fuentes. |
-| Exportaciones | Mitchell, International Historical Statistics | 1816-2008 | 193 | 103 | Había otra fuente antes en el orden de fuentes. |
+| Exportaciones | Mitchell, International Historical Statistics | 1816-2008 | 193 | 102 | Había otra fuente antes en el orden de fuentes. |
 | Exportaciones | Statistical Abstract del Reino Unido, búnkeres | 1896-1920 | 16 | 0 | Había otra fuente antes en el orden de fuentes. |
-| Exportaciones | BGS, World Mineral Statistics | 1913-2024 | 91 | 31 | Había otra fuente antes en el orden de fuentes. |
-| Exportaciones | Imperial Institute, Statistical Summary (lectura anterior) | 1923-1925 | 3 | 0 | No usada: no tiene años de solape con la serie. |
+| Exportaciones | BGS, World Mineral Statistics | 1913-2024 | 119 | 32 | Había otra fuente antes en el orden de fuentes. |
+| Exportaciones | Imperial Institute, Statistical Summary (lectura anterior) | 1923-1925 | 3 | 0 | Había otra fuente antes en el orden de fuentes. |
 | Exportaciones | Darmstadter y otros, Energy in the World Economy | 1925-1965 | 15 | 0 | Había otra fuente antes en el orden de fuentes. |
 | Exportaciones | ONU, Estadísticas de energía (desde 1950) | 1950-2023 | 74 | 74 | — |
 | Exportaciones | AIE, World Energy Balances Highlights | 1971-2023 | 53 | 0 | Había otra fuente antes en el orden de fuentes. |
@@ -398,7 +408,7 @@ La tabla da, para cada flujo del carbón del Reino Unido, cada fuente de la base
 | Consumo declarado por la fuente | ONU, World Energy Supplies 1929-1950 | 1949-1950 | 2 | 0 | Había otra fuente antes en el orden de fuentes. |
 | Consumo declarado por la fuente | ONU, Estadísticas de energía (desde 1950) | 1950-2023 | 74 | 74 | — |
 | Consumo declarado por la fuente | Energy Institute, Statistical Review of World Energy | 1965-2024 | 60 | 0 | Había otra fuente antes en el orden de fuentes. |
-| Consumo declarado por la fuente | Our World in Data, Energy | 1965-2024 | 60 | 0 | Había otra fuente antes en el orden de fuentes. |
+| Consumo declarado por la fuente | Our World in Data, Energy | 1965-2024 | 60 | 0 | Solo de contraste, por el orden de fuentes. |
 | Consumo declarado por la fuente | AIE, World Energy Balances Highlights | 1971-2023 | 53 | 0 | Había otra fuente antes en el orden de fuentes. |
 | Consumo declarado por la fuente | EIA, International Energy Statistics | 1980-2024 | 45 | 1 | Había otra fuente antes en el orden de fuentes. |
 | Búnkeres | Statistical Abstract del Reino Unido, búnkeres | 1895-1938 | 43 | 25 | Había otra fuente antes en el orden de fuentes. |
@@ -414,7 +424,7 @@ Dos observaciones sobre lo que la tabla no contiene. El Energy History Project, 
 
 ### Lo que falta
 
-- **La serie de 1750 a 1800 no tiene energía.** La serie de carbón de CHE empieza en 1800; no hay producción en la base para 1700, 1750 ni 1775, y le faltan los años 1804-1814. Por tanto, el CO2 británico de 1750 a 1815 no tiene hoy energía detrás: cualquier estimación de emisiones de esos años no puede apoyarse en esta serie.
+- **La serie de 1750 a 1800 no tiene energía.** La serie de carbón de CHE empieza en 1750; no hay producción en la base para 1700, 1750 ni 1775, y le faltan los años . Por tanto, el CO2 británico de 1750 a 1815 no tiene hoy energía detrás: cualquier estimación de emisiones de esos años no puede apoyarse en esta serie.
 - **Flinn en la próxima versión.** Las cuatro estimaciones de Flinn que publica Mitchell (3.033, 5.314, 8.992 y 15.286 miles de toneladas métricas para 1700, 1750, 1775 y 1800) están en la fuente de la base (Mitchell 2013, cuadro D2 de Europa, nota 5, p. 4010). La unidad de energía prevé incorporarlas en la versión 2.3 de la base (información de la unidad de energía, sin comprobar en el libro). Con ellas, la serie ganaría cifras de producción para esos cuatro años, con las cautelas de las secciones anteriores sobre la base y la tonelada.
 - **Los libros centrales.** Esta es una revisión parcial, sin los libros centrales: faltan por leer Pollard (1980), Flinn (1984), Church (1986 y 1989), Hatcher (1993), Nef (1932) y Mitchell, British Historical Statistics (1988), y entre las obras de segunda prioridad Duckham (1970) para Escocia, Etemad y Luciani (1991), Mohr y colaboradores (2015), Mitchell (1984 y 1992), Hausman (1987), Langton (1972 y 1979), Dietz (1986), Cromar (1978), el Digest of Welsh Historical Statistics, Wrigley (1988) y Fouquet (2008) (estudio del estado de la cuestión sobre el carbón británico, versión 0.1). Hasta leerlos, las cifras de esos autores se citan siempre como las transmite otro.
 - **Escocia, Irlanda y Gales.** Escocia no tiene ninguna obra propia leída ni crítica de sus cifras: solo columnas de Wrigley y de Allen, un porcentaje de Sieferle, el supuesto de Warde y el comercio de 1828 en Holland; Irlanda solo tiene las estimaciones de Kane sin fecha ni fuente explícitas, la cifra de 1864 de Jevons, la historia de una mina y cifras sueltas de importación; y Gales no tiene fuente propia (estudio del estado de la cuestión sobre el carbón británico, versión 0.1). No hay serie de importaciones irlandesas para 1801-1850 (estudio del estado de la cuestión sobre el carbón británico, versión 0.1).
@@ -469,19 +479,19 @@ Obras con texto leído por el estudio y citadas arriba, y, al final, obras nombr
 
 ## Carbón · Producción
 
-En Reino Unido, la producción de carbón sale de Etemad y Luciani, World Energy Production en 1800 y 1803, de Mitchell, International Historical Statistics (lectura anterior) en 1815 y 1830-1859, de Mitchell, International Historical Statistics en 1860-1912 y 1921-1948, de BGS, World Mineral Statistics en 1913-1920, de ONU, World Energy Supplies 1929-1950 en 1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de Energy Institute, Statistical Review of World Energy en 2024. De los 214 años de la serie, 198 tienen cifra de fuente; el resto son 16 años repartidos.
+En Reino Unido, la producción de carbón sale de Mohr y colaboradores, proyección de combustibles fósiles en 1750-1799, 1804-1814 y 1816-1829, de Etemad y Luciani, World Energy Production en 1800 y 1803, de Mitchell, International Historical Statistics (lectura anterior) en 1815 y 1830-1859, de Mitchell, International Historical Statistics en 1860-1912 y 1921-1948, de BGS, World Mineral Statistics en 1913-1920, de ONU, World Energy Supplies 1929-1950 en 1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 275 años de la serie, 272 tienen cifra de fuente; el resto son 2 años repartidos y 1 año estimado.
 
 ### Fuentes
 
 | Fuente | Desde | Hasta | Años | PJ | Licencia |
 |---|---|---|---|---|---|
+| Mohr y colaboradores, proyección de combustibles fósiles | 1750 | 1829 | 75 | 23.793,9 | Licencia sin decidir. |
 | Etemad y Luciani, World Energy Production | 1800 | 1803 | 2 | 683,0 | Las cifras pueden publicarse citando la fuente. |
-| Mitchell, International Historical Statistics (lectura anterior) | 1815 | 1859 | 31 | 40.339,7 | Se cita la fuente; no se redistribuyen sus datos. |
-| Mitchell, International Historical Statistics | 1860 | 1948 | 81 | 383.973,6 | Se cita la fuente; no se redistribuyen sus datos. |
-| BGS, World Mineral Statistics | 1913 | 1920 | 8 | 50.783,0 | Licencia sin decidir. |
+| Mitchell, International Historical Statistics (lectura anterior) | 1815 | 1859 | 31 | 40.340,3 | Se cita la fuente; no se redistribuyen sus datos. |
+| Mitchell, International Historical Statistics | 1860 | 1948 | 81 | 383.976,8 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1913 | 1920 | 8 | 50.783,7 | Se cita la fuente; no se redistribuyen sus datos. |
 | ONU, World Energy Supplies 1929-1950 | 1949 | 1949 | 1 | 5.468,7 | Las cifras pueden publicarse citando la fuente. |
 | ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 183.258,1 | Las cifras pueden publicarse citando la fuente. |
-| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 3,0 | Se cita la fuente; no se redistribuyen sus datos. |
 
 Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
 
@@ -496,31 +506,26 @@ Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: e
 
 ### Cobertura
 
-- Observado en la fuente: 105 años (46,7 % de los años de la serie).
-- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 109 años (48,4 % de los años de la serie).
-- Sin dato: 11 años (4,9 % de los años de la serie).
+- Observado en la fuente: 104 años (37,8 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 75 años (27,3 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (0,4 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 95 años (34,5 % de los años de la serie).
 
 ### Relleno de huecos
 
-- 1801-1802: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1800-1803. La cifra está dentro de una suma de partes o de un reparto.
-- 1816: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1815. Serie guía: Etemad y Luciani, World Energy Production. La cifra está dentro de una suma de partes o de un reparto.
-- 1817-1819: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1815. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
-- 1820: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1815. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
-- 1821-1824: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1826. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
-- 1825: Retropolación antes de la primera cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1826. Serie guía: Etemad y Luciani, World Energy Production. La cifra está dentro de una suma de partes o de un reparto.
-- 1827-1828: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1826-1829. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1801-1802: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1800-1803. La cifra está dentro de una suma de partes o de un reparto.
+- 2024: Cifra provisional de 2024: la de 2023 movida con el crecimiento de una sola fuente para todos los términos del balance, para no mezclar fuentes. Además: con el crecimiento del proxy mantenido aunque superaba el tope anual, porque su nivel coincide con el de la serie en el año base. Año de anclaje: 2023. Serie guía: Energy Institute, Statistical Review of World Energy.
 
 ## Carbón · Importaciones
 
-En Reino Unido, las importaciones de carbón salen de BGS, World Mineral Statistics en 1920-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 182 años de la serie, 105 tienen cifra de fuente; el resto son 70 años estimados y 7 años de cota mínima.
+En Reino Unido, las importaciones de carbón salen de BGS, World Mineral Statistics en 1920-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 182 años de la serie, 104 tienen cifra de fuente; el resto son 71 años estimados y 7 años de cota mínima.
 
 ### Fuentes
 
 | Fuente | Desde | Hasta | Años | PJ | Licencia |
 |---|---|---|---|---|---|
-| BGS, World Mineral Statistics | 1920 | 1949 | 30 | 755,5 | Licencia sin decidir. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 30 | 754,7 | Se cita la fuente; no se redistribuyen sus datos. |
 | ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 26.053,4 | Las cifras pueden publicarse citando la fuente. |
-| EIA, International Energy Statistics | 2024 | 2024 | 1 | 46,7 | Las cifras pueden publicarse citando la fuente. |
 
 Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
 
@@ -532,10 +537,9 @@ Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: e
 
 ### Cobertura
 
-- Observado en la fuente: 99 años (54,4 % de los años de la serie).
-- Observado, reescalado para empalmar con la fuente siguiente: 6 años (3,3 % de los años de la serie).
+- Observado en la fuente: 104 años (57,1 % de los años de la serie).
 - Cota mínima: suma de lo que se conoce: 7 años (3,8 % de los años de la serie).
-- Estimado para rellenar un hueco (método aparte): 70 años (38,5 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 71 años (39,0 % de los años de la serie).
 
 ### Relleno de huecos
 
@@ -546,21 +550,20 @@ Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: e
 - 1913-1914: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1912-1915. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
 - 1915: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
 - 1916-1917: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1915. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
-- 1918: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1920. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
-- 1919: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1920. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1918-1919: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1920. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 2024: Cifra provisional de 2024: la de 2023 movida con el crecimiento de una sola fuente para todos los términos del balance, para no mezclar fuentes. Año de anclaje: 2023. Serie guía: Energy Institute, Statistical Review of World Energy.
 
 ## Carbón · Exportaciones
 
-En Reino Unido, las exportaciones de carbón salen de Mitchell, International Historical Statistics en 1816-1912, 1920 y 1945-1949, de BGS, World Mineral Statistics en 1913-1919 y 1921-1944, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 209 años de la serie, todos tienen cifra de fuente.
+En Reino Unido, las exportaciones de carbón salen de Mitchell, International Historical Statistics en 1816-1912, 1920 y 1945-1948, de BGS, World Mineral Statistics en 1913-1919, 1921-1944 y 1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 221 años de la serie, 208 tienen cifra de fuente; el resto son 13 años estimados.
 
 ### Fuentes
 
 | Fuente | Desde | Hasta | Años | PJ | Licencia |
 |---|---|---|---|---|---|
-| Mitchell, International Historical Statistics | 1816 | 1949 | 103 | 41.010,6 | Se cita la fuente; no se redistribuyen sus datos. |
-| BGS, World Mineral Statistics | 1913 | 1944 | 31 | 30.890,2 | Licencia sin decidir. |
+| Mitchell, International Historical Statistics | 1816 | 1948 | 102 | 40.656,9 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1913 | 1949 | 32 | 31.244,0 | Se cita la fuente; no se redistribuyen sus datos. |
 | ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 5.703,7 | Las cifras pueden publicarse citando la fuente. |
-| EIA, International Energy Statistics | 2024 | 2024 | 1 | 27,6 | Las cifras pueden publicarse citando la fuente. |
 
 Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
 
@@ -572,12 +575,13 @@ Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: e
 
 ### Cobertura
 
-- Observado en la fuente: 208 años (99,5 % de los años de la serie).
-- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,5 % de los años de la serie).
+- Observado en la fuente: 208 años (94,1 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 13 años (5,9 % de los años de la serie).
 
 ### Relleno de huecos
 
-Esta serie no tiene años rellenados.
+- 1804-1815: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1816. Serie guía: la producción del territorio.
+- 2024: Cifra provisional de 2024: la de 2023 movida con el crecimiento de una sola fuente para todos los términos del balance, para no mezclar fuentes. Además: con el crecimiento limitado: el del proxy se salía de la banda de ×0,5 a ×2 por año y se usó el crecimiento de su región. Año de anclaje: 2023. Serie guía: Energy Institute, Statistical Review of World Energy.
 
 ## Carbón · Consumo aparente
 
@@ -589,8 +593,8 @@ No hay ejemplos de lectura en un PDF para esta serie.
 
 ### Cobertura
 
-- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 104 años (49,8 % de los años de la serie).
-- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 105 años (50,2 % de los años de la serie).
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 104 años (47,1 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 117 años (52,9 % de los años de la serie).
 
 ### Relleno de huecos
 
@@ -598,17 +602,16 @@ Esta serie no tiene años rellenados.
 
 ## Petróleo · Producción
 
-En Reino Unido, la producción de petróleo sale de BGS, World Mineral Statistics en 1913-1938 y 1970-1972, de Our World in Data, Energy en 1939-1940, de USBM, Minerals Yearbook en 1941-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-1969 y 1975-2023 y de EIA, International Energy Statistics en 1973-1974 y 2024. De los 146 años de la serie, 112 tienen cifra de fuente; el resto son 34 años repartidos.
+En Reino Unido, la producción de petróleo sale de BGS, World Mineral Statistics en 1913-1938 y 1970-1972, de USBM, Minerals Yearbook en 1941-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-1969 y 1975-2023 y de EIA, International Energy Statistics en 1973-1974 y 2024. De los 165 años de la serie, 110 tienen cifra de fuente; el resto son 53 años repartidos y 2 años de cota mínima.
 
 ### Fuentes
 
 | Fuente | Desde | Hasta | Años | PJ | Licencia |
 |---|---|---|---|---|---|
-| BGS, World Mineral Statistics | 1913 | 1972 | 29 | 224,3 | Licencia sin decidir. |
-| Our World in Data, Energy | 1939 | 1940 | 2 | 0,9 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1913 | 1972 | 29 | 224,3 | Se cita la fuente; no se redistribuyen sus datos. |
 | USBM, Minerals Yearbook | 1941 | 1949 | 9 | 25,6 | Las cifras pueden publicarse citando la fuente. |
 | ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 69 | 175.850,7 | Las cifras pueden publicarse citando la fuente. |
-| EIA, International Energy Statistics | 1973 | 2024 | 3 | 1.324,6 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 1973 | 2024 | 3 | 1.272,9 | Las cifras pueden publicarse citando la fuente. |
 
 Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
 
@@ -623,93 +626,81 @@ Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: e
 
 ### Cobertura
 
-- Observado en la fuente: 83 años (56,8 % de los años de la serie).
-- Observado, reescalado para empalmar con la fuente siguiente: 3 años (2,1 % de los años de la serie).
-- Observado, sin año de solape para empalmar: 18 años (12,3 % de los años de la serie).
-- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 42 años (28,8 % de los años de la serie).
+- Observado en la fuente: 84 años (50,9 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 18 años (10,9 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 2 años (1,2 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 61 años (37,0 % de los años de la serie).
 
 ### Relleno de huecos
 
-- 1879: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1913. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
-- 1880-1881: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1913. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
-- 1882-1889: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1913. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
-- 1890: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1913. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
-- 1891-1894: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1913. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
-- 1895-1912: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1913. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1860: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1913. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1861-1869: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1913. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1870-1871: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1913. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1872-1912: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1913. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1939-1940: Cota mínima de un total incompleto: suma de los productos que tienen PJ. Serie guía: BGS, World Mineral Statistics.
 
 ## Petróleo · Importaciones
 
-En Reino Unido, las importaciones de petróleo salen de Mitchell, International Historical Statistics en 1856-1859, 1861-1874, 1876-1919 y 1925-1927, de BGS, World Mineral Statistics en 1920-1924 y 1928-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 169 años de la serie, 166 tienen cifra de fuente; el resto son 2 años estimados y 1 año de espejo.
+En Reino Unido, las importaciones de petróleo salen de Mitchell, International Historical Statistics en 1856-1859, 1861-1874 y 1876-1919, de Departamento de Seguridad Energética y Cero Neto (Reino Unido), Crude oil and petroleum: production, imports and exports en 1920-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 169 años de la serie, 166 tienen cifra de fuente; el resto son 3 años estimados.
 
 ### Fuentes
 
 | Fuente | Desde | Hasta | Años | PJ | Licencia |
 |---|---|---|---|---|---|
-| Mitchell, International Historical Statistics | 1856 | 1927 | 65 | 2.753,9 | Se cita la fuente; no se redistribuyen sus datos. |
-| BGS, World Mineral Statistics | 1920 | 1949 | 27 | 12.258,0 | Licencia sin decidir. |
+| Mitchell, International Historical Statistics | 1856 | 1919 | 62 | 1.998,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| Departamento de Seguridad Energética y Cero Neto (Reino Unido), Crude oil and petroleum: production, imports and exports | 1920 | 1949 | 30 | 13.641,4 | Licencia sin decidir. |
 | ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 227.802,6 | Las cifras pueden publicarse citando la fuente. |
 
 Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
 
 ### Ver en la fuente
 
-- BGS, World Mineral Statistics, 1944: cifra impresa 20.073.321 Long tons, página 236 (dos lectores automáticos independientes que coinciden).
-- BGS, World Mineral Statistics, 1948: cifra impresa 16.998.976 Long tons, página 236 (dos lectores automáticos independientes que coinciden).
-- BGS, World Mineral Statistics, 1949: cifra impresa 16.586.322 Long tons, página 236 (dos lectores automáticos independientes que coinciden).
+No hay ejemplos de lectura en un PDF para esta serie.
 
 ### Cobertura
 
-- Observado en la fuente: 78 años (46,2 % de los años de la serie).
-- Observado, reescalado para empalmar con la fuente siguiente: 88 años (52,1 % de los años de la serie).
-- Estimado desde lo que declara el país socio: 1 año (0,6 % de los años de la serie).
-- Estimado para rellenar un hueco (método aparte): 2 años (1,2 % de los años de la serie).
+- Observado en la fuente: 166 años (98,2 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 3 años (1,8 % de los años de la serie).
 
 ### Relleno de huecos
 
-- 1860: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1859-1861.
-- 1875: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1874-1876.
-- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+- 1860: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1859-1861.
+- 1875: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1874-1876.
+- 2024: Cifra provisional de 2024: la de 2023 movida con el crecimiento de lo que declaran los socios comerciales. Año de anclaje: 2023. Serie guía: lo que declaran los socios comerciales.
 
 ## Petróleo · Exportaciones
 
-En Reino Unido, las exportaciones de petróleo salen de BGS, World Mineral Statistics en 1920-1924, 1928-1930 y 1932-1949, de Mitchell, International Historical Statistics en 1925-1927 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 142 años de la serie, 103 tienen cifra de fuente; el resto son 31 años estimados, 7 años de cota mínima y 1 año de espejo.
+En Reino Unido, las exportaciones de petróleo salen de Departamento de Seguridad Energética y Cero Neto (Reino Unido), Crude oil and petroleum: production, imports and exports en 1890, 1900, 1910 y 1920-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 142 años de la serie, 107 tienen cifra de fuente; el resto son 35 años estimados.
 
 ### Fuentes
 
 | Fuente | Desde | Hasta | Años | PJ | Licencia |
 |---|---|---|---|---|---|
-| BGS, World Mineral Statistics | 1920 | 1949 | 26 | 326,5 | Licencia sin decidir. |
-| Mitchell, International Historical Statistics | 1925 | 1927 | 3 | 91,7 | Se cita la fuente; no se redistribuyen sus datos. |
+| Departamento de Seguridad Energética y Cero Neto (Reino Unido), Crude oil and petroleum: production, imports and exports | 1890 | 1949 | 33 | 542,0 | Licencia sin decidir. |
 | ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 170.261,9 | Las cifras pueden publicarse citando la fuente. |
 
 Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
 
 ### Ver en la fuente
 
-- BGS, World Mineral Statistics, 1937: cifra impresa 508.677 Long tons, página 292 (dos lectores automáticos independientes que coinciden).
-- BGS, World Mineral Statistics, 1935: cifra impresa 499.286 Long tons, página 287 (dos lectores automáticos independientes que coinciden).
-- BGS, World Mineral Statistics, 1938: cifra impresa 473.992 Long tons, página 292 (dos lectores automáticos independientes que coinciden).
+No hay ejemplos de lectura en un PDF para esta serie.
 
 ### Cobertura
 
 - Observado en la fuente: 78 años (54,9 % de los años de la serie).
-- Observado, reescalado para empalmar con la fuente siguiente: 25 años (17,6 % de los años de la serie).
-- Estimado desde lo que declara el país socio: 1 año (0,7 % de los años de la serie).
-- Cota mínima: suma de lo que se conoce: 7 años (4,9 % de los años de la serie).
-- Estimado para rellenar un hueco (método aparte): 31 años (21,8 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 29 años (20,4 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 35 años (24,6 % de los años de la serie).
 
 ### Relleno de huecos
 
-- 1883-1900: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1901. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
-- 1901-1905: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
-- 1906-1910: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1905-1911. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
-- 1911: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
-- 1912: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1911-1913. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
-- 1913: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
-- 1914-1916: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1913. Serie guía: la producción del territorio.
-- 1917-1919: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1920. Serie guía: la producción del territorio.
-- 1931: Tendencia de la misma variable en otra fuente, anclada en dos cifras. Años de anclaje: 1930-1932. Serie guía: Mitchell, International Historical Statistics.
-- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+- 1883-1889: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1890. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1891-1899: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1890-1900. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1901-1904: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1900-1910. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1905: Tendencia del índice de la región, anclada en dos cifras. Además: elevada a la cota que declaran los socios cuando la estimación quedaba por debajo. Años de anclaje: 1900-1910. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1906-1909: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1900-1910. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1911-1913: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1910-1920. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1914-1919: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1910-1920. Serie guía: la producción del territorio.
+- 2024: Cifra provisional de 2024: la de 2023 movida con el crecimiento de lo que declaran los socios comerciales. Año de anclaje: 2023. Serie guía: lo que declaran los socios comerciales.
 
 ## Petróleo · Consumo aparente
 
@@ -721,8 +712,8 @@ No hay ejemplos de lectura en un PDF para esta serie.
 
 ### Cobertura
 
-- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 104 años (71,2 % de los años de la serie).
-- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 42 años (28,8 % de los años de la serie).
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 104 años (63,8 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 59 años (36,2 % de los años de la serie).
 
 ### Relleno de huecos
 
@@ -730,16 +721,15 @@ Esta serie no tiene años rellenados.
 
 ## Gas · Producción
 
-En Reino Unido, la producción de gas sale de Mitchell, International Historical Statistics en 1913-1919, 1924 y 1945-1949, de BGS, World Mineral Statistics en 1920-1923, 1925-1944 y 1966, de ONU, Estadísticas de energía (desde 1950) en 1950-1965 y 1967-2023 y de Energy Institute, Statistical Review of World Energy en 2024. De los 112 años de la serie, todos tienen cifra de fuente.
+En Reino Unido, la producción de gas sale de Mitchell, International Historical Statistics en 1913-1919, 1924 y 1945-1949, de BGS, World Mineral Statistics en 1920-1923, 1925-1944 y 1966 y de ONU, Estadísticas de energía (desde 1950) en 1950-1965 y 1967-2023. De los 112 años de la serie, 111 tienen cifra de fuente; el resto es 1 año estimado.
 
 ### Fuentes
 
 | Fuente | Desde | Hasta | Años | PJ | Licencia |
 |---|---|---|---|---|---|
 | Mitchell, International Historical Statistics | 1913 | 1949 | 13 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
-| BGS, World Mineral Statistics | 1920 | 1966 | 25 | 0,2 | Licencia sin decidir. |
+| BGS, World Mineral Statistics | 1920 | 1966 | 25 | 0,2 | Se cita la fuente; no se redistribuyen sus datos. |
 | ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 73 | 105.788,8 | Las cifras pueden publicarse citando la fuente. |
-| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 1.104,9 | Se cita la fuente; no se redistribuyen sus datos. |
 
 Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
 
@@ -752,25 +742,24 @@ Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: e
 ### Cobertura
 
 - Observado en la fuente: 73 años (65,2 % de los años de la serie).
-- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,9 % de los años de la serie).
 - Observado, sin año de solape para empalmar: 23 años (20,5 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (0,9 % de los años de la serie).
 - Cero impreso en la fuente: 14 años (12,5 % de los años de la serie).
 - Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 1 año (0,9 % de los años de la serie).
 
 ### Relleno de huecos
 
-Esta serie no tiene años rellenados.
+- 2024: Cifra provisional de 2024: la de 2023 movida con el crecimiento de una sola fuente para todos los términos del balance, para no mezclar fuentes. Año de anclaje: 2023. Serie guía: Energy Institute, Statistical Review of World Energy.
 
 ## Gas · Importaciones
 
-En Reino Unido, las importaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1959-2023 y de EIA, International Energy Statistics en 2024. De los 216 años de la serie, 66 tienen cifra de fuente; el resto son 150 años con cero por regla.
+En Reino Unido, las importaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 225 años de la serie, 74 tienen cifra de fuente; el resto son 150 años con cero por regla y 1 año estimado.
 
 ### Fuentes
 
 | Fuente | Desde | Hasta | Años | PJ | Licencia |
 |---|---|---|---|---|---|
-| ONU, Estadísticas de energía (desde 1950) | 1959 | 2023 | 65 | 36.667,1 | Las cifras pueden publicarse citando la fuente. |
-| EIA, International Energy Statistics | 2024 | 2024 | 1 | 1.485,5 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 36.667,1 | Las cifras pueden publicarse citando la fuente. |
 
 Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
 
@@ -780,25 +769,25 @@ No hay ejemplos de lectura en un PDF para esta serie.
 
 ### Cobertura
 
-- Observado en la fuente: 63 años (28,0 % de los años de la serie).
-- Cero impreso en la fuente: 3 años (1,3 % de los años de la serie).
+- Observado en la fuente: 62 años (27,6 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (0,4 % de los años de la serie).
+- Cero impreso en la fuente: 12 años (5,3 % de los años de la serie).
 - Cero puesto por una regla, sin cifra impresa: 150 años (66,7 % de los años de la serie).
-- Sin dato: 9 años (4,0 % de los años de la serie).
 
 ### Relleno de huecos
 
-Esta serie no tiene años rellenados.
+- 2024: Cifra provisional de 2024: la de 2023 movida con el crecimiento de una sola fuente para todos los términos del balance, para no mezclar fuentes. Año de anclaje: 2023. Serie guía: Energy Institute, Statistical Review of World Energy.
 
 ## Gas · Exportaciones
 
-En Reino Unido, las exportaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1992-2023 y de EIA, International Energy Statistics en 2024. De los 198 años de la serie, 33 tienen cifra de fuente; el resto son 165 años con cero por regla.
+En Reino Unido, las exportaciones de gas salen de AIE, World Energy Balances Highlights en 1988-1991 y de ONU, Estadísticas de energía (desde 1950) en 1992-2023. De los 202 años de la serie, 36 tienen cifra de fuente; el resto son 165 años con cero por regla y 1 año estimado.
 
 ### Fuentes
 
 | Fuente | Desde | Hasta | Años | PJ | Licencia |
 |---|---|---|---|---|---|
+| AIE, World Energy Balances Highlights | 1988 | 1991 | 4 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
 | ONU, Estadísticas de energía (desde 1950) | 1992 | 2023 | 32 | 10.924,5 | Las cifras pueden publicarse citando la fuente. |
-| EIA, International Energy Statistics | 2024 | 2024 | 1 | 383,9 | Las cifras pueden publicarse citando la fuente. |
 
 Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
 
@@ -808,13 +797,15 @@ No hay ejemplos de lectura en un PDF para esta serie.
 
 ### Cobertura
 
-- Observado en la fuente: 33 años (14,7 % de los años de la serie).
+- Observado en la fuente: 32 años (14,2 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (0,4 % de los años de la serie).
+- Cero impreso en la fuente: 4 años (1,8 % de los años de la serie).
 - Cero puesto por una regla, sin cifra impresa: 165 años (73,3 % de los años de la serie).
-- Sin dato: 27 años (12,0 % de los años de la serie).
+- Sin dato: 23 años (10,2 % de los años de la serie).
 
 ### Relleno de huecos
 
-Esta serie no tiene años rellenados.
+- 2024: Cifra provisional de 2024: la de 2023 movida con el crecimiento de una sola fuente para todos los términos del balance, para no mezclar fuentes. Año de anclaje: 2023. Serie guía: Energy Institute, Statistical Review of World Energy.
 
 ## Gas · Consumo aparente
 
@@ -846,7 +837,7 @@ Fuentes con datos de energía de Reino Unido que tenemos en casa, entren ya en l
 | DESNZ, Historical coal data: producción, disponibilidad y consumo 1853-2025 | 1853-2025 | producción, comercio y consumo de carbón | Extraída | No | Extraída; aún no comparada con la serie: está en la cola de la versión 2.3. |
 | Mineral Statistics of the United Kingdom (R. Hunt) | 1855-1879 | energía de carbón | Extraída | No | Extraída; aún no comparada con la serie: está en la cola de la versión 2.3. |
 | DESNZ, Historical gas data: producción, consumo y entradas de combustible desde 1882 | 1882-2025 | producción y consumo de gas | Extraída | No | Extraída; aún no comparada con la serie: está en la cola de la versión 2.3. |
-| DESNZ, petróleo crudo y productos: producción, importaciones y exportaciones desde 1890 | 1890-2025 | producción y comercio de petróleo | Extraída | No | Extraída; aún no comparada con la serie: está en la cola de la versión 2.3. |
+| DESNZ, petróleo crudo y productos: producción, importaciones y exportaciones desde 1890 | 1890-2025 | producción y comercio de petróleo | Extraída | Sí | Entra ya en la serie. |
 | Annual Abstract of Statistics (CSO), nº 84-98 | 1935-1961 | energía de carbón | Extraída | No | Extraída; aún no comparada con la serie: está en la cola de la versión 2.3. |
 | Commerce and Navigation of the United States: exportaciones de EE. UU. a este país, espejo de sus importaciones | 1890-1930 | exportaciones de EE. UU. de carbón y petróleo | Extraída | No | Extraída; aún no comparada con la serie: está en la cola de la versión 2.3. El 33 % de sus cifras de combustibles queda con duda de lectura. |
 
@@ -924,7 +915,7 @@ Esta sección compara el CO₂ de la quema de carbón, petróleo y gas de Reino 
 
 Tomamos como referencia la serie de CO₂ fósil del Global Carbon Project (GCP, edición 2026v11; Andrew y Peters 2026), que viene del CDIAC: parte de CDIAC‑FF (Gilfillan y Marland 2021; «CDIAC‑FF's data extended by growth rates derived from EI energy data effectively forms the starting point of GCP's dataset.», Andrew y Peters 2026, 5), cuya serie nacional anterior a 1950 es la de Andres et al. 1999. Desde 1950 es una serie muy fiable y CHE toma su cifra: el CO₂ de carbón, petróleo, gas y cemento de CHE es el del GCP tal cual, con tres excepciones: las antorchas de los años anteriores al primero en que el GCP las da (149 países, 1.184 Mt), el término «otros fósiles» desde 1970, que CHE estima con CEDS donde el GCP no lo da (202 países, 5.198 Mt), y una corrección a mano (gas de Argentina en 1950). Antes de 1950 las series históricas del GCP son limitadas: salen de la producción de Etemad y Luciani y del comercio de Mitchell, sin búnkeres ni variación de existencias («Note that for the pre-1950 time series the last two terms are set to zero since the original references contain no information on these transactions.», Andres et al. 1999, 760-761) y sin comercio donde Mitchell no lo trae. Por eso CHE construye la suya con el mismo método, energía por factores de emisión, desde su propia base de energía, y de 1949 hacia atrás hasta 1940 acerca su factor al que implica el GCP para que la serie empalme sin salto en 1950. Reino Unido: antes de 1950 CHE suma 39.354 Mt de CO₂ de carbón, petróleo y gas y el GCP 39.249 Mt, así que las dos sumas difieren menos de un 1 %. Desde 1950 las dos series son la misma cifra. CHE estima también el término «otros fósiles» de 1970-1989 con CEDS (29,2 Mt).
 
-**Tipo de país: por lo general, igual.** Antes de 1950, las diferencias por combustible y periodo, sumadas sin signo, son 1.729 Mt, un 4,4 % del GCP de esos años. Vienen sobre todo de los búnkeres y la variación de existencias, que el GCP no resta antes de 1950 (46,1 % de ellas).
+**Tipo de país: por lo general, igual.** Antes de 1950, las diferencias por combustible y periodo, sumadas sin signo, son 1.729 Mt, un 4,4 % del GCP de esos años. Vienen sobre todo de los factores, la cifra de producción o el territorio (45,1 % de ellas), no del comercio.
 
 #### Empalme en 1950
 
@@ -958,13 +949,13 @@ En Reino Unido, según cómo casa el GCP con nuestras lecturas de producción y 
 Antes de 1950, el CO₂ de CHE sale del consumo aparente de esta base, con el comercio: producción más importaciones menos exportaciones, búnkeres y variación de existencias, por los factores de emisión; desde 1950 toma, en general, el GCP. Nuestro comercio antes de 1950 sale, por tramos, de:
 
 - Carbón: importación, BGS, World Mineral Statistics (1900-1929 y 1930-1949); exportación, Mitchell, International Historical Statistics (1800-1849 y 1850-1899) y BGS, World Mineral Statistics (1900-1929 y 1930-1949).
-- Petróleo: importación, Mitchell, International Historical Statistics (1850-1899 y 1900-1929) y BGS, World Mineral Statistics (1930-1949); exportación, Mitchell, International Historical Statistics (1900-1929) y BGS, World Mineral Statistics (1930-1949).
+- Petróleo: importación, Mitchell, International Historical Statistics (1850-1899) y Departamento de Seguridad Energética y Cero Neto (Reino Unido), Crude oil and petroleum: production, imports and exports (1900-1929 y 1930-1949); exportación, Departamento de Seguridad Energética y Cero Neto (Reino Unido), Crude oil and petroleum: production, imports and exports (1850-1899, 1900-1929 y 1930-1949).
 - Gas: importación, sin cifras con fuente en la base; exportación, sin cifras con fuente en la base.
 
 #### Si Mitchell no trae comercio
 
-- Carbón: de los 134 años con energía antes de 1950, Mitchell trae importación en 0 y exportación en 134.
-- Petróleo: de los 71 años con energía antes de 1950, Mitchell trae importación en 71 y exportación en 30.
+- Carbón: de los 146 años con energía antes de 1950, Mitchell trae importación en 0 y exportación en 134.
+- Petróleo: de los 88 años con energía antes de 1950, Mitchell trae importación en 87 y exportación en 30.
 - Gas: Mitchell no trae comercio de este país en ninguno de los 24 años con energía antes de 1950, así que el GCP no puede tenerlo de esa fuente; 0 de esos años los cuenta como producción sin comercio. CHE tampoco tiene comercio de ese combustible distinto de cero en esos años.
 
 #### Saltos de la serie del GCP hasta 1960
@@ -973,8 +964,8 @@ Salto en la serie del GCP: su cifra cambia respecto del año anterior en un coci
 
 | Año | Combustible | Cambio (Mt) | Cambio (%) | Coincide con | Origen de la cifra del GCP |
 |---|---|---|---|---|---|
-| 1830 | Carbón | +14,5 | +27,2 | Sigue a la producción del país, que el GCP cuenta como consumo sin restar el comercio | Otra fuente del GCP (ver su etiqueta) |
-| 1830 | Total de carbón, petróleo y gas | +14,5 | +27,2 | Sigue a la producción del país, que el GCP cuenta como consumo sin restar el comercio | Varios orígenes: ver cada combustible |
+| 1830 | Carbón | +14,5 | +27,2 | Otro cambio brusco, sin causa identificada aquí | Otra fuente del GCP (ver su etiqueta) |
+| 1830 | Total de carbón, petróleo y gas | +14,5 | +27,2 | Otro cambio brusco, sin causa identificada aquí | Varios orígenes: ver cada combustible |
 | 1921 | Carbón | −151,9 | −32,3 | Sigue al consumo de energía del país en nuestra base: un cambio real del uso | CDIAC: producción y comercio de Mitchell |
 | 1921 | Total de carbón, petróleo y gas | −148,3 | −30,9 | Sigue a la producción del país, que el GCP cuenta como consumo sin restar el comercio | Varios orígenes: ver cada combustible |
 | 1922 | Carbón | +107,7 | +33,8 | Sigue al consumo de energía del país en nuestra base: un cambio real del uso | CDIAC: producción y comercio de Mitchell |
@@ -1015,10 +1006,10 @@ Entre 1750 y 1949, CHE suma 39.354 Mt y el GCP 39.249 Mt: CHE queda un 0,3 % por
 | Periodo | CHE (Mt) | GCP (Mt) | CHE − GCP (Mt) | Diferencia (%) | Años sin energía (Mt) | CHE frente a energía × factores (Mt) | Energía × factores frente al GCP (Mt) |
 |---|---|---|---|---|---|---|---|
 | 1750-1799 | 804,9 | 754,9 | +50,0 | +6,6 | +50,0 | 0 | 0 |
-| 1800-1849 | 3.192 | 2.835 | +357,3 | +12,6 | +35,3 | −75,1 | +397,1 |
-| 1850-1899 | 13.182 | 12.740 | +441,8 | +3,5 | 0 | +168,7 | +273,1 |
-| 1900-1929 | 12.953 | 13.559 | −606,5 | −4,5 | 0 | +115,5 | −721,9 |
-| 1930-1949 | 9.222 | 9.360 | −138,4 | −1,5 | 0 | −129,0 | −9,35 |
+| 1800-1849 | 3.192 | 2.835 | +357,3 | +12,6 | +7,99 | −168,0 | +517,3 |
+| 1850-1899 | 13.182 | 12.740 | +441,8 | +3,5 | 0 | +175,1 | +266,7 |
+| 1900-1929 | 12.953 | 13.559 | −606,5 | −4,5 | 0 | +115,1 | −721,6 |
+| 1930-1949 | 9.222 | 9.360 | −138,4 | −1,5 | 0 | −128,2 | −10,2 |
 
 En los 10 años previos a 1950, CHE ajusta el factor para empalmar con el GCP de 1950; esa parte cae en «CHE frente a energía × factores».
 
@@ -1027,19 +1018,19 @@ En los 10 años previos a 1950, CHE ajusta el factor para empalmar con el GCP de
 | Periodo | Combustible | CHE (Mt) | GCP (Mt) | Energía × factores (Mt) | CHE − GCP (Mt) | Diferencia (%) |
 |---|---|---|---|---|---|---|
 | 1750-1799 | Carbón | 804,9 | 754,9 | 0 | +50,0 | +6,6 |
-| 1800-1849 | Carbón | 3.192 | 2.835 | 2.700 | +357,3 | +12,6 |
-| 1850-1899 | Carbón | 13.151 | 12.709 | 12.985 | +442,6 | +3,5 |
-| 1850-1899 | Petróleo | 31,0 | 31,8 | 28,2 | −0,812 | −2,6 |
-| 1900-1929 | Carbón | 12.689 | 13.285 | 12.575 | −595,4 | −4,5 |
-| 1900-1929 | Petróleo | 263,1 | 274,2 | 262,1 | −11,1 | −4,1 |
+| 1800-1849 | Carbón | 3.192 | 2.835 | 3.232 | +357,3 | +12,6 |
+| 1850-1899 | Carbón | 13.151 | 12.709 | 12.973 | +442,6 | +3,5 |
+| 1850-1899 | Petróleo | 31,0 | 31,8 | 34,3 | −0,812 | −2,6 |
+| 1900-1929 | Carbón | 12.689 | 13.285 | 12.566 | −595,4 | −4,5 |
+| 1900-1929 | Petróleo | 263,1 | 274,2 | 271,2 | −11,1 | −4,1 |
 | 1900-1929 | Gas | 0,001 | 0 | 0,001 | +0,001 | - |
-| 1930-1949 | Carbón | 8.543 | 8.748 | 8.650 | −205,2 | −2,3 |
-| 1930-1949 | Petróleo | 678,2 | 611,4 | 701,0 | +66,8 | +10,9 |
+| 1930-1949 | Carbón | 8.543 | 8.748 | 8.649 | −205,2 | −2,3 |
+| 1930-1949 | Petróleo | 678,2 | 611,4 | 700,2 | +66,8 | +10,9 |
 | 1930-1949 | Gas | 0,007 | 0,011 | 0,006 | −0,004 | −39,4 |
 
 #### Por qué hay diferencias grandes
 
-- 1800-1849: CHE queda un 12,6 % por encima del GCP (3.192 Mt frente a 2.835 Mt). De la diferencia, +397,1 Mt vienen de la energía y de los factores: en los años con energía, la energía por los factores da 2.700 Mt y el GCP 2.303 Mt; en carbón, con nuestra energía el GCP implica 80,7 t/TJ frente a los 94,6 t/TJ del método. Con los datos de esta base no se puede separar la diferencia de energía de la de factor. Además, en ese periodo el 100,0 % de la energía de este país llega a las fronteras de hoy por reparto de un territorio histórico mayor (United Kingdom (to 1921)); el GCP puede usar otras fronteras para esos años.
+- 1800-1849: CHE queda un 12,6 % por encima del GCP (3.192 Mt frente a 2.835 Mt). De la diferencia, +517,3 Mt vienen de la energía y de los factores: en los años con energía, la energía por los factores da 3.232 Mt y el GCP 2.714 Mt; en carbón, con nuestra energía el GCP implica 79,5 t/TJ frente a los 94,6 t/TJ del método. Con los datos de esta base no se puede separar la diferencia de energía de la de factor. Además, en ese periodo el 100,0 % de la energía de este país llega a las fronteras de hoy por reparto de un territorio histórico mayor (United Kingdom (to 1921)); el GCP puede usar otras fronteras para esos años.
 
 ### Desde 1950: control de la energía de CHE
 
@@ -1053,17 +1044,17 @@ Desde 1950, CHE usa las cifras nacionales del GCP, así que CHE y GCP coinciden.
 | 1975-1999 | Carbón | 5.741 | 5.894 | +152,6 | +2,7 | 92,2 | 94,6 | 25 |
 | 1975-1999 | Petróleo | 5.514 | 6.002 | +487,9 | +8,8 | 66,3 | 72,2 | 25 |
 | 1975-1999 | Gas | 2.949 | 2.897 | −52,8 | −1,8 | 56,0 | 55,0 | 25 |
-| 2000-2024 | Carbón | 2.426 | 2.442 | +16,5 | +0,7 | 94,0 | 94,6 | 25 |
-| 2000-2024 | Petróleo | 4.424 | 4.704 | +279,8 | +6,3 | 67,9 | 72,2 | 25 |
-| 2000-2024 | Gas | 4.361 | 4.187 | −173,8 | −4,0 | 57,3 | 55,0 | 25 |
+| 2000-2024 | Carbón | 2.426 | 2.446 | +20,0 | +0,8 | 93,8 | 94,6 | 25 |
+| 2000-2024 | Petróleo | 4.424 | 4.708 | +283,8 | +6,4 | 67,8 | 72,2 | 25 |
+| 2000-2024 | Gas | 4.361 | 4.184 | −176,8 | −4,1 | 57,3 | 55,0 | 25 |
 
 Ninguna diferencia por periodo y combustible pasa del 10 % con más de 1,0 Mt.
 
 ### Años con CO₂ y sin energía
 
-66 años tienen CO₂ de combustibles en CHE y ninguna energía de consumo aparente de este país en la base; suman 1.373 Mt de CO₂ de CHE, entre 1750 y 1815. Por motivo:
+54 años tienen CO₂ de combustibles en CHE y ninguna energía de consumo aparente de este país en la base; suman 933,6 Mt de CO₂ de CHE, entre 1750 y 1803. Por motivo:
 
-- El CO₂ de CHE sale de encadenar hacia atrás la variación del GCP, porque la base no tiene energía de este país ni de su unidad hasta años después: 66 años (1750-1815), 1.373 Mt.
+- El CO₂ de CHE sale de encadenar hacia atrás la variación del GCP, porque la base no tiene energía de este país ni de su unidad hasta años después: 54 años (1750-1803), 933,6 Mt.
 
 ### Por qué difieren: comercio, doble cómputo y saltos del GCP
 
@@ -1073,14 +1064,14 @@ Antes de 1950, el GCP no mide el consumo de energía de cada país: parte de la 
 
 | Periodo | Combustible | Qué cuenta el GCP | Razón GCP/lectura | Mitchell trae (años con energía) | Comercio de CHE |
 |---|---|---|---|---|---|
-| 1800-1849 | Carbón | No se distingue: el comercio pesa poco frente al uso | 0,87 | importación 0 de 34; exportación 34 de 34 | exportación: Mitchell, International Historical Statistics (100 %) |
+| 1800-1849 | Carbón | No se distingue: el comercio pesa poco frente al uso | 0,83 | importación 0 de 46; exportación 34 de 46 | exportación: Mitchell, International Historical Statistics (100 %) |
 | 1850-1899 | Carbón | Consumo con comercio (producción más importación menos exportación) | 0,99 | importación 0 de 50; exportación 50 de 50 | exportación: Mitchell, International Historical Statistics (100 %) |
-| 1850-1899 | Petróleo | Consumo con comercio (producción más importación menos exportación) | 1,01 | importación 21 de 21; exportación 0 de 21 | importación: Mitchell, International Historical Statistics (100 %) |
+| 1850-1899 | Petróleo | Consumo con comercio (producción más importación menos exportación) | 0,92 | importación 37 de 38; exportación 0 de 38 | importación: Mitchell, International Historical Statistics (100 %); exportación: Departamento de Seguridad Energética y Cero Neto (Reino Unido), Crude oil and petroleum: production, imports and exports (100 %) |
 | 1900-1929 | Carbón | Consumo con comercio (producción más importación menos exportación) | 0,96 | importación 0 de 30; exportación 30 de 30 | importación: BGS, World Mineral Statistics (100 %); exportación: BGS, World Mineral Statistics (52 %) |
-| 1900-1929 | Petróleo | Consumo con comercio (producción más importación menos exportación) | 1,02 | importación 30 de 30; exportación 10 de 30 | importación: Mitchell, International Historical Statistics (58 %); exportación: Mitchell, International Historical Statistics (51 %) |
+| 1900-1929 | Petróleo | Consumo con comercio (producción más importación menos exportación) | 0,99 | importación 30 de 30; exportación 10 de 30 | importación: Departamento de Seguridad Energética y Cero Neto (Reino Unido), Crude oil and petroleum: production, imports and exports (63 %); exportación: Departamento de Seguridad Energética y Cero Neto (Reino Unido), Crude oil and petroleum: production, imports and exports (100 %) |
 | 1900-1929 | Gas | El GCP no da CO₂ y CHE sí | - | Mitchell no trae comercio de gas | - |
-| 1930-1949 | Carbón | Consumo con comercio (producción más importación menos exportación) | 1,00 | importación 0 de 20; exportación 20 de 20 | importación: BGS, World Mineral Statistics (100 %); exportación: BGS, World Mineral Statistics (93 %) |
-| 1930-1949 | Petróleo | Consumo con comercio (producción más importación menos exportación) | 0,90 | importación 20 de 20; exportación 20 de 20 | importación: BGS, World Mineral Statistics (100 %); exportación: BGS, World Mineral Statistics (100 %) |
+| 1930-1949 | Carbón | Consumo con comercio (producción más importación menos exportación) | 1,00 | importación 0 de 20; exportación 20 de 20 | importación: BGS, World Mineral Statistics (100 %); exportación: BGS, World Mineral Statistics (96 %) |
+| 1930-1949 | Petróleo | Consumo con comercio (producción más importación menos exportación) | 0,88 | importación 20 de 20; exportación 20 de 20 | importación: Departamento de Seguridad Energética y Cero Neto (Reino Unido), Crude oil and petroleum: production, imports and exports (100 %); exportación: Departamento de Seguridad Energética y Cero Neto (Reino Unido), Crude oil and petroleum: production, imports and exports (100 %) |
 | 1930-1949 | Gas | No se distingue: el comercio pesa poco frente al uso | 0,88 | Mitchell no trae comercio de gas | - |
 
 Cada fila dice qué lectura de nuestra energía reproduce mejor la serie del GCP en ese tramo. «Razón GCP/lectura» es la razón mediana entre el GCP y esa lectura con los factores de CHE (uno significa que coincide; los factores del GCP pueden diferir unos puntos de los nuestros). «Mitchell trae» cuenta los años con energía propia en los que la captura de Mitchell que usa CHE imprime importación o exportación de este país y combustible. «Comercio de CHE» es la fuente que más energía pone en nuestra importación y nuestra exportación de ese tramo, con su peso.
@@ -1091,26 +1082,26 @@ Cada fila dice qué lectura de nuestra energía reproduce mejor la serie del GCP
 |---|---|---|---|---|---|---|---|---|---|
 | 1750-1799 | Carbón | 804,9 | 754,9 | +50,0 | +6,6 | 0 | 0 | 0 | +50,0 |
 | 1750-1799 | Total | 804,9 | 754,9 | +50,0 | +6,6 | 0 | 0 | 0 | +50,0 |
-| 1800-1849 | Carbón | 3.192 | 2.835 | +357,3 | +12,6 | 0 | −13,9 | +411,0 | −39,8 |
-| 1800-1849 | Total | 3.192 | 2.835 | +357,3 | +12,6 | 0 | −13,9 | +411,0 | −39,8 |
-| 1850-1899 | Carbón | 13.151 | 12.709 | +442,6 | +3,5 | 0 | −682,4 | +959,1 | +166,0 |
-| 1850-1899 | Petróleo | 31,0 | 31,8 | −0,812 | −2,6 | 0 | −0,731 | −0,280 | +0,199 |
-| 1850-1899 | Total | 13.182 | 12.740 | +441,8 | +3,5 | 0 | −683,2 | +958,8 | +166,2 |
-| 1900-1929 | Carbón | 12.689 | 13.285 | −595,4 | −4,5 | 0 | −1.371 | +661,3 | +114,5 |
-| 1900-1929 | Petróleo | 263,1 | 274,2 | −11,1 | −4,1 | 0 | −37,0 | +24,9 | +0,995 |
+| 1800-1849 | Carbón | 3.192 | 2.835 | +357,3 | +12,6 | 0 | −14,7 | +531,9 | −160,0 |
+| 1800-1849 | Total | 3.192 | 2.835 | +357,3 | +12,6 | 0 | −14,7 | +531,9 | −160,0 |
+| 1850-1899 | Carbón | 13.151 | 12.709 | +442,6 | +3,5 | 0 | −695,2 | +959,3 | +178,5 |
+| 1850-1899 | Petróleo | 31,0 | 31,8 | −0,812 | −2,6 | +0,152 | −0,815 | +3,25 | −3,40 |
+| 1850-1899 | Total | 13.182 | 12.740 | +441,8 | +3,5 | +0,152 | −696,0 | +962,6 | +175,1 |
+| 1900-1929 | Carbón | 12.689 | 13.285 | −595,4 | −4,5 | 0 | −1.380 | +661,4 | +123,2 |
+| 1900-1929 | Petróleo | 263,1 | 274,2 | −11,1 | −4,1 | 0 | −37,4 | +34,4 | −8,10 |
 | 1900-1929 | Gas | 0,001 | 0 | +0,001 | - | 0 | 0 | +0,001 | 0 |
-| 1900-1929 | Total | 12.953 | 13.559 | −606,5 | −4,5 | 0 | −1.408 | +686,1 | +115,5 |
-| 1930-1949 | Carbón | 8.543 | 8.748 | −205,2 | −2,3 | 0 | −489,5 | +390,6 | −106,3 |
-| 1930-1949 | Petróleo | 678,2 | 611,4 | +66,8 | +10,9 | 0 | −50,6 | +140,2 | −22,8 |
+| 1900-1929 | Total | 12.953 | 13.559 | −606,5 | −4,5 | 0 | −1.417 | +695,8 | +115,1 |
+| 1930-1949 | Carbón | 8.543 | 8.748 | −205,2 | −2,3 | 0 | −489,5 | +390,5 | −106,2 |
+| 1930-1949 | Petróleo | 678,2 | 611,4 | +66,8 | +10,9 | 0 | −72,1 | +160,9 | −22,0 |
 | 1930-1949 | Gas | 0,007 | 0,011 | −0,004 | −39,4 | 0 | 0 | −0,002 | −0,003 |
-| 1930-1949 | Total | 9.222 | 9.360 | −138,4 | −1,5 | 0 | −540,1 | +530,8 | −129,0 |
+| 1930-1949 | Total | 9.222 | 9.360 | −138,4 | −1,5 | 0 | −561,6 | +551,5 | −128,2 |
 
 Las cuatro últimas columnas suman la diferencia CHE − GCP. «Comercio que el GCP no tiene» es nuestra producción más importación menos exportación frente a lo que el GCP cuenta, según la clase de la tabla anterior; si la clase no se distingue, el comercio no se atribuye y va a «factores y otras». «Búnkeres y existencias» es nuestro consumo aparente menos esa suma, solo donde la base trae los tres flujos. «Factores y otras» es lo que queda en los años con energía: la diferencia de factores, de producción o de territorio, y el consumo que la base no desglosa en flujos. «Años sin energía, empalme y reparto» recoge los años en que CHE tiene CO₂ sin energía del país y los repartos y encadenados del empalme con el GCP.
 
 #### Qué explica cada diferencia grande
 
-- 1800-1849, carbón: CHE da 3.192 Mt y el GCP 2.835 Mt, un 12,6 % por encima. El GCP casa a la vez con la producción y con el consumo de carbón de Reino Unido, porque el comercio pesa poco frente al uso, y por eso la diferencia no se puede atribuir al comercio. Por partes: factores y otras causas +411,0 Mt. Según la etiqueta de fuente del GCP, esta serie no sale solo de CDIAC sino de «GCP».
-- 1930-1949, petróleo: CHE da 678,2 Mt y el GCP 611,4 Mt, un 10,9 % por encima. El GCP cuenta como consumo de petróleo de Reino Unido su producción más la importación menos la exportación. El GCP sí cuenta el comercio, así que la diferencia no viene de ahí sino de factores y otras causas +140,2 Mt. Según la etiqueta de fuente del GCP, esta serie no sale solo de CDIAC sino de «GCP».
+- 1800-1849, carbón: CHE da 3.192 Mt y el GCP 2.835 Mt, un 12,6 % por encima. El GCP casa a la vez con la producción y con el consumo de carbón de Reino Unido, porque el comercio pesa poco frente al uso, y por eso la diferencia no se puede atribuir al comercio. Por partes: factores y otras causas +531,9 Mt. Según la etiqueta de fuente del GCP, esta serie no sale solo de CDIAC sino de «GCP».
+- 1930-1949, petróleo: CHE da 678,2 Mt y el GCP 611,4 Mt, un 10,9 % por encima. El GCP cuenta como consumo de petróleo de Reino Unido su producción más la importación menos la exportación. El GCP sí cuenta el comercio, así que la diferencia no viene de ahí sino de factores y otras causas +160,9 Mt y búnkeres y existencias −72,1 Mt. Según la etiqueta de fuente del GCP, esta serie no sale solo de CDIAC sino de «GCP».
 
 #### Saltos del GCP
 
@@ -1123,12 +1114,13 @@ GCP: Andrew, R. M.; Peters, G. P. (2026): The Global Carbon Project's fossil CO2
 ## Bibliografía
 
 - Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
-- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- Department for Energy Security and Net Zero (2026). Crude oil and petroleum: production, imports and exports. Department for Energy Security and Net Zero (GOV.UK). https://www.gov.uk/government/statistical-data-sets/crude-oil-and-petroleum-production-imports-and-exports
 - U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
 - Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- International Energy Agency (IEA) (2024). World Energy Balances Highlights (2024 edition). International Energy Agency (IEA). https://www.iea.org/data-and-statistics/data-product/world-energy-balances-highlights
+- Mohr y colaboradores (por completar). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
 - B. R. Mitchell (por completar). International Historical Statistics.
 - Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
-- Our World in Data (OWID) (2025). Data on Energy by Our World in Data. Our World in Data (OWID). https://github.com/owid/energy-data
 - United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
 - United Nations, Statistical Office (1952). World Energy Supplies in Selected Years, 1929-1950. United Nations, Statistical Office, Nueva York (Statistical Papers Series J No. 1, ST/STAT/SER.J/1). https://unstats.un.org/unsd/energystats/pubs/ (página actual de publicaciones, genealogía de la serie)
 - U.S. Department of the Interior, Bureau of Mines (USBM), Washington (por completar). Minerals Yearbook (U.S. Bureau of Mines), 1936-1977, y tomo I de 1980, 1984 y 1989. U.S. Department of the Interior, Bureau of Mines (USBM), Washington.
@@ -1186,24 +1178,24 @@ Energy History Project (Warde): cubre Inglaterra y Gales, sin Escocia ni Irlanda
 
 Comparamos nuestro consumo aparente de Reino Unido, con las fronteras de hoy, con el consumo de energía que reconstruyen los historiadores del Energy History Project para Inglaterra y Gales. La serie del proyecto es la que publica en PJ para cada combustible. Razón = nuestra serie dividida por la del proyecto (1,00 = iguales).
 
-Carbón: 1800-1849: razón mediana 1,00 (cuadra); 1850-1899: razón mediana 0,95 (cuadra); 1900-1949: razón mediana 0,89 (difiere menos del 15 %); 1950-2001: razón mediana 0,95 (difiere menos del 15 %).
+Carbón: 1800-1849: razón mediana 0,99 (cuadra); 1850-1899: razón mediana 0,95 (cuadra); 1900-1949: razón mediana 0,88 (difiere menos del 15 %); 1950-2001: razón mediana 0,95 (difiere menos del 15 %).
 
-Petróleo: 1857-1899: razón mediana 1,07 (difiere menos del 15 %); 1900-1949: razón mediana 1,00 (cuadra); 1950-2001: razón mediana 0,96 (cuadra).
+Petróleo: 1857-1899: razón mediana 1,22 (no cuadra); 1900-1949: razón mediana 1,03 (cuadra); 1950-2001: razón mediana 0,96 (cuadra).
 
 Gas: 1958-2001: razón mediana 1,01 (cuadra).
 
 | Combustible | Periodo | Años comparados | Razón mediana | Mínima | Máxima |
 |---|---|---|---|---|---|
-| Carbón | 1800-1849 | 34 | 1,00 | 0,69 | 1,37 |
-| Carbón | 1850-1899 | 50 | 0,95 | 0,91 | 1,04 |
-| Carbón | 1900-1949 | 50 | 0,89 | 0,78 | 1,10 |
+| Carbón | 1800-1849 | 46 | 0,99 | 0,86 | 1,03 |
+| Carbón | 1850-1899 | 50 | 0,95 | 0,90 | 1,03 |
+| Carbón | 1900-1949 | 50 | 0,88 | 0,78 | 1,10 |
 | Carbón | 1950-2001 | 52 | 0,95 | 0,66 | 1,35 |
 | Gas | 1958-2001 | 43 | 1,01 | 0,56 | 25,13 |
-| Petróleo | 1857-1899 | 21 | 1,07 | 1,05 | 1,11 |
-| Petróleo | 1900-1949 | 50 | 1,00 | 0,91 | 1,41 |
+| Petróleo | 1857-1899 | 38 | 1,22 | 1,15 | 1,52 |
+| Petróleo | 1900-1949 | 50 | 1,03 | 0,96 | 1,35 |
 | Petróleo | 1950-2001 | 52 | 0,96 | 0,63 | 1,19 |
 
-Causa probable de las diferencias: el territorio (el proyecto cubre Inglaterra y Gales y nuestra serie, el país con las fronteras de hoy) y la definición en carbón: el proyecto se parece más a nuestra producción más importaciones menos exportaciones, sin restar los búnkeres ni la variación de existencias (razón mediana 0,99 frente a 0,94).
+Causa probable de las diferencias: el territorio (el proyecto cubre Inglaterra y Gales y nuestra serie, el país con las fronteras de hoy) y la definición en carbón: el proyecto se parece más a nuestra producción más importaciones menos exportaciones, sin restar los búnkeres ni la variación de existencias (razón mediana 0,99 frente a 0,95).
 
 Las dos series se dibujan citando al proyecto, como en todos sus países; no hay fichero de descarga con sus cifras.
 
@@ -1215,9 +1207,9 @@ Petróleo y gas frente a la serie oficial: nuestro petróleo va en línea en 195
 
 Razón entre nuestro consumo aparente y el del proyecto (Warde, P. (2007). Energy Consumption in England and Wales, 1560-2000. Nápoles: Consiglio Nazionale delle Ricerche.), por periodo.
 
-- Carbón, 1900-1949: razón mediana 0,89 (de 0,78 a 1,10; 50 años), difiere menos del 15 %. El proyecto mide Inglaterra y Gales y nosotros el Reino Unido de hoy: la razón pasa de uno por el territorio. El proyecto se parece más a producción más importación menos exportación, sin restar búnkeres ni existencias. La razón es estable (la mitad de los años entre 0,87 y 0,92): apunta a otra conversión a energía (poder calorífico) o a otra definición del consumo, más que a otras cantidades. Medido con los datos del proyecto y las obras de sus autores: el proyecto es Inglaterra y Gales (Warde reparte el carbón de Gran Bretaña por población) y nosotros el Reino Unido; aun así quedamos casi igual, cuando por territorio deberíamos estar por encima: cuadra con un factor bajo del carbón británico en nuestra serie. Nuestra serie en ese periodo sale de Mitchell, International Historical Statistics, BGS, World Mineral Statistics y ONU, World Energy Supplies 1929-1950.
+- Carbón, 1900-1949: razón mediana 0,88 (de 0,78 a 1,10; 50 años), difiere menos del 15 %. El proyecto mide Inglaterra y Gales y nosotros el Reino Unido de hoy: la razón pasa de uno por el territorio. El proyecto se parece más a producción más importación menos exportación, sin restar búnkeres ni existencias. La razón es estable (la mitad de los años entre 0,87 y 0,92): apunta a otra conversión a energía (poder calorífico) o a otra definición del consumo, más que a otras cantidades. Medido con los datos del proyecto y las obras de sus autores: el proyecto es Inglaterra y Gales (Warde reparte el carbón de Gran Bretaña por población) y nosotros el Reino Unido; aun así quedamos casi igual, cuando por territorio deberíamos estar por encima: cuadra con un factor bajo del carbón británico en nuestra serie. Nuestra serie en ese periodo sale de Mitchell, International Historical Statistics, BGS, World Mineral Statistics y ONU, World Energy Supplies 1929-1950.
 - Carbón, 1950-2001: razón mediana 0,95 (de 0,66 a 1,35; 52 años), difiere menos del 15 %. El proyecto mide Inglaterra y Gales y nosotros el Reino Unido de hoy: la razón pasa de uno por el territorio. El proyecto se parece más a producción más importación menos exportación, sin restar búnkeres ni existencias. La razón es estable (la mitad de los años entre 0,90 y 0,97): apunta a otra conversión a energía (poder calorífico) o a otra definición del consumo, más que a otras cantidades. Medido con los datos del proyecto y las obras de sus autores: el proyecto es Inglaterra y Gales (Warde reparte el carbón de Gran Bretaña por población) y nosotros el Reino Unido; aun así quedamos casi igual, cuando por territorio deberíamos estar por encima: cuadra con un factor bajo del carbón británico en nuestra serie. Nuestra serie en ese periodo sale de ONU, Estadísticas de energía (desde 1950).
-- Petróleo, 1857-1899: razón mediana 1,07 (de 1,05 a 1,11; 21 años), difiere menos del 15 %. El proyecto mide Inglaterra y Gales y nosotros el Reino Unido de hoy: la razón pasa de uno por el territorio. El combustible pesa poco en nuestro consumo fósil de esos años (0,3 %): una diferencia pequeña da razones lejos de uno. La razón es estable (la mitad de los años entre 1,06 y 1,09): apunta a otra conversión a energía (poder calorífico) o a otra definición del consumo, más que a otras cantidades. Medido con los datos del proyecto y las obras de sus autores: el petróleo del proyecto no resta búnkeres y el nuestro sí. Nuestra serie en ese periodo sale de Mitchell, International Historical Statistics.
+- Petróleo, 1857-1899: razón mediana 1,22 (de 1,15 a 1,52; 38 años), no cuadra. El proyecto mide Inglaterra y Gales y nosotros el Reino Unido de hoy: la razón pasa de uno por el territorio. El combustible pesa poco en nuestro consumo fósil de esos años (0,4 %): una diferencia pequeña da razones lejos de uno. La razón es estable (la mitad de los años entre 1,20 y 1,27): apunta a otra conversión a energía (poder calorífico) o a otra definición del consumo, más que a otras cantidades. Medido con los datos del proyecto y las obras de sus autores: el petróleo del proyecto no resta búnkeres y el nuestro sí. Nuestra serie en ese periodo sale de Mitchell, International Historical Statistics y Departamento de Seguridad Energética y Cero Neto (Reino Unido), Crude oil and petroleum: production, imports and exports.
 
 ### Lo que queda abierto
 

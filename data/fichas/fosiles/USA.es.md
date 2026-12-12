@@ -4,7 +4,7 @@ Esta ficha se genera desde la serie sellada de combustibles fósiles históricos
 
 ## Resumen
 
-Estados Unidos: 12 series (combustible por flujo) entre 1800 y 2024; el 68,7 % de los valores es observado en la fuente, el 26,2 % derivado, el 2,7 % estimado, el 0,4 % cero (publicado o por regla) y el 1,9 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y Etemad y Luciani, World Energy Production.
+Estados Unidos: 12 series (combustible por flujo) entre 1800 y 2024; el 61,3 % de los valores es observado en la fuente, el 25,8 % derivado, el 10,8 % estimado, el 0,3 % cero (publicado o por regla) y el 1,7 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), Oficina del Censo de EE. UU., Historical Statistics of the United States, Colonial Times to 1970 y BGS, World Mineral Statistics.
 
 ## Fronteras
 
@@ -21,13 +21,16 @@ Hay tramos en los que el territorio histórico no coincide con el país de hoy y
 
 **Carbón · Exportaciones**
 
+- De 1803 a 1847, las exportaciones de carbón de Estados Unidos son la cifra de United States (1803-1848), el territorio de ese tramo.
+- De 1848 a 1866, las exportaciones de carbón de Estados Unidos son la cifra de United States (1848-1867), el territorio de ese tramo.
 - De 1867 a 1897, las exportaciones de carbón de Estados Unidos son la cifra de United States (1867-1959), el territorio de ese tramo.
 - De 1898 a 1958, las exportaciones de carbón de Estados Unidos son la suma de sus partes; aquí solo entra United States (1867-1959).
 - De 1959 a 2024, las exportaciones de carbón de Estados Unidos son la cifra de United States of America, el territorio de ese tramo.
 
 **Carbón · Importaciones**
 
-- De 1859 a 1866, las importaciones de carbón de Estados Unidos son la cifra de United States (1848-1867), el territorio de ese tramo.
+- De 1803 a 1847, las importaciones de carbón de Estados Unidos son la cifra de United States (1803-1848), el territorio de ese tramo.
+- De 1848 a 1866, las importaciones de carbón de Estados Unidos son la cifra de United States (1848-1867), el territorio de ese tramo.
 - De 1867 a 1897, las importaciones de carbón de Estados Unidos son la cifra de United States (1867-1959), el territorio de ese tramo.
 - De 1898 a 1945, las importaciones de carbón de Estados Unidos son la suma de sus partes; aquí solo entra United States (1867-1959).
 - De 1946 a 1958, las importaciones de carbón de Estados Unidos son la suma de 2 territorios históricos: Territory of Hawaii + United States (1867-1959).
@@ -44,7 +47,8 @@ Hay tramos en los que el territorio histórico no coincide con el país de hoy y
 
 **Gas · Consumo aparente**
 
-- De 1934 a 1958, el consumo aparente de gas de Estados Unidos es la suma de sus partes; aquí solo entra United States (1867-1959).
+- De 1882 a 1897, el consumo aparente de gas de Estados Unidos es la cifra de United States (1867-1959), el territorio de ese tramo.
+- De 1898 a 1958, el consumo aparente de gas de Estados Unidos es la suma de sus partes; aquí solo entra United States (1867-1959).
 - De 1959 a 2024, el consumo aparente de gas de Estados Unidos es la cifra de United States of America, el territorio de ese tramo.
 
 **Gas · Exportaciones**
@@ -54,7 +58,8 @@ Hay tramos en los que el territorio histórico no coincide con el país de hoy y
 
 **Gas · Importaciones**
 
-- De 1934 a 1958, las importaciones de gas de Estados Unidos son la suma de sus partes; aquí solo entra United States (1867-1959).
+- De 1882 a 1897, las importaciones de gas de Estados Unidos son la cifra de United States (1867-1959), el territorio de ese tramo.
+- De 1898 a 1958, las importaciones de gas de Estados Unidos son la suma de sus partes; aquí solo entra United States (1867-1959).
 - De 1959 a 2024, las importaciones de gas de Estados Unidos son la cifra de United States of America, el territorio de ese tramo.
 
 **Gas · Producción**
@@ -80,7 +85,7 @@ Hay tramos en los que el territorio histórico no coincide con el país de hoy y
 
 **Petróleo · Importaciones**
 
-- De 1876 a 1897, las importaciones de petróleo de Estados Unidos son la cifra de United States (1867-1959), el territorio de ese tramo.
+- De 1867 a 1897, las importaciones de petróleo de Estados Unidos son la cifra de United States (1867-1959), el territorio de ese tramo.
 - De 1898 a 1936, las importaciones de petróleo de Estados Unidos son la suma de sus partes; aquí solo entra United States (1867-1959).
 - De 1937 a 1958, las importaciones de petróleo de Estados Unidos son la suma de 2 territorios históricos: Territory of Hawaii + United States (1867-1959).
 - De 1959 a 2024, las importaciones de petróleo de Estados Unidos son la cifra de United States of America, el territorio de ese tramo.
@@ -94,51 +99,53 @@ Hay tramos en los que el territorio histórico no coincide con el país de hoy y
 
 ## Carbón · Producción
 
-En Estados Unidos, la producción de carbón sale de Etemad y Luciani, World Energy Production en 1800 y 1815-1919, de Mohr y colaboradores, proyección de combustibles fósiles en 1801-1814, de BGS, World Mineral Statistics en 1920-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de Energy Institute, Statistical Review of World Energy en 2024. De los 225 años de la serie, todos tienen cifra de fuente.
+En Estados Unidos, la producción de carbón sale de Etemad y Luciani, World Energy Production en 1800, 1815-1884, 1886-1889 y 1891-1893, de Mohr y colaboradores, proyección de combustibles fósiles en 1801-1814, de USGS, Mineral Resources of the United States en 1885 y 1890, de Oficina del Censo de EE. UU., Historical Statistics of the United States, Colonial Times to 1970 en 1894-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 225 años de la serie, 224 tienen cifra de fuente; el resto es 1 año estimado.
 
 ### Fuentes
 
 | Fuente | Desde | Hasta | Años | PJ | Licencia |
 |---|---|---|---|---|---|
-| Etemad y Luciani, World Energy Production | 1800 | 1919 | 106 | 351.590,2 | Las cifras pueden publicarse citando la fuente. |
+| Etemad y Luciani, World Energy Production | 1800 | 1893 | 78 | 66.479,7 | Las cifras pueden publicarse citando la fuente. |
 | Mohr y colaboradores, proyección de combustibles fósiles | 1801 | 1814 | 14 | 61,3 | Licencia sin decidir. |
-| BGS, World Mineral Statistics | 1920 | 1949 | 30 | 414.187,3 | Licencia sin decidir. |
+| USGS, Mineral Resources of the United States | 1885 | 1890 | 2 | 7.072,6 | Las cifras pueden publicarse citando la fuente. |
+| Oficina del Censo de EE. UU., Historical Statistics of the United States, Colonial Times to 1970 | 1894 | 1949 | 56 | 709.629,6 | Licencia sin decidir. |
 | ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 1.286.227,4 | Las cifras pueden publicarse citando la fuente. |
-| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 10.612,2 | Se cita la fuente; no se redistribuyen sus datos. |
 
 Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
 
 ### Ver en la fuente
 
-- BGS, World Mineral Statistics, 1947: cifra impresa 614.119.402 Long tons, página 71 (dos lectores automáticos independientes que coinciden).
-- BGS, World Mineral Statistics, 1944: cifra impresa 610.069.288 Long tons, página 71 (dos lectores automáticos independientes que coinciden).
-- BGS, World Mineral Statistics, 1920: cifra impresa - Long tons + Thousands of long tons, página 154 (dos lectores automáticos independientes que coinciden).
-- Etemad y Luciani, World Energy Production, 1918: cifra impresa 615.264 (thousand metric tons), página 90 (transcripción cotejada con el original). La imagen original es de uso interno.
-- Etemad y Luciani, World Energy Production, 1917: cifra impresa 590.840 (thousand metric tons), página 90 (transcripción cotejada con el original). La imagen original es de uso interno.
-- Etemad y Luciani, World Energy Production, 1916: cifra impresa 535.234 (thousand metric tons), página 90 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1893: cifra impresa 165.428 (thousand metric tons), página 89 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1892: cifra impresa 162.685 (thousand metric tons), página 89 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1891: cifra impresa 152.921 (thousand metric tons), página 89 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Oficina del Censo de EE. UU., Historical Statistics of the United States, Colonial Times to 1970, 1947: cifra impresa - 1,000 short tons + 1,000 tons, página 605 (lectura automática de la tabla del PDF).
+- Oficina del Censo de EE. UU., Historical Statistics of the United States, Colonial Times to 1970, 1944: cifra impresa - 1,000 short tons + 1,000 tons, página 605 (lectura automática de la tabla del PDF).
+- Oficina del Censo de EE. UU., Historical Statistics of the United States, Colonial Times to 1970, 1918: cifra impresa - 1,000 short tons + 1,000 tons, página 605 (lectura automática de la tabla del PDF).
+- USGS, Mineral Resources of the United States, 1890: cifra impresa 140.866.931 long tons, página 738 (transcripción cotejada con el original).
+- USGS, Mineral Resources of the United States, 1885: cifra impresa 99.250.263 long tons, página 738 (transcripción cotejada con el original).
 
 ### Cobertura
 
-- Observado en la fuente: 211 años (93,8 % de los años de la serie).
-- Observado, reescalado para empalmar con la fuente siguiente: 14 años (6,2 % de los años de la serie).
+- Observado en la fuente: 208 años (92,4 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 16 años (7,1 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (0,4 % de los años de la serie).
 
 ### Relleno de huecos
 
-Esta serie no tiene años rellenados.
+- 2024: Cifra provisional de 2024: la de 2023 movida con el crecimiento de una sola fuente para todos los términos del balance, para no mezclar fuentes. Año de anclaje: 2023. Serie guía: Energy Institute, Statistical Review of World Energy.
 
 ## Carbón · Importaciones
 
-En Estados Unidos, las importaciones de carbón salen de Mitchell, International Historical Statistics en 1867-1875, 1877-1908, 1912 y 1931-1938, de USGS, Mineral Resources of the United States en 1909-1911, de BGS, World Mineral Statistics en 1913-1930 y 1939-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 166 años de la serie, 157 tienen cifra de fuente; el resto son 7 años estimados y 2 años de cota mínima.
+En Estados Unidos, las importaciones de carbón salen de Commerce and Navigation of the United States en 1850 y 1861-1865, de Mitchell, International Historical Statistics en 1867-1875 y 1877-1912, de BGS, World Mineral Statistics en 1913-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 222 años de la serie, 162 tienen cifra de fuente; el resto son 60 años estimados.
 
 ### Fuentes
 
 | Fuente | Desde | Hasta | Años | PJ | Licencia |
 |---|---|---|---|---|---|
-| Mitchell, International Historical Statistics | 1867 | 1938 | 50 | 1.321,0 | Se cita la fuente; no se redistribuyen sus datos. |
-| USGS, Mineral Resources of the United States | 1909 | 1911 | 3 | 118,2 | Las cifras pueden publicarse citando la fuente. |
-| BGS, World Mineral Statistics | 1913 | 1949 | 29 | 773,8 | Licencia sin decidir. |
+| Commerce and Navigation of the United States | 1850 | 1865 | 6 | 86,2 | Las cifras pueden publicarse citando la fuente. |
+| Mitchell, International Historical Statistics | 1867 | 1912 | 45 | 1.376,5 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1913 | 1949 | 37 | 915,0 | Se cita la fuente; no se redistribuyen sus datos. |
 | ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 11.544,5 | Las cifras pueden publicarse citando la fuente. |
-| EIA, International Energy Statistics | 2024 | 2024 | 1 | 47,4 | Las cifras pueden publicarse citando la fuente. |
 
 Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
 
@@ -147,44 +154,38 @@ Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: e
 - BGS, World Mineral Statistics, 1922: cifra impresa 4.720.730 Long ton, página 88 (dos lectores automáticos independientes que coinciden).
 - BGS, World Mineral Statistics, 1923: cifra impresa 1.943.543 Long ton, página 88 (dos lectores automáticos independientes que coinciden).
 - BGS, World Mineral Statistics, 1916: cifra impresa 1.535.904 long tons)., página 21 (dos lectores automáticos independientes que coinciden).
-- USGS, Mineral Resources of the United States, 1910: cifra impresa 1.994.454 long tons, página 794 (transcripción cotejada con el original).
-- USGS, Mineral Resources of the United States, 1909: cifra impresa 1.278.094 long tons, página 794 (transcripción cotejada con el original).
-- USGS, Mineral Resources of the United States, 1911: cifra impresa 1.237.461 long tons, página 794 (transcripción cotejada con el original).
 
 ### Cobertura
 
-- Observado en la fuente: 113 años (68,1 % de los años de la serie).
-- Observado, reescalado para empalmar con la fuente siguiente: 31 años (18,7 % de los años de la serie).
-- Cota mínima: suma de lo que se conoce: 2 años (1,2 % de los años de la serie).
-- Estimado para rellenar un hueco (método aparte): 7 años (4,2 % de los años de la serie).
-- Suma de territorios: una parte observada y otra estimada o derivada: 13 años (7,8 % de los años de la serie).
+- Observado en la fuente: 149 años (67,1 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 60 años (27,0 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 13 años (5,9 % de los años de la serie).
 
 ### Relleno de huecos
 
-- 1859: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
-- 1860: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1859-1861. Serie guía: el consumo publicado del territorio.
-- 1861: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
-- 1862-1866: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1861-1867. Serie guía: el consumo publicado del territorio.
-- 1876: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1875-1877. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1803-1849: Comercio anterior a la primera cifra impresa, estimado hacia atrás desde esa cifra y movido con el consumo publicado. Año de anclaje: 1850. Serie guía: el consumo publicado del territorio.
+- 1851-1860: Comercio entre dos cifras impresas, estimado con la razón de cada una al consumo publicado, repartida en línea recta entre ambas. Años de anclaje: 1850-1861. Serie guía: el consumo publicado del territorio.
+- 1866: Comercio entre dos cifras impresas, estimado con la razón de cada una al consumo publicado, repartida en línea recta entre ambas. Años de anclaje: 1865-1867. Serie guía: el consumo publicado del territorio.
+- 1876: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1875-1877.
 - 1946: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU.. La cifra está dentro de una suma de partes o de un reparto.
 - 1947-1948: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1946. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
 - 1949: Importación derivada del consumo publicado. Año de anclaje: 1946. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
 - 1950: Importación derivada del consumo publicado. Año de anclaje: 1946. Serie guía: el consumo publicado del territorio. La cifra está dentro de una suma de partes o de un reparto.
 - 1951-1958: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1946. Serie guía: el índice de Oceanía (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 2024: Cifra provisional de 2024: la de 2023 movida con el crecimiento de una sola fuente para todos los términos del balance, para no mezclar fuentes. Año de anclaje: 2023. Serie guía: Energy Institute, Statistical Review of World Energy.
 
 ## Carbón · Exportaciones
 
-En Estados Unidos, las exportaciones de carbón salen de Mitchell, International Historical Statistics en 1867-1868, 1870-1875, 1877-1908, 1912 y 1931-1938, de USGS, Mineral Resources of the United States en 1909-1911, de BGS, World Mineral Statistics en 1913-1930 y 1939-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 158 años de la serie, 156 tienen cifra de fuente; el resto son 2 años estimados.
+En Estados Unidos, las exportaciones de carbón salen de Commerce and Navigation of the United States en 1850, 1856 y 1861-1866, de Mitchell, International Historical Statistics en 1867-1868, 1870-1875 y 1877-1912, de BGS, World Mineral Statistics en 1913-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 222 años de la serie, 163 tienen cifra de fuente; el resto son 59 años estimados.
 
 ### Fuentes
 
 | Fuente | Desde | Hasta | Años | PJ | Licencia |
 |---|---|---|---|---|---|
-| Mitchell, International Historical Statistics | 1867 | 1938 | 49 | 7.016,6 | Se cita la fuente; no se redistribuyen sus datos. |
-| USGS, Mineral Resources of the United States | 1909 | 1911 | 3 | 1.156,1 | Las cifras pueden publicarse citando la fuente. |
-| BGS, World Mineral Statistics | 1913 | 1949 | 29 | 22.215,6 | Licencia sin decidir. |
+| Commerce and Navigation of the United States | 1850 | 1866 | 8 | 34,8 | Las cifras pueden publicarse citando la fuente. |
+| Mitchell, International Historical Statistics | 1867 | 1912 | 44 | 5.583,2 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1913 | 1949 | 37 | 24.772,0 | Se cita la fuente; no se redistribuyen sus datos. |
 | ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 126.895,3 | Las cifras pueden publicarse citando la fuente. |
-| EIA, International Energy Statistics | 2024 | 2024 | 1 | 2.516,0 | Las cifras pueden publicarse citando la fuente. |
 
 Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
 
@@ -193,20 +194,20 @@ Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: e
 - BGS, World Mineral Statistics, 1947: cifra impresa 77.470.790 Long tons, página 83 (dos lectores automáticos independientes que coinciden).
 - BGS, World Mineral Statistics, 1948: cifra impresa 46.965.392 Long tons, página 83 (dos lectores automáticos independientes que coinciden).
 - BGS, World Mineral Statistics, 1946: cifra impresa 42.570.786 Long tons, página 83 (dos lectores automáticos independientes que coinciden).
-- USGS, Mineral Resources of the United States, 1911: cifra impresa 17.432.753 long tons, página 794 (transcripción cotejada con el original).
-- USGS, Mineral Resources of the United States, 1910: cifra impresa 13.805.866 long tons, página 794 (transcripción cotejada con el original).
-- USGS, Mineral Resources of the United States, 1909: cifra impresa 12.536.557 long tons, página 794 (transcripción cotejada con el original).
 
 ### Cobertura
 
-- Observado en la fuente: 126 años (79,7 % de los años de la serie).
-- Observado, reescalado para empalmar con la fuente siguiente: 30 años (19,0 % de los años de la serie).
-- Estimado para rellenar un hueco (método aparte): 2 años (1,3 % de los años de la serie).
+- Observado en la fuente: 163 años (73,4 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 59 años (26,6 % de los años de la serie).
 
 ### Relleno de huecos
 
-- 1869: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1868-1870. Serie guía: la producción del territorio.
-- 1876: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1875-1877. Serie guía: la producción del territorio.
+- 1803-1849: Comercio anterior a la primera cifra impresa, estimado hacia atrás desde esa cifra y movido con el consumo publicado. Año de anclaje: 1850. Serie guía: el consumo publicado del territorio.
+- 1851-1855: Comercio entre dos cifras impresas, estimado con la razón de cada una al consumo publicado, repartida en línea recta entre ambas. Años de anclaje: 1850-1856. Serie guía: el consumo publicado del territorio.
+- 1857-1860: Comercio entre dos cifras impresas, estimado con la razón de cada una al consumo publicado, repartida en línea recta entre ambas. Años de anclaje: 1856-1861. Serie guía: el consumo publicado del territorio.
+- 1869: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1868-1870.
+- 1876: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1875-1877.
+- 2024: Cifra provisional de 2024: la de 2023 movida con el crecimiento de una sola fuente para todos los términos del balance, para no mezclar fuentes. Año de anclaje: 2023. Serie guía: Energy Institute, Statistical Review of World Energy.
 
 ## Carbón · Consumo aparente
 
@@ -232,8 +233,8 @@ En Estados Unidos, la producción de petróleo sale de USGS, Mineral Resources o
 
 | Fuente | Desde | Hasta | Años | PJ | Licencia |
 |---|---|---|---|---|---|
-| USGS, Mineral Resources of the United States | 1859 | 1912 | 54 | 17.135,6 | Las cifras pueden publicarse citando la fuente. |
-| BGS, World Mineral Statistics | 1913 | 2024 | 38 | 250.089,5 | Licencia sin decidir. |
+| USGS, Mineral Resources of the United States | 1859 | 1912 | 54 | 16.675,6 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1913 | 2024 | 38 | 254.476,9 | Se cita la fuente; no se redistribuyen sus datos. |
 | ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 1.422.196,7 | Las cifras pueden publicarse citando la fuente. |
 
 Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
@@ -243,14 +244,14 @@ Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: e
 - BGS, World Mineral Statistics, 1948: cifra impresa 293.574.671 Long tons, página 217 (dos lectores automáticos independientes que coinciden).
 - BGS, World Mineral Statistics, 1949: cifra impresa 270.021.849 Long tons, página 217 (lectura automática de la tabla del PDF).
 - BGS, World Mineral Statistics, 1947: cifra impresa 269.548.781 Long tons, página 217 (lectura automática de la tabla del PDF).
-- USGS, Mineral Resources of the United States, 1912: cifra impresa 222.935.044 barrels of 42 gallons, página 953 (transcripción cotejada con el original).
-- USGS, Mineral Resources of the United States, 1911: cifra impresa 220.449.391 barrels of 42 gallons, página 953 (transcripción cotejada con el original).
+- USGS, Mineral Resources of the United States, 1912: cifra impresa - 1,000 gallons + barrels of 42 gallons, página 953 (transcripción cotejada con el original).
+- USGS, Mineral Resources of the United States, 1911: cifra impresa - 1,000 gallons + barrels of 42 gallons, página 953 (transcripción cotejada con el original).
 - USGS, Mineral Resources of the United States, 1910: cifra impresa 209.557.248 barrels of 42 gallons, página 953 (transcripción cotejada con el original).
 
 ### Cobertura
 
-- Observado en la fuente: 134 años (80,7 % de los años de la serie).
-- Observado, reescalado para empalmar con la fuente siguiente: 32 años (19,3 % de los años de la serie).
+- Observado en la fuente: 165 años (99,4 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,6 % de los años de la serie).
 
 ### Relleno de huecos
 
@@ -258,16 +259,16 @@ Esta serie no tiene años rellenados.
 
 ## Petróleo · Importaciones
 
-En Estados Unidos, las importaciones de petróleo salen de Statistical Abstract of the United States en 1882-1890, 1894 y 1898, de Commerce and Navigation of the United States en 1901-1905 y 1911-1915, de Mitchell, International Historical Statistics en 1916-1924, de BGS, World Mineral Statistics en 1925-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 149 años de la serie, 129 tienen cifra de fuente; el resto son 19 años estimados y 1 año de espejo.
+En Estados Unidos, las importaciones de petróleo salen de Statistical Abstract of the United States en 1882-1890, 1894 y 1898, de Commerce and Navigation of the United States en 1901-1905 y 1911-1915, de Mitchell, International Historical Statistics en 1916-1924, de BGS, World Mineral Statistics en 1925-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 158 años de la serie, 129 tienen cifra de fuente; el resto son 29 años estimados.
 
 ### Fuentes
 
 | Fuente | Desde | Hasta | Años | PJ | Licencia |
 |---|---|---|---|---|---|
 | Statistical Abstract of the United States | 1882 | 1898 | 11 | 0,5 | Las cifras pueden publicarse citando la fuente. |
-| Commerce and Navigation of the United States | 1901 | 1915 | 10 | 313,5 | Las cifras pueden publicarse citando la fuente. |
-| Mitchell, International Historical Statistics | 1916 | 1924 | 9 | 4.266,3 | Se cita la fuente; no se redistribuyen sus datos. |
-| BGS, World Mineral Statistics | 1925 | 1949 | 25 | 13.809,0 | Licencia sin decidir. |
+| Commerce and Navigation of the United States | 1901 | 1915 | 10 | 312,4 | Las cifras pueden publicarse citando la fuente. |
+| Mitchell, International Historical Statistics | 1916 | 1924 | 9 | 4.219,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1925 | 1949 | 25 | 13.809,0 | Se cita la fuente; no se redistribuyen sus datos. |
 | ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 1.105.501,1 | Las cifras pueden publicarse citando la fuente. |
 
 Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
@@ -286,43 +287,41 @@ Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: e
 
 ### Cobertura
 
-- Observado en la fuente: 97 años (65,1 % de los años de la serie).
-- Observado, sin año de solape para empalmar: 10 años (6,7 % de los años de la serie).
-- Estimado desde lo que declara el país socio: 1 año (0,7 % de los años de la serie).
-- Estimado para rellenar un hueco (método aparte): 19 años (12,8 % de los años de la serie).
-- Suma de territorios: una parte observada y otra estimada o derivada: 22 años (14,8 % de los años de la serie).
+- Observado en la fuente: 106 años (67,1 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 1 año (0,6 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 29 años (18,4 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 22 años (13,9 % de los años de la serie).
 
 ### Relleno de huecos
 
-- 1876-1881: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1882. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1867-1881: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1882. Serie guía: el consumo publicado del territorio.
 - 1891-1893: Tendencia de la misma variable en otra fuente, anclada en dos cifras. Años de anclaje: 1890-1894. Serie guía: Statistical Abstract of the United States.
-- 1895: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1894-1898. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1895: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1894-1898. Serie guía: el consumo publicado del territorio.
 - 1896-1897: Tendencia de la misma variable en otra fuente, anclada en dos cifras. Años de anclaje: 1894-1898. Serie guía: Statistical Abstract of the United States.
 - 1899: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1898. Serie guía: Statistical Abstract of the United States. La cifra está dentro de una suma de partes o de un reparto.
 - 1900: Retropolación antes de la primera cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1901. Serie guía: Statistical Abstract of the United States. La cifra está dentro de una suma de partes o de un reparto.
-- 1906-1910: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1905-1911. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1906-1910: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1905-1911. Serie guía: el consumo publicado del territorio. La cifra está dentro de una suma de partes o de un reparto.
 - 1937: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU.. La cifra está dentro de una suma de partes o de un reparto.
-- 1938: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1937-1943. Serie guía: el índice de Oceanía (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
-- 1939-1942: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1937-1943. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1938-1942: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1937-1943. Serie guía: el índice de Oceanía (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
 - 1943-1945: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU.. La cifra está dentro de una suma de partes o de un reparto.
-- 1946-1949: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1945. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1946-1949: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1945. Serie guía: el índice de Oceanía (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
 - 1950: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1945. Serie guía: el consumo publicado del territorio. La cifra está dentro de una suma de partes o de un reparto.
 - 1951-1958: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1945. Serie guía: el índice de Oceanía (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
-- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+- 2024: Cifra provisional de 2024: la de 2023 movida con el crecimiento de lo que declaran los socios comerciales. Año de anclaje: 2023. Serie guía: lo que declaran los socios comerciales.
 
 ## Petróleo · Exportaciones
 
-En Estados Unidos, las exportaciones de petróleo salen de Statistical Abstract del Reino Unido, países extranjeros en 1862 y 1864-1891, de Statistical Abstract of the United States en 1892-1905, de Commerce and Navigation of the United States en 1911-1915, de Mitchell, International Historical Statistics en 1921-1924, de BGS, World Mineral Statistics en 1925-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 165 años de la serie, 151 tienen cifra de fuente; el resto son 12 años estimados, 1 año observado y 1 año de espejo.
+En Estados Unidos, las exportaciones de petróleo salen de Statistical Abstract del Reino Unido, países extranjeros en 1862, 1864-1881 y 1891, de Statistical Abstract of the United States en 1882-1890 y 1892-1905, de Commerce and Navigation of the United States en 1911-1915, de BGS, World Mineral Statistics en 1920 y 1925-1949, de Mitchell, International Historical Statistics en 1921-1924 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 165 años de la serie, 152 tienen cifra de fuente; el resto son 13 años estimados.
 
 ### Fuentes
 
 | Fuente | Desde | Hasta | Años | PJ | Licencia |
 |---|---|---|---|---|---|
-| Statistical Abstract del Reino Unido, países extranjeros | 1862 | 1891 | 29 | 1.327,2 | Las cifras pueden publicarse citando la fuente. |
-| Statistical Abstract of the United States | 1892 | 1905 | 14 | 2.144,9 | Las cifras pueden publicarse citando la fuente. |
-| Commerce and Navigation of the United States | 1911 | 1915 | 5 | 1.297,4 | Las cifras pueden publicarse citando la fuente. |
-| Mitchell, International Historical Statistics | 1921 | 1924 | 4 | 2.160,7 | Se cita la fuente; no se redistribuyen sus datos. |
-| BGS, World Mineral Statistics | 1925 | 1949 | 25 | 19.070,1 | Licencia sin decidir. |
+| Statistical Abstract del Reino Unido, países extranjeros | 1862 | 1891 | 20 | 586,7 | Las cifras pueden publicarse citando la fuente. |
+| Statistical Abstract of the United States | 1882 | 1905 | 23 | 3.016,9 | Las cifras pueden publicarse citando la fuente. |
+| Commerce and Navigation of the United States | 1911 | 1915 | 5 | 1.321,6 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 26 | 19.458,2 | Se cita la fuente; no se redistribuyen sus datos. |
+| Mitchell, International Historical Statistics | 1921 | 1924 | 4 | 1.974,7 | Se cita la fuente; no se redistribuyen sus datos. |
 | ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 233.968,1 | Las cifras pueden publicarse citando la fuente. |
 
 Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
@@ -336,18 +335,17 @@ Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: e
 - Statistical Abstract of the United States, 1905: cifra impresa 1.205.798.422 Gallons., página 103 (lectura automática de la tabla del PDF).
 - Statistical Abstract of the United States, 1898: cifra impresa 1.198.069.214 Gallons., página 103 (lectura automática de la tabla del PDF).
 - Statistical Abstract del Reino Unido, países extranjeros, 1891: cifra impresa 708.221.000 Gallons, página 136 (lectura automática de la tabla del PDF).
-- Statistical Abstract del Reino Unido, países extranjeros, 1890: cifra impresa 661.846.000 Gallons, página 136 (lectura automática de la tabla del PDF).
-- Statistical Abstract del Reino Unido, países extranjeros, 1889: cifra impresa 614.511.000 Gallons, página 136 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, países extranjeros, 1880: cifra impresa 419.197.000 Gallons, página 109 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, países extranjeros, 1881: cifra impresa 394.412.000 Gallons, página 135 (lectura automática de la tabla del PDF).
 - Commerce and Navigation of the United States, 1915: cifra impresa 2.177.387.640 Gallons., página 681 (lectura automática de la tabla del PDF).
 - Commerce and Navigation of the United States, 1914: cifra impresa 2.168.240.820 Gallons., página 681 (lectura automática de la tabla del PDF).
 - Commerce and Navigation of the United States, 1913: cifra impresa 1.962.259.145 Gallons., página 681 (lectura automática de la tabla del PDF).
 
 ### Cobertura
 
-- Observado en la fuente: 121 años (73,3 % de los años de la serie).
-- Observado, sin año de solape para empalmar: 31 años (18,8 % de los años de la serie).
-- Estimado desde lo que declara el país socio: 1 año (0,6 % de los años de la serie).
-- Estimado para rellenar un hueco (método aparte): 12 años (7,3 % de los años de la serie).
+- Observado en la fuente: 130 años (78,8 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 22 años (13,3 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 13 años (7,9 % de los años de la serie).
 
 ### Relleno de huecos
 
@@ -357,7 +355,7 @@ Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: e
 - 1909-1910: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1911. Serie guía: la producción del territorio. La cifra está dentro de una suma de partes o de un reparto.
 - 1916-1917: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1915. Serie guía: la producción del territorio. La cifra está dentro de una suma de partes o de un reparto.
 - 1918-1919: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1920. Serie guía: la producción del territorio. La cifra está dentro de una suma de partes o de un reparto.
-- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+- 2024: Cifra provisional de 2024: la de 2023 movida con el crecimiento de lo que declaran los socios comerciales. Año de anclaje: 2023. Serie guía: lo que declaran los socios comerciales.
 
 ## Petróleo · Consumo aparente
 
@@ -377,49 +375,47 @@ Esta serie no tiene años rellenados.
 
 ## Gas · Producción
 
-En Estados Unidos, la producción de gas sale de Etemad y Luciani, World Energy Production en 1882-1905, de Mitchell, International Historical Statistics en 1906-1919, 1933 y 1941, de BGS, World Mineral Statistics en 1920-1932, 1934-1940 y 1942-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de Energy Institute, Statistical Review of World Energy en 2024. De los 143 años de la serie, todos tienen cifra de fuente.
+En Estados Unidos, la producción de gas sale de Etemad y Luciani, World Energy Production en 1882-1905, de Mitchell, International Historical Statistics en 1906-1919, de Oficina del Censo de EE. UU., Historical Statistics of the United States, Colonial Times to 1970 en 1920-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 143 años de la serie, 142 tienen cifra de fuente; el resto es 1 año estimado.
 
 ### Fuentes
 
 | Fuente | Desde | Hasta | Años | PJ | Licencia |
 |---|---|---|---|---|---|
-| Etemad y Luciani, World Energy Production | 1882 | 1905 | 24 | 4.171,7 | Las cifras pueden publicarse citando la fuente. |
-| Mitchell, International Historical Statistics | 1906 | 1941 | 16 | 11.553,0 | Se cita la fuente; no se redistribuyen sus datos. |
-| BGS, World Mineral Statistics | 1920 | 1949 | 28 | 62.160,9 | Licencia sin decidir. |
+| Etemad y Luciani, World Energy Production | 1882 | 1905 | 24 | 4.400,5 | Las cifras pueden publicarse citando la fuente. |
+| Mitchell, International Historical Statistics | 1906 | 1919 | 14 | 7.901,5 | Se cita la fuente; no se redistribuyen sus datos. |
+| Oficina del Censo de EE. UU., Historical Statistics of the United States, Colonial Times to 1970 | 1920 | 1949 | 30 | 67.932,7 | Licencia sin decidir. |
 | ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 1.332.011,1 | Las cifras pueden publicarse citando la fuente. |
-| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 37.126,4 | Se cita la fuente; no se redistribuyen sus datos. |
 
 Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
 
 ### Ver en la fuente
 
-- BGS, World Mineral Statistics, 1949: cifra impresa 5.419.736 Million cubic feet, página 219 (dos lectores automáticos independientes que coinciden).
-- BGS, World Mineral Statistics, 1948: cifra impresa 5.148.020 Million cubic feet, página 219 (dos lectores automáticos independientes que coinciden).
-- BGS, World Mineral Statistics, 1947: cifra impresa 4.582.173 Million cubic feet, página 219 (dos lectores automáticos independientes que coinciden).
 - Etemad y Luciani, World Energy Production, 1905: cifra impresa 9.939 (millions cubic meters), página 136 (transcripción cotejada con el original). La imagen original es de uso interno.
 - Etemad y Luciani, World Energy Production, 1888: cifra impresa 9.712 (millions cubic meters), página 135 (transcripción cotejada con el original). La imagen original es de uso interno.
 - Etemad y Luciani, World Energy Production, 1904: cifra impresa 8.778 (millions cubic meters), página 136 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Oficina del Censo de EE. UU., Historical Statistics of the United States, Colonial Times to 1970, 1949: cifra impresa 5.420 billion cubic feet, página 611 (lectura automática de la tabla del PDF).
+- Oficina del Censo de EE. UU., Historical Statistics of the United States, Colonial Times to 1970, 1948: cifra impresa 5.148 billion cubic feet, página 611 (lectura automática de la tabla del PDF).
+- Oficina del Censo de EE. UU., Historical Statistics of the United States, Colonial Times to 1970, 1947: cifra impresa 4.582 billion cubic feet, página 611 (lectura automática de la tabla del PDF).
 
 ### Cobertura
 
-- Observado en la fuente: 126 años (88,1 % de los años de la serie).
-- Observado, reescalado para empalmar con la fuente siguiente: 17 años (11,9 % de los años de la serie).
+- Observado en la fuente: 142 años (99,3 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (0,7 % de los años de la serie).
 
 ### Relleno de huecos
 
-Esta serie no tiene años rellenados.
+- 2024: Cifra provisional de 2024: la de 2023 movida con el crecimiento de una sola fuente para todos los términos del balance, para no mezclar fuentes. Año de anclaje: 2023. Serie guía: Energy Institute, Statistical Review of World Energy.
 
 ## Gas · Importaciones
 
-En Estados Unidos, las importaciones de gas salen de BGS, World Mineral Statistics en 1934-1939 y 1944-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 91 años de la serie, 87 tienen cifra de fuente; el resto son 4 años estimados.
+En Estados Unidos, las importaciones de gas salen de BGS, World Mineral Statistics en 1934-1939 y 1944-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 143 años de la serie, 86 tienen cifra de fuente; el resto son 57 años estimados.
 
 ### Fuentes
 
 | Fuente | Desde | Hasta | Años | PJ | Licencia |
 |---|---|---|---|---|---|
-| BGS, World Mineral Statistics | 1934 | 1949 | 12 | 1,1 | Licencia sin decidir. |
+| BGS, World Mineral Statistics | 1934 | 1949 | 12 | 1,1 | Se cita la fuente; no se redistribuyen sus datos. |
 | ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 129.438,4 | Las cifras pueden publicarse citando la fuente. |
-| EIA, International Energy Statistics | 2024 | 2024 | 1 | 3.093,0 | Las cifras pueden publicarse citando la fuente. |
 
 Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
 
@@ -431,26 +427,27 @@ Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: e
 
 ### Cobertura
 
-- Observado en la fuente: 79 años (86,8 % de los años de la serie).
-- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,1 % de los años de la serie).
-- Estimado para rellenar un hueco (método aparte): 4 años (4,4 % de los años de la serie).
-- Cero impreso en la fuente: 7 años (7,7 % de los años de la serie).
+- Observado en la fuente: 79 años (55,2 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 57 años (39,9 % de los años de la serie).
+- Cero impreso en la fuente: 7 años (4,9 % de los años de la serie).
 
 ### Relleno de huecos
 
+- 1882-1897: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1934. Serie guía: el consumo publicado del territorio.
+- 1898-1933: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1934. Serie guía: el consumo publicado del territorio. La cifra está dentro de una suma de partes o de un reparto.
 - 1940-1943: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1939-1944. La cifra está dentro de una suma de partes o de un reparto.
+- 2024: Cifra provisional de 2024: la de 2023 movida con el crecimiento de una sola fuente para todos los términos del balance, para no mezclar fuentes. Año de anclaje: 2023. Serie guía: Energy Institute, Statistical Review of World Energy.
 
 ## Gas · Exportaciones
 
-En Estados Unidos, las exportaciones de gas salen de BGS, World Mineral Statistics en 1944-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 83 años de la serie, 81 tienen cifra de fuente; el resto son 2 años de cota mínima.
+En Estados Unidos, las exportaciones de gas salen de BGS, World Mineral Statistics en 1944-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 83 años de la serie, 80 tienen cifra de fuente; el resto son 2 años de cota mínima y 1 año estimado.
 
 ### Fuentes
 
 | Fuente | Desde | Hasta | Años | PJ | Licencia |
 |---|---|---|---|---|---|
-| BGS, World Mineral Statistics | 1944 | 1949 | 6 | 55,4 | Licencia sin decidir. |
+| BGS, World Mineral Statistics | 1944 | 1949 | 6 | 54,0 | Se cita la fuente; no se redistribuyen sus datos. |
 | ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 58.504,3 | Las cifras pueden publicarse citando la fuente. |
-| EIA, International Energy Statistics | 2024 | 2024 | 1 | 7.630,2 | Las cifras pueden publicarse citando la fuente. |
 
 Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
 
@@ -463,12 +460,13 @@ Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: e
 ### Cobertura
 
 - Observado en la fuente: 80 años (96,4 % de los años de la serie).
-- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,2 % de los años de la serie).
 - Cota mínima: suma de lo que se conoce: 2 años (2,4 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (1,2 % de los años de la serie).
 
 ### Relleno de huecos
 
 - 1942-1943: Cota mínima de un total incompleto: suma de los productos que tienen PJ. Serie guía: BGS, World Mineral Statistics. La cifra está dentro de una suma de partes o de un reparto.
+- 2024: Cifra provisional de 2024: la de 2023 movida con el crecimiento de una sola fuente para todos los términos del balance, para no mezclar fuentes. Año de anclaje: 2023. Serie guía: Energy Institute, Statistical Review of World Energy.
 
 ## Gas · Consumo aparente
 
@@ -480,7 +478,7 @@ No hay ejemplos de lectura en un PDF para esta serie.
 
 ### Cobertura
 
-- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 91 años (100,0 % de los años de la serie).
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 143 años (100,0 % de los años de la serie).
 
 ### Relleno de huecos
 
@@ -492,7 +490,7 @@ Fuentes con datos de energía de Estados Unidos que tenemos en casa, entren ya e
 
 | Fuente | Años | Qué trae | En casa | ¿Entra ya en la serie? | Estado en la serie, o por qué no todavía |
 |---|---|---|---|---|---|
-| Historical Statistics of the United States, Colonial Times to 1970 (Bicentennial Edition) | 1610-1970 | producción, comercio y consumo de carbón y gas | Extraída en parte: otros cuadros, la energía aún no | No | Falta leer sus cuadros de energía. |
+| Historical Statistics of the United States, Colonial Times to 1970 (Bicentennial Edition) | 1610-1970 | producción, comercio y consumo de carbón y gas | Extraída en parte: otros cuadros, la energía aún no | Sí | Entra ya en la serie. |
 | EIA, Monthly Energy Review, tabla D1: consumo de energía primaria, años seleccionados 1635-1945 (datos de Schurr y Netschert 1960) | 1635-1945 | consumo de carbón y gas | Extraída | No | Extraída; aún no comparada con la serie: está en la cola de la versión 2.3. |
 | Historical Statistics of the United States 1789-1945 (supplement to the Statistical Abstract, 1949), cap. G minerales y energía | 1789-1945 | energía de carbón y gas | Extraída en parte: otros cuadros, la energía aún no | No | Falta leer sus cuadros de energía. |
 | Commerce and Navigation of the United States (Register of the Treasury) | 1850-1941 | comercio de carbón | Extraída | No | Extraída; aún no comparada con la serie: está en la cola de la versión 2.3. |
@@ -580,11 +578,11 @@ Esta sección compara el CO₂ de la quema de carbón, petróleo y gas de Estado
 
 Tomamos como referencia la serie de CO₂ fósil del Global Carbon Project (GCP, edición 2026v11; Andrew y Peters 2026), que viene del CDIAC: parte de CDIAC‑FF (Gilfillan y Marland 2021; «CDIAC‑FF's data extended by growth rates derived from EI energy data effectively forms the starting point of GCP's dataset.», Andrew y Peters 2026, 5), cuya serie nacional anterior a 1950 es la de Andres et al. 1999. Desde 1950 es una serie muy fiable y CHE toma su cifra: el CO₂ de carbón, petróleo, gas y cemento de CHE es el del GCP tal cual, con tres excepciones: las antorchas de los años anteriores al primero en que el GCP las da (149 países, 1.184 Mt), el término «otros fósiles» desde 1970, que CHE estima con CEDS donde el GCP no lo da (202 países, 5.198 Mt), y una corrección a mano (gas de Argentina en 1950). Antes de 1950 las series históricas del GCP son limitadas: salen de la producción de Etemad y Luciani y del comercio de Mitchell, sin búnkeres ni variación de existencias («Note that for the pre-1950 time series the last two terms are set to zero since the original references contain no information on these transactions.», Andres et al. 1999, 760-761) y sin comercio donde Mitchell no lo trae. Por eso CHE construye la suya con el mismo método, energía por factores de emisión, desde su propia base de energía, y de 1949 hacia atrás hasta 1940 acerca su factor al que implica el GCP para que la serie empalme sin salto en 1950. Estados Unidos: antes de 1950 CHE suma 88.761 Mt de CO₂ de carbón, petróleo y gas y el GCP 89.016 Mt, así que las dos sumas difieren menos de un 1 %. Desde 1950 las dos series son la misma cifra.
 
-**Tipo de país: por lo general, igual.** Antes de 1950, las diferencias por combustible y periodo, sumadas sin signo, son 3.214 Mt, un 3,6 % del GCP de esos años. Vienen sobre todo de los factores, la cifra de producción o el territorio (57,1 % de ellas), no del comercio.
+**Tipo de país: por lo general, igual.** Antes de 1950, las diferencias por combustible y periodo, sumadas sin signo, son 3.214 Mt, un 3,6 % del GCP de esos años. Vienen sobre todo de los factores, la cifra de producción o el territorio (53,3 % de ellas), no del comercio.
 
 #### Empalme en 1950
 
-- Empalme en 1950, carbón: el GCP pasa de 1.433 Mt en 1948 a 1.063 Mt en 1949 (−25,8 %); nuestro consumo cambia un −22,2 % esos mismos años. Empalma bien porque el comercio pesa poco frente al uso. El escalón de 1948 a 1949 está en todas las ediciones que tienen esos años. CHE no salta: de 1949 hacia atrás hasta 1940 acerca su factor al que implica el GCP.
+- Empalme en 1950, carbón: el GCP pasa de 1.433 Mt en 1948 a 1.063 Mt en 1949 (−25,8 %); nuestro consumo cambia un −22,1 % esos mismos años. Empalma bien porque el comercio pesa poco frente al uso. El escalón de 1948 a 1949 está en todas las ediciones que tienen esos años. CHE no salta: de 1949 hacia atrás hasta 1940 acerca su factor al que implica el GCP.
 
 #### Ediciones del CDIAC y del GCP revisadas
 
@@ -608,15 +606,15 @@ En Estados Unidos, según cómo casa el GCP con nuestras lecturas de producción
 
 Antes de 1950, el CO₂ de CHE sale del consumo aparente de esta base, con el comercio: producción más importaciones menos exportaciones, búnkeres y variación de existencias, por los factores de emisión; desde 1950 toma, en general, el GCP. Nuestro comercio antes de 1950 sale, por tramos, de:
 
-- Carbón: importación, Mitchell, International Historical Statistics (1850-1899 y 1930-1949) y BGS, World Mineral Statistics (1900-1929); exportación, Mitchell, International Historical Statistics (1850-1899) y BGS, World Mineral Statistics (1900-1929 y 1930-1949).
-- Petróleo: importación, Statistical Abstract of the United States (1850-1899), Mitchell, International Historical Statistics (1900-1929) y BGS, World Mineral Statistics (1930-1949); exportación, Statistical Abstract del Reino Unido, países extranjeros (1850-1899) y BGS, World Mineral Statistics (1900-1929 y 1930-1949).
+- Carbón: importación, Mitchell, International Historical Statistics (1850-1899 y 1900-1929) y BGS, World Mineral Statistics (1930-1949); exportación, Mitchell, International Historical Statistics (1850-1899) y BGS, World Mineral Statistics (1900-1929 y 1930-1949).
+- Petróleo: importación, Statistical Abstract of the United States (1850-1899), Mitchell, International Historical Statistics (1900-1929) y BGS, World Mineral Statistics (1930-1949); exportación, Statistical Abstract of the United States (1850-1899) y BGS, World Mineral Statistics (1900-1929 y 1930-1949).
 - Gas: importación, BGS, World Mineral Statistics (1930-1949); exportación, BGS, World Mineral Statistics (1930-1949).
 
 #### Si Mitchell no trae comercio
 
 - Carbón: de los 147 años con energía antes de 1950, Mitchell trae importación en 82 y exportación en 81.
 - Petróleo: de los 91 años con energía antes de 1950, Mitchell trae importación en 37 y exportación en 79.
-- Gas: Mitchell no trae comercio de este país en ninguno de los 16 años con energía antes de 1950, así que el GCP no puede tenerlo de esa fuente; 0 de esos años los cuenta como producción sin comercio. CHE sí tiene comercio distinto de cero de ese combustible en 16 de esos años, de las fuentes de arriba.
+- Gas: Mitchell no trae comercio de este país en ninguno de los 68 años con energía antes de 1950, así que el GCP no puede tenerlo de esa fuente; 0 de esos años los cuenta como producción sin comercio. CHE sí tiene comercio distinto de cero de ese combustible en 68 de esos años, de las fuentes de arriba.
 
 #### Saltos de la serie del GCP hasta 1960
 
@@ -624,15 +622,15 @@ Salto en la serie del GCP: su cifra cambia respecto del año anterior en un coci
 
 | Año | Combustible | Cambio (Mt) | Cambio (%) | Coincide con | Origen de la cifra del GCP |
 |---|---|---|---|---|---|
-| 1888 | Gas | +4,99 | +42,3 | Sigue a la producción del país, que el GCP cuenta como consumo sin restar el comercio | CDIAC: los datos no dejan saber si lleva comercio |
+| 1888 | Gas | +4,99 | +42,3 | Sigue al consumo de energía del país en nuestra base: un cambio real del uso | CDIAC: los datos no dejan saber si lleva comercio |
 | 1902 | Petróleo | +7,75 | +28,6 | Sigue a la producción del país, que el GCP cuenta como consumo sin restar el comercio | CDIAC: los datos no dejan saber si lleva comercio |
 | 1907 | Petróleo | +16,4 | +32,7 | Sigue a la producción del país, que el GCP cuenta como consumo sin restar el comercio | CDIAC: los datos no dejan saber si lleva comercio |
 | 1920 | Petróleo | +51,4 | +28,7 | Ese año Mitchell empieza o deja de dar comercio del país (coincidencia en el tiempo, no prueba) | CDIAC: los datos no dejan saber si lleva comercio |
 | 1921 | Carbón | −322,9 | −22,0 | Sigue al consumo de energía del país en nuestra base: un cambio real del uso | CDIAC: los datos no dejan saber si lleva comercio |
 | 1923 | Carbón | +396,6 | +35,6 | Sigue al consumo de energía del país en nuestra base: un cambio real del uso | CDIAC: los datos no dejan saber si lleva comercio |
 | 1923 | Total de carbón, petróleo y gas | +460,7 | +32,1 | Sigue al consumo de energía del país en nuestra base: un cambio real del uso | CDIAC: los datos no dejan saber si lleva comercio |
-| 1923 | Gas | +12,2 | +32,1 | Sigue a la producción del país, que el GCP cuenta como consumo sin restar el comercio | CDIAC: los datos no dejan saber si lleva comercio |
-| 1938 | Carbón | −238,2 | −20,8 | Sigue a la producción del país, que el GCP cuenta como consumo sin restar el comercio | CDIAC: los datos no dejan saber si lleva comercio |
+| 1923 | Gas | +12,2 | +32,1 | Sigue al consumo de energía del país en nuestra base: un cambio real del uso | CDIAC: los datos no dejan saber si lleva comercio |
+| 1938 | Carbón | −238,2 | −20,8 | Sigue al consumo de energía del país en nuestra base: un cambio real del uso | CDIAC: los datos no dejan saber si lleva comercio |
 | 1949 | Carbón | −370,1 | −25,8 | Cambio de fuente del GCP en el paso a las estadísticas de la ONU | CDIAC: los datos no dejan saber si lleva comercio |
 
 Hay 22 saltos más pequeños; todos están en la tabla de líneas anuales del GCP.
@@ -665,10 +663,10 @@ Entre 1800 y 1949, CHE suma 88.761 Mt y el GCP 89.016 Mt: CHE queda un 0,3 % por
 
 | Periodo | CHE (Mt) | GCP (Mt) | CHE − GCP (Mt) | Diferencia (%) | Años sin energía (Mt) | CHE frente a energía × factores (Mt) | Energía × factores frente al GCP (Mt) |
 |---|---|---|---|---|---|---|---|
-| 1800-1849 | 185,1 | 170,2 | +15,0 | +8,8 | +0,099 | 0 | +14,9 |
-| 1850-1899 | 10.103 | 9.832 | +271,8 | +2,8 | 0 | +141,5 | +130,3 |
-| 1900-1929 | 41.393 | 41.166 | +227,3 | +0,6 | 0 | +1.104 | −876,6 |
-| 1930-1949 | 37.079 | 37.849 | −769,5 | −2,0 | 0 | +3,84 | −773,3 |
+| 1800-1849 | 185,1 | 170,2 | +15,0 | +8,8 | +0,099 | +6,58 | +8,28 |
+| 1850-1899 | 10.103 | 9.832 | +271,8 | +2,8 | 0 | +22,1 | +249,6 |
+| 1900-1929 | 41.393 | 41.166 | +227,3 | +0,6 | 0 | −388,6 | +616,0 |
+| 1930-1949 | 37.079 | 37.849 | −769,5 | −2,0 | 0 | −2.011 | +1.241 |
 
 En los 10 años previos a 1950, CHE ajusta el factor para empalmar con el GCP de 1950; esa parte cae en «CHE frente a energía × factores».
 
@@ -676,16 +674,16 @@ En los 10 años previos a 1950, CHE ajusta el factor para empalmar con el GCP de
 
 | Periodo | Combustible | CHE (Mt) | GCP (Mt) | Energía × factores (Mt) | CHE − GCP (Mt) | Diferencia (%) |
 |---|---|---|---|---|---|---|
-| 1800-1849 | Carbón | 185,1 | 170,2 | 184,2 | +15,0 | +8,8 |
-| 1850-1899 | Carbón | 9.741 | 9.330 | 9.741 | +411,5 | +4,4 |
-| 1850-1899 | Petróleo | 220,6 | 365,0 | 220,6 | −144,4 | −39,6 |
-| 1850-1899 | Gas | 141,5 | 136,8 | 0 | +4,66 | +3,4 |
-| 1900-1929 | Carbón | 35.943 | 35.033 | 35.943 | +910,7 | +2,6 |
-| 1900-1929 | Petróleo | 4.346 | 5.065 | 4.346 | −719,7 | −14,2 |
-| 1900-1929 | Gas | 1.104 | 1.068 | 0 | +36,3 | +3,4 |
-| 1930-1949 | Carbón | 23.682 | 23.755 | 23.626 | −73,1 | −0,3 |
-| 1930-1949 | Petróleo | 10.375 | 11.173 | 10.769 | −797,7 | −7,1 |
-| 1930-1949 | Gas | 3.022 | 2.921 | 2.681 | +101,3 | +3,5 |
+| 1800-1849 | Carbón | 185,1 | 170,2 | 177,6 | +15,0 | +8,8 |
+| 1850-1899 | Carbón | 9.741 | 9.330 | 9.729 | +411,5 | +4,4 |
+| 1850-1899 | Petróleo | 220,6 | 365,0 | 201,6 | −144,4 | −39,6 |
+| 1850-1899 | Gas | 141,5 | 136,8 | 150,3 | +4,66 | +3,4 |
+| 1900-1929 | Carbón | 35.943 | 35.033 | 36.296 | +910,7 | +2,6 |
+| 1900-1929 | Petróleo | 4.346 | 5.065 | 4.323 | −719,7 | −14,2 |
+| 1900-1929 | Gas | 1.104 | 1.068 | 1.163 | +36,3 | +3,4 |
+| 1930-1949 | Carbón | 23.682 | 23.755 | 24.917 | −73,1 | −0,3 |
+| 1930-1949 | Petróleo | 10.375 | 11.173 | 11.085 | −797,7 | −7,1 |
+| 1930-1949 | Gas | 3.022 | 2.921 | 3.088 | +101,3 | +3,5 |
 
 #### Por qué hay diferencias grandes
 
@@ -698,14 +696,14 @@ Desde 1950, CHE usa las cifras nacionales del GCP, así que CHE y GCP coinciden.
 | Periodo | Combustible | GCP, igual que CHE (Mt) | Energía × factores (Mt) | Energía × factores − GCP (Mt) | Diferencia (%) | Factor que implica el GCP (t/TJ) | Factor del método (t/TJ) | Años comparados |
 |---|---|---|---|---|---|---|---|---|
 | 1950-1974 | Carbón | 26.626 | 27.852 | +1.226 | +4,6 | 90,4 | 94,6 | 25 |
-| 1950-1974 | Petróleo | 36.859 | 40.433 | +3.574 | +9,7 | 65,8 | 72,2 | 25 |
+| 1950-1974 | Petróleo | 36.859 | 40.427 | +3.568 | +9,7 | 65,8 | 72,2 | 25 |
 | 1950-1974 | Gas | 18.040 | 18.068 | +28,5 | +0,2 | 54,9 | 55,0 | 25 |
 | 1975-1999 | Carbón | 40.736 | 42.469 | +1.733 | +4,3 | 90,7 | 94,6 | 25 |
 | 1975-1999 | Petróleo | 53.999 | 58.874 | +4.875 | +9,0 | 66,2 | 72,2 | 25 |
 | 1975-1999 | Gas | 25.525 | 25.242 | −283,0 | −1,1 | 55,6 | 55,0 | 25 |
-| 2000-2024 | Carbón | 40.113 | 40.976 | +863,7 | +2,2 | 92,6 | 94,6 | 25 |
-| 2000-2024 | Petróleo | 57.879 | 61.694 | +3.816 | +6,6 | 67,7 | 72,2 | 25 |
-| 2000-2024 | Gas | 34.617 | 35.307 | +690,7 | +2,0 | 53,9 | 55,0 | 25 |
+| 2000-2024 | Carbón | 40.113 | 41.038 | +925,5 | +2,3 | 92,5 | 94,6 | 25 |
+| 2000-2024 | Petróleo | 57.879 | 61.666 | +3.788 | +6,5 | 67,8 | 72,2 | 25 |
+| 2000-2024 | Gas | 34.617 | 35.294 | +677,7 | +2,0 | 53,9 | 55,0 | 25 |
 
 Ninguna diferencia por periodo y combustible pasa del 10 % con más de 1,0 Mt.
 
@@ -723,14 +721,16 @@ Antes de 1950, el GCP no mide el consumo de energía de cada país: parte de la 
 
 | Periodo | Combustible | Qué cuenta el GCP | Razón GCP/lectura | Mitchell trae (años con energía) | Comercio de CHE |
 |---|---|---|---|---|---|
-| 1800-1849 | Carbón | No se distingue: el comercio pesa poco frente al uso | 0,95 | importación 0 de 47; exportación 0 de 47 | - |
-| 1850-1899 | Carbón | No se distingue: el comercio pesa poco frente al uso | 0,96 | importación 32 de 50; exportación 31 de 50 | importación: Mitchell, International Historical Statistics (100 %); exportación: Mitchell, International Historical Statistics (100 %) |
-| 1850-1899 | Petróleo | Producción, sin restar comercio | 0,89 | importación 0 de 41; exportación 30 de 41 | importación: Statistical Abstract of the United States (100 %); exportación: Statistical Abstract del Reino Unido, países extranjeros (53 %) |
-| 1900-1929 | Carbón | No se distingue: el comercio pesa poco frente al uso | 0,96 | importación 30 de 30; exportación 30 de 30 | importación: BGS, World Mineral Statistics (50 %); exportación: BGS, World Mineral Statistics (74 %) |
-| 1900-1929 | Petróleo | No se distingue: el comercio pesa poco frente al uso | 0,98 | importación 17 de 30; exportación 29 de 30 | importación: Mitchell, International Historical Statistics (61 %); exportación: BGS, World Mineral Statistics (46 %) |
-| 1930-1949 | Carbón | No se distingue: el comercio pesa poco frente al uso | 0,96 | importación 20 de 20; exportación 20 de 20 | importación: Mitchell, International Historical Statistics (51 %); exportación: BGS, World Mineral Statistics (81 %) |
-| 1930-1949 | Petróleo | No se distingue: el comercio pesa poco frente al uso | 0,97 | importación 20 de 20; exportación 20 de 20 | importación: BGS, World Mineral Statistics (100 %); exportación: BGS, World Mineral Statistics (100 %) |
-| 1930-1949 | Gas | No se distingue: el comercio pesa poco frente al uso | 0,97 | Mitchell no trae comercio de gas | importación: BGS, World Mineral Statistics (100 %); exportación: BGS, World Mineral Statistics (100 %) |
+| 1800-1849 | Carbón | No se distingue: el comercio pesa poco frente al uso | 0,96 | importación 0 de 47; exportación 0 de 47 | - |
+| 1850-1899 | Carbón | No se distingue: el comercio pesa poco frente al uso | 0,96 | importación 32 de 50; exportación 31 de 50 | importación: Mitchell, International Historical Statistics (89 %); exportación: Mitchell, International Historical Statistics (98 %) |
+| 1850-1899 | Petróleo | Producción, sin restar comercio | 0,91 | importación 0 de 41; exportación 30 de 41 | importación: Statistical Abstract of the United States (100 %); exportación: Statistical Abstract of the United States (78 %) |
+| 1850-1899 | Gas | No se distingue: el comercio pesa poco frente al uso | 0,92 | Mitchell no trae comercio de gas | - |
+| 1900-1929 | Carbón | No se distingue: el comercio pesa poco frente al uso | 0,96 | importación 30 de 30; exportación 30 de 30 | importación: Mitchell, International Historical Statistics (51 %); exportación: BGS, World Mineral Statistics (74 %) |
+| 1900-1929 | Petróleo | No se distingue: el comercio pesa poco frente al uso | 1,01 | importación 17 de 30; exportación 29 de 30 | importación: Mitchell, International Historical Statistics (60 %); exportación: BGS, World Mineral Statistics (50 %) |
+| 1900-1929 | Gas | No se distingue: el comercio pesa poco frente al uso | 0,92 | Mitchell no trae comercio de gas | - |
+| 1930-1949 | Carbón | No se distingue: el comercio pesa poco frente al uso | 0,96 | importación 20 de 20; exportación 20 de 20 | importación: BGS, World Mineral Statistics (100 %); exportación: BGS, World Mineral Statistics (100 %) |
+| 1930-1949 | Petróleo | No se distingue: el comercio pesa poco frente al uso | 0,99 | importación 20 de 20; exportación 20 de 20 | importación: BGS, World Mineral Statistics (100 %); exportación: BGS, World Mineral Statistics (100 %) |
+| 1930-1949 | Gas | No se distingue: el comercio pesa poco frente al uso | 0,94 | Mitchell no trae comercio de gas | importación: BGS, World Mineral Statistics (100 %); exportación: BGS, World Mineral Statistics (100 %) |
 
 Cada fila dice qué lectura de nuestra energía reproduce mejor la serie del GCP en ese tramo. «Razón GCP/lectura» es la razón mediana entre el GCP y esa lectura con los factores de CHE (uno significa que coincide; los factores del GCP pueden diferir unos puntos de los nuestros). «Mitchell trae» cuenta los años con energía propia en los que la captura de Mitchell que usa CHE imprime importación o exportación de este país y combustible. «Comercio de CHE» es la fuente que más energía pone en nuestra importación y nuestra exportación de ese tramo, con su peso.
 
@@ -738,31 +738,31 @@ Cada fila dice qué lectura de nuestra energía reproduce mejor la serie del GCP
 
 | Periodo | Combustible | CHE (Mt) | GCP (Mt) | CHE − GCP (Mt) | Diferencia (%) | Comercio que el GCP no tiene (Mt) | Búnkeres y existencias (Mt) | Factores y otras (Mt) | Años sin energía, empalme y reparto (Mt) |
 |---|---|---|---|---|---|---|---|---|---|
-| 1800-1849 | Carbón | 185,1 | 170,2 | +15,0 | +8,8 | 0 | 0 | +14,9 | +0,099 |
-| 1800-1849 | Total | 185,1 | 170,2 | +15,0 | +8,8 | 0 | 0 | +14,9 | +0,099 |
-| 1850-1899 | Carbón | 9.741 | 9.330 | +411,5 | +4,4 | 0 | −36,9 | +448,3 | 0 |
-| 1850-1899 | Petróleo | 220,6 | 365,0 | −144,4 | −39,6 | −181,3 | −8,60 | +45,5 | 0 |
-| 1850-1899 | Gas | 141,5 | 136,8 | +4,66 | +3,4 | 0 | 0 | 0 | +4,66 |
-| 1850-1899 | Total | 10.103 | 9.832 | +271,8 | +2,8 | −181,3 | −45,5 | +493,9 | +4,66 |
-| 1900-1929 | Carbón | 35.943 | 35.033 | +910,7 | +2,6 | 0 | −236,9 | +1.148 | 0 |
-| 1900-1929 | Petróleo | 4.346 | 5.065 | −719,7 | −14,2 | 0 | −287,9 | −431,8 | 0 |
-| 1900-1929 | Gas | 1.104 | 1.068 | +36,3 | +3,4 | 0 | 0 | 0 | +36,3 |
-| 1900-1929 | Total | 41.393 | 41.166 | +227,3 | +0,6 | 0 | −524,8 | +715,8 | +36,3 |
-| 1930-1949 | Carbón | 23.682 | 23.755 | −73,1 | −0,3 | 0 | −47,0 | −82,3 | +56,2 |
-| 1930-1949 | Petróleo | 10.375 | 11.173 | −797,7 | −7,1 | 0 | −436,1 | +32,2 | −393,7 |
-| 1930-1949 | Gas | 3.022 | 2.921 | +101,3 | +3,5 | 0 | 0 | +97,0 | +4,30 |
-| 1930-1949 | Total | 37.079 | 37.849 | −769,5 | −2,0 | 0 | −483,1 | +46,9 | −333,2 |
+| 1800-1849 | Carbón | 185,1 | 170,2 | +15,0 | +8,8 | 0 | −2,78 | +11,1 | +6,68 |
+| 1800-1849 | Total | 185,1 | 170,2 | +15,0 | +8,8 | 0 | −2,78 | +11,1 | +6,68 |
+| 1850-1899 | Carbón | 9.741 | 9.330 | +411,5 | +4,4 | 0 | −46,2 | +445,8 | +11,9 |
+| 1850-1899 | Petróleo | 220,6 | 365,0 | −144,4 | −39,6 | −190,8 | −8,42 | +35,9 | +19,0 |
+| 1850-1899 | Gas | 141,5 | 136,8 | +4,66 | +3,4 | 0 | 0 | +13,4 | −8,76 |
+| 1850-1899 | Total | 10.103 | 9.832 | +271,8 | +2,8 | −190,8 | −54,6 | +495,1 | +22,1 |
+| 1900-1929 | Carbón | 35.943 | 35.033 | +910,7 | +2,6 | 0 | −238,3 | +1.502 | −352,9 |
+| 1900-1929 | Petróleo | 4.346 | 5.065 | −719,7 | −14,2 | 0 | −289,8 | −453,0 | +23,1 |
+| 1900-1929 | Gas | 1.104 | 1.068 | +36,3 | +3,4 | 0 | 0 | +95,2 | −58,8 |
+| 1900-1929 | Total | 41.393 | 41.166 | +227,3 | +0,6 | 0 | −528,1 | +1.144 | −388,6 |
+| 1930-1949 | Carbón | 23.682 | 23.755 | −73,1 | −0,3 | 0 | −47,7 | +1.210 | −1.235 |
+| 1930-1949 | Petróleo | 10.375 | 11.173 | −797,7 | −7,1 | 0 | −448,9 | +360,7 | −709,5 |
+| 1930-1949 | Gas | 3.022 | 2.921 | +101,3 | +3,5 | 0 | 0 | +167,3 | −66,0 |
+| 1930-1949 | Total | 37.079 | 37.849 | −769,5 | −2,0 | 0 | −496,5 | +1.738 | −2.011 |
 
 Las cuatro últimas columnas suman la diferencia CHE − GCP. «Comercio que el GCP no tiene» es nuestra producción más importación menos exportación frente a lo que el GCP cuenta, según la clase de la tabla anterior; si la clase no se distingue, el comercio no se atribuye y va a «factores y otras». «Búnkeres y existencias» es nuestro consumo aparente menos esa suma, solo donde la base trae los tres flujos. «Factores y otras» es lo que queda en los años con energía: la diferencia de factores, de producción o de territorio, y el consumo que la base no desglosa en flujos. «Años sin energía, empalme y reparto» recoge los años en que CHE tiene CO₂ sin energía del país y los repartos y encadenados del empalme con el GCP.
 
 #### Qué explica cada diferencia grande
 
-- 1850-1899, petróleo: CHE da 220,6 Mt y el GCP 365,0 Mt, un 39,6 % por debajo. El GCP cuenta como consumo de petróleo de Estados Unidos toda su producción, aunque la captura de Mitchell que usa CHE trae la exportación en 30 de 41 años y el GCP no la resta; nosotros restamos la exportación impresa en Statistical Abstract del Reino Unido, países extranjeros (53 %), y por eso nuestro CO₂ de petróleo queda un 39,6 % por debajo del GCP. Por partes: comercio que el GCP no tiene −181,3 Mt.
-- 1900-1929, petróleo: CHE da 4.346 Mt y el GCP 5.065 Mt, un 14,2 % por debajo. El GCP casa a la vez con la producción y con el consumo de petróleo de Estados Unidos, porque el comercio pesa poco frente al uso, y por eso la diferencia no se puede atribuir al comercio. Por partes: factores y otras causas −431,8 Mt y búnkeres y existencias −287,9 Mt.
+- 1850-1899, petróleo: CHE da 220,6 Mt y el GCP 365,0 Mt, un 39,6 % por debajo. El GCP cuenta como consumo de petróleo de Estados Unidos toda su producción, aunque la captura de Mitchell que usa CHE trae la exportación en 30 de 41 años y el GCP no la resta; nosotros restamos la exportación impresa en Statistical Abstract of the United States (78 %), y por eso nuestro CO₂ de petróleo queda un 39,6 % por debajo del GCP. Por partes: comercio que el GCP no tiene −190,8 Mt.
+- 1900-1929, petróleo: CHE da 4.346 Mt y el GCP 5.065 Mt, un 14,2 % por debajo. El GCP casa a la vez con la producción y con el consumo de petróleo de Estados Unidos, porque el comercio pesa poco frente al uso, y por eso la diferencia no se puede atribuir al comercio. Por partes: factores y otras causas −453,0 Mt y búnkeres y existencias −289,8 Mt.
 
 #### Saltos del GCP
 
-- Carbón: entre 1948 y 1949 el GCP pasa de 1.433 Mt a 1.063 Mt (−25,8 %). Nuestra energía varía un −22,2 % entre esos dos años.
+- Carbón: entre 1948 y 1949 el GCP pasa de 1.433 Mt a 1.063 Mt (−25,8 %). Nuestra energía varía un −22,1 % entre esos dos años.
 
 ### Fuentes de la sección
 
@@ -771,9 +771,8 @@ GCP: Andrew, R. M.; Peters, G. P. (2026): The Global Carbon Project's fossil CO2
 ## Bibliografía
 
 - Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
-- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
-- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
 - Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- por completar (por completar). Historical Statistics of the United States, Colonial Times to 1970 (Bicentennial Edition), Bureau of the Census. U.S. Department of Commerce, Bureau of the Census (Washington D.C., 1975).
 - Mohr y colaboradores (por completar). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
 - Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
 - US Bureau of the Census (1899). Statistical Abstract of the United States. US Bureau of the Census.
@@ -786,27 +785,28 @@ GCP: Andrew, R. M.; Peters, G. P. (2026): The Global Carbon Project's fossil CO2
 
 Comparamos nuestro consumo aparente de Estados Unidos, con las fronteras de hoy, con el consumo de energía primaria por fuente de Visualizing Energy, la serie de O'Connor y Cleveland, para el mismo país. Para este país la serie es la de Visualizing Energy (O'Connor y Cleveland), que está en el mismo módulo de fuentes, pasada a PJ por la base y del poder calorífico superior al inferior (carbón 0,95, petróleo 0,95 y gas 0,90), como en la cadena de la energía. Razón = nuestra serie dividida por la de Visualizing Energy (1,00 = iguales).
 
-Carbón: 1803-1849: razón mediana 1,05 (difiere menos del 15 %); 1850-1899: razón mediana 1,00 (cuadra); 1900-1949: razón mediana 1,00 (cuadra); 1950-2021: razón mediana 1,02 (cuadra).
+Carbón: 1803-1849: razón mediana 1,01 (cuadra); 1850-1899: razón mediana 1,01 (cuadra); 1900-1949: razón mediana 1,00 (cuadra); 1950-2021: razón mediana 1,02 (cuadra).
 
-Petróleo: 1850-1899: razón mediana 1,05 (difiere menos del 15 %); 1900-1949: razón mediana 0,98 (cuadra); 1950-2021: razón mediana 0,96 (cuadra).
+Petróleo: 1850-1899: razón mediana 0,96 (cuadra); 1900-1949: razón mediana 0,98 (cuadra); 1950-2021: razón mediana 0,96 (cuadra).
 
-Gas: 1900-1949: razón mediana 1,00 (cuadra); 1950-2021: razón mediana 0,98 (cuadra).
+Gas: 1850-1899: razón mediana 1,00 (cuadra); 1900-1949: razón mediana 1,00 (cuadra); 1950-2021: razón mediana 0,98 (cuadra).
 
 | Combustible | Periodo | Años comparados | Razón mediana | Mínima | Máxima |
 |---|---|---|---|---|---|
-| Carbón | 1803-1849 | 47 | 1,05 | 1,05 | 1,05 |
-| Carbón | 1850-1899 | 50 | 1,00 | 0,92 | 1,05 |
-| Carbón | 1900-1949 | 50 | 1,00 | 0,84 | 1,06 |
+| Carbón | 1803-1849 | 47 | 1,01 | 0,99 | 1,02 |
+| Carbón | 1850-1899 | 50 | 1,01 | 0,92 | 1,03 |
+| Carbón | 1900-1949 | 50 | 1,00 | 0,95 | 1,07 |
 | Carbón | 1950-2021 | 72 | 1,02 | 0,99 | 1,08 |
-| Gas | 1900-1949 | 16 | 1,00 | 0,98 | 1,04 |
+| Gas | 1850-1899 | 18 | 1,00 | 0,76 | 1,88 |
+| Gas | 1900-1949 | 50 | 1,00 | 1,00 | 1,04 |
 | Gas | 1950-2021 | 72 | 0,98 | 0,92 | 1,03 |
-| Petróleo | 1850-1899 | 41 | 1,05 | 0,17 | 2,90 |
-| Petróleo | 1900-1949 | 50 | 0,98 | 0,79 | 1,12 |
+| Petróleo | 1850-1899 | 41 | 0,96 | 0,56 | 2,90 |
+| Petróleo | 1900-1949 | 50 | 0,98 | 0,84 | 1,11 |
 | Petróleo | 1950-2021 | 72 | 0,96 | 0,90 | 1,03 |
 
-Causa probable de las diferencias: sin explicar con los datos de la base.
+En todos los periodos comparados las dos series cuadran (diferencias de menos del 5 %).
 
-Ojo: en 440 cifras (combustible y año) la serie de Visualizing Energy es la fuente de nuestro consumo publicado, así que en esas cifras las dos series no son independientes.
+Ojo: en 456 cifras (combustible y año) la serie de Visualizing Energy es la fuente de nuestro consumo publicado, así que en esas cifras las dos series no son independientes.
 
 La serie de Visualizing Energy tiene licencia CC BY 4.0: se publica citando a Visualizing Energy y a O'Connor y Cleveland; aquí van los resúmenes por periodo y sus líneas anuales van en la tabla de líneas comparadas.
 
@@ -816,5 +816,4 @@ Fuente: O’Connor and Cleveland (2014), revised by Visualizing Energy
 
 Razón entre nuestro consumo aparente y el de Visualizing Energy (O’Connor and Cleveland (2014), revised by Visualizing Energy), por periodo.
 
-- Carbón, 1803-1849: razón mediana 1,05 (de 1,05 a 1,05; 47 años), difiere menos del 15 %. El proyecto es fuente de nuestro consumo publicado en 440 cifras: ahí la diferencia es solo de conversión. La razón es estable (la mitad de los años entre 1,05 y 1,05): apunta a otra conversión a energía (poder calorífico) o a otra definición del consumo, más que a otras cantidades. Nuestra serie en ese periodo sale de Etemad y Luciani, World Energy Production y Mohr y colaboradores, proyección de combustibles fósiles.
-- Petróleo, 1850-1899: razón mediana 1,05 (de 0,17 a 2,90; 41 años), difiere menos del 15 %. El proyecto es fuente de nuestro consumo publicado en 440 cifras: ahí la diferencia es solo de conversión. El combustible pesa poco en nuestro consumo fósil de esos años (2,9 %): una diferencia pequeña da razones lejos de uno. La razón pasa de 1,06 antes de 1892 a 0,94 después, el año en que nuestra serie de exportación cambia de Statistical Abstract del Reino Unido, países extranjeros a Statistical Abstract of the United States. Nuestra serie en ese periodo sale de USGS, Mineral Resources of the United States, Statistical Abstract of the United States y Statistical Abstract del Reino Unido, países extranjeros.
+- Las dos series cuadran o difieren menos del 15 % en todos los periodos comparados.

@@ -26,13 +26,14 @@ const MODULOS = [
 // no ahí»); los enlaces viejos van allí.
 if (param('a') === 'fronteras') location.replace('producto.html?p=copper&v=fronteras');
 const menu = document.getElementById('menu');
-const actual = param('a', 'extractivismo');
+const actual = MODULOS.some(([k]) => k === param('a')) ? param('a') : 'extractivismo';
 // sin rótulos de grupo: repetían el nombre del análisis (Juan, 6-dic-2026: «ponen minerales críticos, eso lo repites … más
 // pequeño y que no haya esas reiteraciones»); la frase de cada uno se ve en el escritorio y, en el móvil, al pasar el dedo
 // pictograma pequeño de cada análisis, para las pestañas del móvil (Juan, 6-dic-2026: «le pondría como algún pequeño logo a
 // cada encabezamiento. En el móvil»)
 const ICO = {
   extractivismo: '<path d="M4 20l7-7M9 6l9 9M13 3l8 8-3 3-8-8z"/>',
+  focos: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-6 4-6 14 0 18M12 3c6 4 6 14 0 18"/>',
   criticos: '<path d="M12 3l8 5v8l-8 5-8-5V8z"/><path d="M12 8l4 2.5v3L12 16l-4-2.5v-3z"/>',
   desacoplamiento: '<path d="M3 18c5-1 8-5 18-12M3 18c6 0 10-1 18-3"/>',
   comparar: '<circle cx="8" cy="15" r="4"/><circle cx="16" cy="8" r="3"/><circle cx="18" cy="17" r="2"/>',
@@ -41,6 +42,7 @@ const ICO = {
 const ico = (id) => `<svg class="ap-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICO[id] || ''}</svg>`;
 menu.innerHTML = MODULOS.map(([id, t, r]) =>
   `<a href="analisis.html?a=${id}" class="${id === actual ? 'activo' : ''}" title="${r}"><b>${ico(id)}${t}</b><span>${r}</span></a>`).join('');
+menu.insertAdjacentHTML('afterbegin','<a href="focos.html"><b>'+ico('focos')+'Extracción y consumo ↗</b><span>mapa, venas y Sankey por año, en total o por habitante</span></a>');
 if (window.matchMedia('(max-width: 860px)').matches) menu.querySelector('.activo')?.scrollIntoView({ block: 'nearest', inline: 'center' });
 
 const ctx = {

@@ -11,7 +11,7 @@
 // comparaciones con el Global Carbon Project y el Energy History Project. La serie en toneladas no existe todavía: llega con
 // la versión 2.4 de la base de fósiles (pedida); hasta entonces las cifras van en petajulios y, en la parte del mundo, en
 // cuotas sin unidad.
-// Datos: data/metodologia/fosiles/ (build/metodologia_fosiles.py, desde la wiki de la base fijada por huella y la v2.1.0).
+// Datos: data/metodologia/fosiles/ (build/metodologia_fosiles.py, desde la wiki de la base fijada por huella y la v2.3.0).
 // Aquí no se estima nada: se cuentan cifras y años, se suman territorios y se dividen sumas (cada cuenta se dice en la página).
 import { cargar, esc, num, pct, tip, ESTADO, HEX } from './comun.js';
 import { FUENTE, ticksAnios } from './wiki.js';
@@ -53,6 +53,17 @@ const NOTA_T = 'la serie en toneladas llega con la versión 2.4 de la base de f�
 
 // ───────── utilidades (como en estelas/js/che/metodologia.js) ─────────
 const fPJ = (v) => (v == null || !isFinite(v) ? '—' : num(v, Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 10 ? 1 : Math.abs(v) >= 1 ? 2 : 3));
+// cómo se cita una fuente cuya línea es elaboración de la base (FOS-BGS-VISOR-DERECHOS-0912 A, 9-dic-2026: Juan, «no es bgs,
+// es estimación a partir de bgs»; el coordinador: citado «elaborado a partir de BGS», sin descarga ni cifra impresa)
+const NOTA_LEY = { bgs_serie: 'elaborado a partir de BGS', bgs_fossil: 'elaborado a partir de BGS' };
+// la cifra impresa, con todos los decimales que guarda la base (sin redondear: es la de la fuente)
+const fImp = (v) => (typeof v === 'number' ? v.toLocaleString('es-ES', { maximumFractionDigits: 6 }) : '—');
+// factor implícito: PJ por unidad impresa, dicho en la unidad de energía que lo deja legible (PJ, TJ, GJ, MJ o kJ)
+const fFac = (pj) => {
+  const gj = pj * 1e6, a = Math.abs(gj);
+  const [k, u] = a >= 1e9 ? [1e-9, 'EJ'] : a >= 1e6 ? [1e-6, 'PJ'] : a >= 1e3 ? [1e-3, 'TJ'] : a >= 1 ? [1, 'GJ'] : a >= 1e-3 ? [1e3, 'MJ'] : [1e6, 'kJ'];
+  return `${(gj * k).toLocaleString('es-ES', { maximumSignificantDigits: 3 })} ${u}`;
+};
 const span = (a, b) => (a === b ? `${a}` : `${a}-${b}`);
 const tramosDe = (ys) => { const out = []; [...ys].sort((a, b) => a - b).forEach((y) => { const u = out[out.length - 1]; if (u && y === u[1] + 1) u[1] = y; else out.push([y, y]); }); return out; };
 const spansTxt = (sp, max = 6) => (sp.length > max ? `${sp.slice(0, max).map(([a, b]) => `<span class="fe-nw">${span(a, b)}</span>`).join(', ')} y ${sp.length - max === 1 ? '1 tramo más' : `${sp.length - max} tramos más`}` : sp.map(([a, b]) => `<span class="fe-nw">${span(a, b)}</span>`).join(', '));
@@ -252,7 +263,21 @@ function grafCand(reg, cont, fuentes, final, o) {
         if (o.reparto?.includes(yr)) h += '<div class="gris">Serie final repartida desde un territorio mayor, sin cifras de fuente de ese territorio que dibujar con la cuota</div>';
         if (o.cuota?.anios.has(yr)) h += `<div class="gris">Fuentes de ${esc(o.cuota.terr(yr) || 'el territorio mayor')} × ${numL(100 * o.cuota.de(yr), 1)} % (cuota de ${esc(o.pais)} que declara la base)</div>`;
         fuentes.map((s) => [s, s.pts.find((p) => p[0] === yr)]).filter(([, p]) => p).sort((a, z) => z[1][2] - a[1][2])
-          .forEach(([s, p]) => { h += `<div><i class="fe-tc" style="background:${s.color}"></i>${esc(s.label)}: <b class="n">${fPJ(p[1])}</b> PJ${p[2] ? ' · <b>elegida</b>' : ''}</div>`; });
+          .forEach(([s, p]) => {
+            h += `<div><i class="fe-tc" style="background:${s.color}"></i>${esc(s.label)}: <b class="n">${fPJ(p[1])}</b> PJ${p[2] ? ' · <b>elegida</b>' : ''}`;
+            // la cifra tal como la imprime la fuente, con su unidad (Juan, 9-dic-2026); con cuota, es la de todo el territorio mayor
+            if (p[4] != null) {
+              // sin licencia redistribuible, la unidad sí y la cifra impresa no (LICENCIAS-FOSILES-D-0212 C)
+              h += p[3] != null
+                ? `<br><span class="gris fe-imp">impresa: ${fImp(p[3])} ${esc(o.u?.[p[4]] || 'sin unidad')}${o.cuota?.anios.has(yr) ? ` (de ${esc(o.cuota.terr(yr) || 'todo el territorio mayor')})` : ''}`
+                : `<br><span class="gris fe-imp">impresa en ${esc(o.u?.[p[4]] || 'sin unidad')} (su licencia no deja reproducir la cifra)`;
+              // factor implícito (PJ de la fuente ÷ cifra impresa, cuenta de VETA) y paso de poder calorífico superior a inferior
+              const fx = [p[5] != null ? `factor implícito ${fFac(p[5])} por unidad impresa` : '', p[6] ? `× ${numL(p[6], 2)} de poder calorífico superior a inferior` : ''].filter(Boolean);
+              if (fx.length) h += `<br>${fx.join(' · ')}`;
+              h += '</span>';
+            }
+            h += '</div>';
+          });
         tip(h, ev);
       })
       .on('pointerleave', () => { regla.style('display', 'none'); tip(null); });
@@ -436,7 +461,8 @@ function pintaSerie(caja, D, nm, t, c, fl, reg, est) {
     } else porque = nEl ? 'Única fuente con cifra en esos años.' : 'No se elige: sus años los cubre otra fuente o quedan fuera de la serie.';
     const ys = pts.map((p) => p[0]);
     const av = avisoS[id] ? `<br><small class="fe-nota">Aviso de la base (${spansTxt(tramosDe(avisoS[id].anios), 3)}): ${esc(avisoS[id].texto)}. Esos años se dibujan huecos y quedan fuera de la diferencia.</small>` : '';
-    const rs = rest.has(id) ? '<br><small class="fe-nota">licencia restringida: su serie completa no se publicaría</small>' : '';
+    const rs = rest.has(id) ? '<br><small class="fe-nota">licencia restringida: su serie completa no se publicaría</small>'
+      : NOTA_LEY[id] ? `<br><small class="fe-nota">${esc(NOTA_LEY[id])}</small>` : '';
     return `<tr><td><i class="fe-cuad" style="background:${colorF(id)}"></i>${esc(lab)}${rs}${av}</td><td class="n">${span(ys[0], ys[ys.length - 1])} · ${ys.length}</td><td class="n">${nEl || '—'}</td><td class="n">${med == null ? '—' : `${med >= 0 ? '+' : '−'}${num(Math.abs(100 * med), 1)} %`}</td><td>${porque}</td></tr>`;
   }).join('');
   const parcialTxt = parcialY.length ? ` En ${spansTxt(tramosDe(parcialY), 6)} la serie final suma varios territorios del país de hoy; las fuentes se dibujan para el territorio principal (franja clara).` : '';
@@ -467,7 +493,7 @@ function pintaSerie(caja, D, nm, t, c, fl, reg, est) {
       </tbody></table></div>` : `<p class="fe-nota">${esCons ? 'El consumo aparente no se lee en ninguna fuente: la base lo calcula con la producción, el comercio, los búnkeres y las existencias de las demás series.' : 'Ninguna fuente aporta cifras a esta serie.'}</p>`}
 
     <h5 class="fe-sec">${n(2)}Series comparadas: todas las fuentes y la serie final</h5>
-    ${idsC.length ? `<p>Cada línea de color es la serie de una fuente, ya pasada a petajulios; los puntos marcan los años en que esa fuente es la elegida. La línea negra es la serie final de la base, con empalmes, relleno de huecos y fronteras de hoy (a trazos donde está estimada). Pulse una fuente en la leyenda, o la serie final, para ocultarla o volver a verla.</p>
+    ${idsC.length ? `<p>Cada línea de color es la serie de una fuente: su cifra impresa (sale al pasar el ratón, con la unidad en que la imprime la fuente; de las fuentes cuya licencia no deja reproducir sus cifras, solo la unidad) pasada por la base a petajulios de poder calorífico inferior. Las toneladas pasan con el poder calorífico de ese combustible en ese país y ese año; las cifras en energía, cambiando de unidad y, si la fuente da poder calorífico superior, pasándolo a inferior (× 0,95 en carbón y petróleo, × 0,9 en gas). Ninguna línea de fuente está reescalada: si varias coinciden, es que sus cifras impresas coinciden. El factor implícito del recuadro (petajulios de la fuente ÷ cifra impresa) es una cuenta de VETA hasta que la base dé el factor de cada cifra con su origen. Los puntos marcan los años en que esa fuente es la elegida. La línea negra es la serie final de la base, con empalmes, relleno de huecos y fronteras de hoy (a trazos donde está estimada). Pulse una fuente en la leyenda, o la serie final, para ocultarla o volver a verla.</p>
       <div class="fe-ctl">${pastillas('vs', [['completas', 'series completas'], ['usadas', 'solo los años en que se usan']], est.vs)}${pastillas('esc', [['log', 'logarítmica'], ['lineal', 'lineal']], est.log ? 'log' : 'lineal')}<p class="fe-nota fe-modo-nota" hidden></p></div>
       <figure class="fe-graf"><div class="fe-ley-f"></div><div class="fe-lienzo fe-g-cand"></div>
       <figcaption class="fe-pie">${idsC.length} fuentes con cifra en estas fronteras; ${idsC.filter((id) => elegidas.includes(id)).length} aportan cifras a la serie. En gris, las que nunca se eligen.${sinCand.length ? ` Aportan cifras pero no tienen aquí una serie propia que comparar: ${esc(sinCand.join('; '))}. Véase «Fronteras de hoy».` : ''}${parcialTxt}${cuotaTxt}${repartoTxt} En escala logarítmica los ceros y los negativos no se dibujan. Unidad: petajulios (PJ) de poder calorífico inferior; ${NOTA_T}.</figcaption>
@@ -521,7 +547,7 @@ function pintaSerie(caja, D, nm, t, c, fl, reg, est) {
   const pintaCand = () => {
     const capas = idsC.filter((id) => !ocultas.has(id));
     grafCand(reg, gCand, capas.map((id) => ({ id, label: nm.etiquetaFuente(id), color: colorF(id), elegida: elegidas.includes(id), pts: candS[id], aviso: new Set(avisoS[id]?.anios || []) })), final,
-      { soloUsadas: est.vs === 'usadas', parcial: parcialY, reparto: repY, cuota: cuotaO, pais: N, verFinal: !ocultas.has('_final'), log: est.log, nm });
+      { soloUsadas: est.vs === 'usadas', parcial: parcialY, reparto: repY, cuota: cuotaO, pais: N, verFinal: !ocultas.has('_final'), log: est.log, nm, u: D.cand._u || [] });
     actualizaModo();
   };
   ctlVs?.addEventListener('click', (e) => {
@@ -538,7 +564,7 @@ function pintaSerie(caja, D, nm, t, c, fl, reg, est) {
   });
   const ley = caja.querySelector('.fe-ley-f');
   if (ley) {
-    ley.innerHTML = `<button type="button" class="btn" data-id="_final" aria-pressed="true"><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" stroke="${TINTA}" stroke-width="2"/></svg><span>Serie final de la base</span></button>${idsC.map((id) => `<button type="button" class="btn" data-id="${esc(id)}" aria-pressed="true"><i class="fe-cuad" style="background:${colorF(id)}"></i><span>${esc(nm.etiquetaFuente(id))}${rest.has(id) ? '<small>licencia restringida</small>' : ''}</span></button>`).join('')}${cuotaO ? `<span class="fe-ley-cuota"><svg width="26" height="10" aria-hidden="true"><rect x="0" y="0" width="26" height="10" fill="#dbe8f6"/><line x1="0" y1="5" x2="26" y2="5" stroke="${TINTA}" stroke-width="1.8" stroke-dasharray="4 2.5"/></svg><span>${esc(LEY_CUOTA)}</span></span>` : ''}`;
+    ley.innerHTML = `<button type="button" class="btn" data-id="_final" aria-pressed="true"><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" stroke="${TINTA}" stroke-width="2"/></svg><span>Serie final de la base</span></button>${idsC.map((id) => `<button type="button" class="btn" data-id="${esc(id)}" aria-pressed="true"><i class="fe-cuad" style="background:${colorF(id)}"></i><span>${esc(nm.etiquetaFuente(id))}${rest.has(id) ? '<small>licencia restringida</small>' : NOTA_LEY[id] ? `<small>${esc(NOTA_LEY[id])}</small>` : ''}</span></button>`).join('')}${cuotaO ? `<span class="fe-ley-cuota"><svg width="26" height="10" aria-hidden="true"><rect x="0" y="0" width="26" height="10" fill="#dbe8f6"/><line x1="0" y1="5" x2="26" y2="5" stroke="${TINTA}" stroke-width="1.8" stroke-dasharray="4 2.5"/></svg><span>${esc(LEY_CUOTA)}</span></span>` : ''}`;
     ley.addEventListener('click', (e) => {
       const bt = e.target.closest('button[data-id]'); if (!bt) return;
       if (ocultas.has(bt.dataset.id)) ocultas.delete(bt.dataset.id); else ocultas.add(bt.dataset.id);
@@ -737,7 +763,7 @@ export async function energiaPais(div, t, ctx) {
       <p class="fe-ante">Energía fósil · cómo se reconstruye cada serie</p>
       <h3 class="fe-tit">De las fuentes a las series de ${esc(N)}</h3>
       <p class="fe-lede">${esc(W0.resumen)}</p>
-      <p class="fe-nota">Lo mismo que enseña la metodología de CHE para la energía fósil, con las tablas de la wiki de la base de fósiles (prototipo de la unidad sobre la versión 2.1.0) y sus fuentes candidatas celda a celda. Las cifras van en petajulios (PJ) de poder calorífico inferior: ${NOTA_T}.</p>
+      <p class="fe-nota">La ficha compara cada cifra de energía con las fuentes disponibles. Versión de las tablas · ${esc(K.version)}. Las cifras van en petajulios (PJ) de poder calorífico inferior: ${NOTA_T}.</p>
       <nav class="fe-indice"><a class="btn" href="#fe-fr-${pid}">Fronteras</a>${combs.map(([c, l]) => `<a class="btn" href="#fe-${c}-${pid}">${l}</a>`).join('')}${Object.keys(D.total).length ? `<a class="btn" href="#fe-total-${pid}">Total fósil</a>` : ''}</nav>
     </header>
     <section class="fe-bloque" id="fe-fr-${pid}"><h4 class="fe-h">Fronteras de hoy</h4><div class="fe-fr"></div></section>

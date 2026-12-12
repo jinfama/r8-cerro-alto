@@ -17,16 +17,21 @@ const MAXV = 512;             // venas como máximo (anchura de la textura de va
 const S = 72, RAD = 12;       // tramos a lo largo de cada vena y lados de su sección (los codos piden tramos cortos)
 const Y_CORAZON = -0.55;      // el corazón, justo bajo el suelo
 const Y_COPA = 2.75;          // donde acaba el tronco
-const R_MAX = 0.62;           // radio del tronco en la cifra de referencia
+const R_MAX = 0.66;           // radio del tronco en la cifra de referencia
 const VEL = 1.35;             // velocidad de las gotas (unidades por segundo), la misma en todas las venas
-const C_PART = 160;           // gotas por (cuota 1 × unidad de longitud)
+const C_PART = 42;           // gotas por (cuota 1 × unidad de longitud)
 const POOL_MAX = 1200;
-const R_TIERRA = 7.0, P_TIERRA = 4.9;   // el corte de tierra (sin caja: se deshace hacia los bordes y el fondo)
+const R_TIERRA = 7.0, P_TIERRA = 5.3;   // el corte de tierra (sin caja: se deshace hacia los bordes y el fondo)
 
-// Tres estéticas. Las tintas de los datos (raíz y rama) están validadas con el comprobador de paletas de la skill
+// Cuatro estéticas. Validación histórica de las paletas A, B y C con el comprobador de paletas de la skill
 // dataviz sobre su fondo: banda de luminosidad, croma, separación para daltonismo (≥ 10) y contraste (≥ 3:1).
 // modo: 0 grabado (rayado y contorno en tinta) · 1 mate (modelado suave) · 2 plano (dos tintas y trama de puntos).
 export const TEMAS = {
+  d: { nombre: 'Cobre', modo: 1, papel: '#111210', raiz: '#e91d2e', raizT: '#50020a', raizC: '#ff7761',
+    rama: '#df7c32', ramaT: '#481a06', ramaC: '#ffe5ae', gotaR: '#ffb2a1', gotaM: '#fff7de',
+    estratos: ['#302722','#39271f','#2a211e','#33231f','#211f1a','#201914'], trama: '#b7936b', tramaF: 0.17,
+    lineas: 0.17, mezcla: 0.1, alfa: 0.85, lavado: '#39342b', lavadoA: 0.77, anillo: '#957e5d', puntaT: '#110c08',
+    metal: ['#ded1ad','#9c907b','#483e37'], fab: ['#af9681','#846753','#46392e'], humo: '#cdc2b7', surcos: 0.3, trazoFab: 0.85, canto: '#e2bb8a' },
   // A sigue el sistema común de VETA: papel blanco hueso, tinta negra, raíces en rojo sangre (--sangre) y la copa en
   // el naranja de la casa (--naranja); validadas sobre #fbfaf6 (separación para daltonismo 20, contraste ≥ 3:1)
 // metal (boca de pozo), fab (fábricas: luz, media, sombra), humo, surcos (fuerza de la superficie labrada del suelo) y
@@ -112,7 +117,9 @@ void main() {
     c = mix(c, tinta, max(h1 * 0.72, h2 * 0.55));
     borde = smoothstep(0.62, 0.9, fres);
   } else if (uModo < 1.5) {                // mate: modelado suave, sin trazo
-    c = mix(mix(relleno, tinta, 0.42), mix(relleno, claro, 0.28), smoothstep(0.05, 0.95, luz));
+    c = mix(mix(relleno, tinta, 0.93), mix(relleno, claro, 0.24), smoothstep(0.28, 1.0, luz));
+    c *= 0.60 + 0.4 * smoothstep(0.3, 0.88, luz);
+    c += claro * (0.32 * pow(fres, 3.0) + 0.37 * pow(max(0.0, dot(reflect(-V, N), vec3(0., 1., 0.))), 9.) * tubo);
     borde = smoothstep(0.72, 0.98, fres) * 0.55;
   } else {                                 // plano: dos tintas y trama de puntos, como una risografía
     c = mix(mix(relleno, tinta, 0.2), relleno, step(0.52, luz));
@@ -136,7 +143,7 @@ void main() {
     c = mix(c, tinta, max(canto * 0.9, perno * 0.75) * tubo);
   }
   float g = dot(c, vec3(0.299, 0.587, 0.114));
-  c = mix(c, vec3(g) * 1.08, vEst * 0.72);                         // estimada: apagada, con su contorno
+  c = mix(c, vec3(g) * 1.08, vEst * 0.48);                         // estimada: apagada, con su contorno
   c = mix(c, mix(tinta, vec3(0.32, 0.28, 0.24), vEst * 0.6), borde);
   if (uHay > 0.5 && vHov < 0.5) c = mix(c, uPapel, 0.65);
   gl_FragColor = vec4(c, vK);
@@ -276,7 +283,7 @@ void main() {
   c = mix(c, uTrama, (1.0 - smoothstep(0.0, 0.4, -vW.y)) * 0.12);
   vec3 V = normalize(cameraPosition - vW);
   float frente = abs(dot(normalize(vN), V));
-  float a = uAlfa * smoothstep(0.1, 0.6, frente) * (1.0 - smoothstep(-uP * 0.4, -uP, vW.y));
+  float a = uAlfa * smoothstep(0.1, 0.6, frente) * (1.0 - smoothstep(uP * 0.4, uP, -vW.y));
   gl_FragColor = vec4(c, a);
   #include <colorspace_fragment>
 }`;
@@ -529,12 +536,10 @@ export function crearVenas(contenedor, { alPasar, alPulsar, tema = TEMAS.a } = {
   controles.maxDistance = 60;
   controles.minPolarAngle = 0.45;
   controles.maxPolarAngle = 1.5;
-  controles.autoRotate = true;
-  controles.autoRotateSpeed = 0.3;
+  controles.autoRotate = false;
+  controles.autoRotateSpeed = 0.45;
   controles.rotateSpeed = 0.6;
-  let pausaGiro;
-  controles.addEventListener('start', () => { controles.autoRotate = false; clearTimeout(pausaGiro); });
-  controles.addEventListener('end', () => { pausaGiro = setTimeout(() => { controles.autoRotate = true; }, 9000); });
+  controles.addEventListener('start', () => { controles.autoRotate = false; });
 
   // ───────── estado del dibujo ─────────
   let V = [];            // venas: {id, lado, idx, pts, nrm, bin, len, punta: Vector3, pool0, pool, nVis}
@@ -556,7 +561,7 @@ export function crearVenas(contenedor, { alPasar, alPulsar, tema = TEMAS.a } = {
     const P = (r, y, ww) => new THREE.Vector3().addScaledVector(e, r).addScaledVector(p, ww).setY(y);
     if (v.lado === 'raiz') {
       // raíz de sangre: serpentea más (puntos intermedios a uno y otro lado)
-      const rho = (v.k % 2 ? 5.3 : 4.1) + 0.9 * h1, del = 1.8 + 2.3 * h2;
+      const rho = (v.k % 2 ? 5.5 : 4.4) + 1.0 * h1, del = 2.65 + 2.15 * h2;
       const q = [new THREE.Vector3(0, Y_CORAZON, 0), P(0.9, Y_CORAZON - 0.25, 0.1 * w(0)), P(0.3 * rho, -0.38 * del - 0.3, w(1)),
         P(0.5 * rho, -0.58 * del, 0.5 * w(4) - 0.6 * w(1)), P(0.68 * rho, -0.76 * del, w(2)), P(0.85 * rho, -0.9 * del, 0.6 * w(5) - 0.4 * w(2)),
         P(rho, -del, w(3))];
@@ -565,8 +570,9 @@ export function crearVenas(contenedor, { alPasar, alPulsar, tema = TEMAS.a } = {
     // tubería: toma en el tronco, codo arriba por una columna junto a él, tendido horizontal y bajada a su fábrica en el suelo
     // por niveles fijos, como el rack de tuberías de una refinería: cuatro tomas, dos anillos de columnas, cinco tendidos
     const y0 = 0.8 + 0.5 * Math.floor(4 * azar(v.id, 13)), a1 = 0.95 + 0.32 * (v.k % 2);
-    const yT = 2.9 + 0.62 * Math.floor(5 * h2), rho = (v.k % 2 ? 5.5 : 4.3) + 0.9 * h1;
+    const yT = 2.75 + 0.55 * Math.floor(5 * h2), rho = (v.k % 2 ? 5.5 : 4.3) + 0.9 * h1;
     v.fab = P(rho, 0, 0);
+    v.codo = P(rho - .32, yT, 0);
     return tuberia([new THREE.Vector3(0, y0, 0), P(a1, y0, 0), P(a1, yT, 0), P(rho, yT, 0), P(rho, 0.05, 0)], 0.3);
   }
   // polilínea con codos redondeados (un cuarto de curva en cada esquina)
@@ -602,7 +608,10 @@ export function crearVenas(contenedor, { alPasar, alPulsar, tema = TEMAS.a } = {
   // Monta las venas de un recurso. venas: [{id, lado:'raiz'|'rama', sector, k, n}] (k-ésima de n en su sector y lado);
   // val/est/una: Float32Array/Uint8Array de nA × nV (magnitud ≥ 0, estimado, una sola cifra) por año desde a0.
   function montar(cfg) {
-    const { venas, sectores, a0, nA, val, est, una } = cfg;
+    hover = -1;
+    uVena.uHay.value = uCor.uHov.value = 0;
+    pendiente = null;
+    const { venas, sectores, a0, nA, val, est, una, independientes = false } = cfg;
     nV = Math.min(venas.length, MAXV - 2);
     iT = nV;
     const ns = sectores;
@@ -615,7 +624,7 @@ export function crearVenas(contenedor, { alPasar, alPulsar, tema = TEMAS.a } = {
       const v = { ...d, idx: i, ang };
       Object.assign(v, muestrear(camino(v)));
       // rótulo: en la punta de la raíz; en la tubería, sobre su fábrica
-      v.punta = v.lado === 'raiz' ? new THREE.Vector3().fromArray(v.pts, 0) : v.fab.clone().setY(0.7);
+      v.punta = v.lado === 'raiz' ? new THREE.Vector3().fromArray(v.pts, 0) : v.codo;
       // la raíz se afila en su punta (el primer 14 % del camino, que va de la punta al corazón)
       if (v.lado === 'raiz') v.esc = (u) => 0.32 + 0.68 * THREE.MathUtils.smoothstep(u, 0, 0.14);
       return v;
@@ -623,11 +632,16 @@ export function crearVenas(contenedor, { alPasar, alPulsar, tema = TEMAS.a } = {
     tronco = { id: '__tronco', lado: 'tronco', idx: iT, ...muestrear([new THREE.Vector3(0, Y_CORAZON, 0), new THREE.Vector3(0, Y_COPA, 0)], true) };
     capilares = V.filter((v) => v.lado === 'raiz').flatMap(raicillas);
     const totR = new Float64Array(nA), totM = new Float64Array(nA);
-    for (let y = 0; y < nA; y++) for (let i = 0; i < nV; i++) (V[i].lado === 'raiz' ? totR : totM)[y] += val[y * venas.length + i];
+    for (let y = 0; y < nA; y++) for (let i = 0; i < nV; i++) {
+      const lado = V[i].lado === 'raiz' ? totR : totM, x = val[y * venas.length + i];
+      // Focos compara dos series independientes. El tronco es un soporte gráfico
+      // y la referencia de área es el mayor valor individual, nunca una suma de tasas.
+      lado[y] = independientes ? Math.max(lado[y], 4 * x) : lado[y] + x;
+    }
     let ref = 0;
     const refA = new Float64Array(nA);
     for (let y = 0; y < nA; y++) { refA[y] = Math.max(totR[y], totM[y]) || 1; ref = Math.max(ref, refA[y]); }
-    datos = { a0, nA, nTot: venas.length, val, est, una, refFija: ref || 1, refAnual: refA };
+    datos = { a0, nA, nTot: venas.length, val, est, una, independientes, refFija: ref || 1, refAnual: refA };
     const maxCuota = new Float64Array(nV);
     for (let y = 0; y < nA; y++) for (let i = 0; i < nV; i++) maxCuota[i] = Math.max(maxCuota[i], val[y * venas.length + i] / refA[y]);
     construirGeometria();
@@ -729,6 +743,14 @@ export function crearVenas(contenedor, { alPasar, alPulsar, tema = TEMAS.a } = {
       for (const [a, b] of [[[hx, 0, -hz], [hx, 0, hz]], [[-hx, 0, -hz], [-hx, 0, hz]], [[hx, 0, hz], [-hx, 0, hz]], [[hx, 0, -hz], [-hx, 0, -hz]],
         [[hx, 0, hz], [hx, yb, hz]], [[hx, 0, -hz], [hx, yb, -hz]], [[-hx, 0, hz], [-hx, yb, hz]], [[-hx, 0, -hz], [-hx, yb, -hz]],
         [[hx, yb, -hz], [-hx, yb, -hz]]]) arista(a, b);
+      // Ventanas de la nave, cuatro crujías por fachada.
+      for (const signo of [-1, 1]) for (let i=0; i<4; i++) {
+        const a = signo * (hx + .004), z = -.44 + .23*i;
+        const b = signo * (hz + .004), x = -.32 + .17*i;
+        const luz = azar(v.id, 120+i) < .42 ? 2 : 4;
+        cara([[a,.12,z],[a,.12,z+.14],[a,.32,z+.14],[a,.32,z]], [signo,0,0], luz);
+        cara([[x,.12,b],[x+.10,.12,b],[x+.10,.32,b],[x,.32,b]], [0,0,signo], luz);
+      }
       // tres dientes de sierra: faldón inclinado y cristal vertical
       for (let i = 0; i < 3; i++) {
         const z0 = -hz + (2 * hz * i) / 3, z1 = z0 + (2 * hz) / 3;
@@ -740,7 +762,7 @@ export function crearVenas(contenedor, { alPasar, alPulsar, tema = TEMAS.a } = {
         arista([hx, yt, z1], [hx, yb, z1]); arista([-hx, yt, z1], [-hx, yb, z1]); arista([hx, yb, z1], [-hx, yb, z1]);
       }
       // chimenea octogonal con una franja del color de la tubería
-      const cx = 0.2, cz = 0.33, rc = 0.07, y0 = 0.3, y1 = 1.25, yb1 = 1.02, yb2 = 1.12;
+      const cx = 0.2, cz = 0.33, rc = 0.07, y0 = 0.3, y1 = 1.08 + .48 * azar(v.id, 112), yb1 = y1 - .25, yb2 = y1 - .15;
       for (let j = 0; j < 8; j++) {
         const a0 = (j / 8) * Math.PI * 2, a1 = ((j + 1) / 8) * Math.PI * 2, am = (a0 + a1) / 2;
         const P0 = [cx + rc * Math.cos(a0), 0, cz + rc * Math.sin(a0)], P1 = [cx + rc * Math.cos(a1), 0, cz + rc * Math.sin(a1)];
@@ -790,11 +812,11 @@ export function crearVenas(contenedor, { alPasar, alPulsar, tema = TEMAS.a } = {
         const q = v.pool0 + k;
         fase0[q] = (k * 0.6180339887) % 1;
         angP[q] = azar(v.id + k, 31) * Math.PI * 2;
-        radP[q] = 0.55 + 0.55 * azar(v.id + k, 32);    // sobre la pared de la vena (las de detrás las tapa la propia vena)
+        radP[q] = 0.85 + 0.23 * azar(v.id + k, 32);
         c.copy(v.lado === 'rama' ? cGM : cGR);
         colP[q * 3] = c.r; colP[q * 3 + 1] = c.g; colP[q * 3 + 2] = c.b;
         // en las tuberías, brillos claros que corren por el acero; en la sangre, gotas oscuras
-        tamP[q] = (v.lado === 'rama' ? 0.034 : 0.055) * (0.75 + 0.5 * azar(v.id + k, 34));
+        tamP[q] = (v.lado === 'rama' ? 0.048 : 0.059) * (0.75 + 0.5 * azar(v.id + k, 34));
         pos[q * 3 + 1] = -999;
       }
     }
@@ -837,7 +859,8 @@ export function crearVenas(contenedor, { alPasar, alPulsar, tema = TEMAS.a } = {
       const x = val[y0 * nTot + i] * (1 - w) + val[y1 * nTot + i] * w;
       vals[i] = x;
       radios[i] = x > 0 ? K * Math.sqrt(x) : 0;
-      if (V[i].lado === 'raiz') tr += x; else tm += x;
+      if (V[i].lado === 'raiz') tr = datos.independientes ? Math.max(tr,x) : tr + x;
+      else tm = datos.independientes ? Math.max(tm,x) : tm + x;
       valData[i * 4] = radios[i];
       valData[i * 4 + 1] = est[y0 * nTot + i] * (1 - w) + est[y1 * nTot + i] * w;
       valData[i * 4 + 2] = una[y0 * nTot + i] * (1 - w) + una[y1 * nTot + i] * w;
@@ -884,7 +907,7 @@ export function crearVenas(contenedor, { alPasar, alPulsar, tema = TEMAS.a } = {
         pos[q * 3] = cx + N[o0] * ca + B[o0] * sa;
         pos[q * 3 + 1] = cy + N[o0 + 1] * ca + B[o0 + 1] * sa;
         pos[q * 3 + 2] = cz + N[o0 + 2] * ca + B[o0 + 2] * sa;
-        alfa[q] = Math.min(1, u * 10, (1 - u) * 10) * (v.lado === 'rama' ? 0.4 : 0.9) * apagada;
+        alfa[q] = Math.min(1, u * 10, (1 - u) * 10) * 0.85 * apagada;
         if (v === tronco) {
           const m = THREE.MathUtils.smoothstep(cy, -0.05, 0.15);
           colP[q * 3] = cGR.r + (cGM.r - cGR.r) * m; colP[q * 3 + 1] = cGR.g + (cGM.g - cGR.g) * m; colP[q * 3 + 2] = cGR.b + (cGM.b - cGR.b) * m;
@@ -935,16 +958,17 @@ export function crearVenas(contenedor, { alPasar, alPulsar, tema = TEMAS.a } = {
   let abajo = null, arrastre = false, pendiente = null;
   renderer.domElement.addEventListener('pointermove', (ev) => {
     if (abajo && Math.hypot(ev.clientX - abajo[0], ev.clientY - abajo[1]) > 4) arrastre = true;
-    pendiente = ev;
+    pendiente = arrastre ? null : ev;
   });
   renderer.domElement.addEventListener('pointerleave', () => { pendiente = null; ponerHover(-1); alPasar && alPasar(null); });
   renderer.domElement.addEventListener('pointerdown', (ev) => { abajo = [ev.clientX, ev.clientY]; arrastre = false; });
   renderer.domElement.addEventListener('pointerup', (ev) => {
-    const fue = arrastre; abajo = null; arrastre = false;
+    const fue = arrastre || !abajo; abajo = null; arrastre = false;
     if (fue || !alPulsar) return;
     const i = recoger(ev.clientX, ev.clientY);
-    if (i >= 0) alPulsar(info(i));
+    alPulsar(info(i));
   });
+  renderer.domElement.addEventListener('pointercancel', () => { abajo = null; arrastre = false; pendiente = null; });
   function ponerHover(i) {
     if (i === hover) return;
     hover = i;
@@ -958,12 +982,14 @@ export function crearVenas(contenedor, { alPasar, alPulsar, tema = TEMAS.a } = {
     v3.set(x, y, z).project(camara);
     return { x: (v3.x + 1) / 2 * ancho(), y: (1 - v3.y) / 2 * alto(), delante: v3.z < 1 };
   }
-  let desplaza = { x: 0, y: 0 };
+  let desplaza = { x: 0, y: -0.035 };
   function encuadre() {
     const W = ancho(), H = alto();
+    if (!W || !H) return;
     camara.aspect = W / H;
     // en pantallas bajas, un poco más lejos para que la copa no toque el marco
-    const dist = (W / H >= 1.15 ? 30 : Math.min(54, 30 * Math.pow(1.15 / (W / H), 0.6))) * (W > 760 && H < 860 ? 1.07 : 1);
+    const dist = Math.max(25.5, 26.8 / (W / H));
+    controles.maxDistance = Math.max(60, dist * 1.5);
     const dir = camara.position.clone().sub(controles.target);
     if (dir.lengthSq() < 1e-6) dir.set(0, 0.2, 1);
     camara.position.copy(controles.target).add(dir.normalize().multiplyScalar(dist));
@@ -974,16 +1000,22 @@ export function crearVenas(contenedor, { alPasar, alPulsar, tema = TEMAS.a } = {
     comunes.uPx.value = (H * pr) / (2 * Math.tan(THREE.MathUtils.degToRad(camara.fov / 2)));
   }
   // vista inicial de tres cuartos, algo más alta que el suelo: se ve el tambor de tierra y la copa
-  camara.position.set(30 * Math.sin(0.85), 0.5 + 30 * 0.17, 30 * Math.cos(0.85));
+  const inicial = () => camara.position.set(30 * Math.sin(0.44), 0.5 + 30 * 0.19, 30 * Math.cos(0.44));
+  inicial();
 
   // ───────── bucle ─────────
   let alCuadro = null, activo = true;
-  const t0 = performance.now();
+  let anterior = performance.now(), tiempo = 0;
+  let animado = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   const derecha = new THREE.Vector3(), arriba = new THREE.Vector3(), atras = new THREE.Vector3();
   function bucle(ahora) {
     if (!activo) return;
-    const tiempo = (ahora - t0) / 1000;
-    controles.update();
+    // El primer fotograma puede tener una marca anterior al montaje. Una fase
+    // negativa haría que las gotas leyeran posiciones fuera de la curva.
+    const dt = Math.max(0, Math.min(.1, (ahora - anterior) / 1000));
+    anterior = ahora;
+    if (animado) tiempo += dt;
+    controles.update(dt);
     comunes.uTime.value = tiempo;
     camara.matrixWorld.extractBasis(derecha, arriba, atras);
     uLuz.value.set(0, 0, 0).addScaledVector(derecha, -0.55).addScaledVector(arriba, 0.75).addScaledVector(atras, 0.4).normalize();
@@ -1013,6 +1045,7 @@ export function crearVenas(contenedor, { alPasar, alPulsar, tema = TEMAS.a } = {
     requestAnimationFrame(bucle);
   }
   window.addEventListener('resize', encuadre);
+  new ResizeObserver(encuadre).observe(contenedor);
   encuadre();
   requestAnimationFrame(bucle);
   // no gastar cuando la portada no se ve
@@ -1024,6 +1057,14 @@ export function crearVenas(contenedor, { alPasar, alPulsar, tema = TEMAS.a } = {
 
   return {
     montar,
+    animar(si) { animado = si; },
+    mover(factor, a = 0, b = 0) {
+      const d = new THREE.Spherical().setFromVector3(camara.position.clone().sub(controles.target));
+      d.radius *= factor; d.theta += a; d.phi += b;
+      camara.position.setFromSpherical(d).add(controles.target);
+      controles.update();
+    },
+    centrar() { inicial(); encuadre(); controles.update(); },
     tiempo: (t) => fijarTiempo(t),
     escala(m) { modoEscala = m; fijarTiempo(tAnio, true); },
     desplazar(x, y) { desplaza = { x, y }; encuadre(); },

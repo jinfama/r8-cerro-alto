@@ -1,24 +1,25 @@
-// Portada de VETA: «Las venas abiertas». La circulación material del mundo como un organismo en la oscuridad.
-// Bajo el suelo, una raíz de sangre por cada exportador neto del recurso; sobre el suelo, una tubería por cada importador
-// neto; en medio, el tronco y el corazón (forma simbólica del mercado mundial).
-// Lo que calcula esta página, todo sobre las cifras de las bases (o del IRP en «todos los materiales»):
-//  · saldo = exportaciones − importaciones del mismo producto y unidad, por territorio y año; si la base solo trae una de
-//    las dos cifras, la vena lleva la bruta y se dibuja a trazos (no se supone que la otra sea cero);
-//  · sumas: lo que sale (suma de los saldos positivos), lo que llega (suma de los negativos), el «resto» de cada región
-//    (suma de los territorios pequeños) y, en el IRP, la suma de sus cuatro categorías, todas en toneladas;
-//  · cuotas sobre lo que sale o lo que llega; un saldo cuenta como estimado si lo estimado por la base pesa la mitad o más.
-// El grosor (área de la sección ∝ cifra) lo pone el motor (venas3d.js). Nada más se calcula aquí.
+// Saldos físicos del atlas. Conservamos ambos términos de cada saldo y las ausencias.
+// El mercado común es simbólico. No se atribuye una compra a un vendedor concreto.
 import { crearVenas, TEMAS } from './venas3d.js';
-import {
-  cabecera, idx, producto, mfaIrp, valor, estado, cantidad, pct, num, tip, esc, param, ponerParam, REGION_ES, ESTADO,
-} from './comun.js';
+import { iconoSVG } from './iconos.js';
+import { cabecera, idx, producto, mfaIrp, valor, estado, cantidad, pct, num, tip, esc,
+  param, ponerParam, REGION_ES, aviso, origenDato, estadoDato } from './comun.js';
 
-cabecera('index.html');   // la cabecera común de todas las páginas
-// tres estéticas para elegir (?estilo=a|b|c); la de partida, «tinta y hueso»
-const ESTILO = TEMAS[param('estilo')] ? param('estilo') : 'a';
+cabecera('index.html');
+const ESTILO = Object.hasOwn(TEMAS, param('estilo')) ? param('estilo') : 'd';
 const TEMA = TEMAS[ESTILO];
-document.body.classList.add(`estilo-${ESTILO}`);
-const COLOR_RAIZ = TEMA.raiz, COLOR_RAMA = TEMA.rama;
+document.body.classList.add('estilo-' + ESTILO);
+const $ = s => document.querySelector(s);
+const normal = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+const url = encodeURIComponent;
+const reducido = matchMedia('(prefers-reduced-motion: reduce)');
+const tinta = clave => getComputedStyle(document.body).getPropertyValue('--' + clave).trim();
+const COLOR_RAIZ = tinta('blood'), COLOR_RAMA = tinta('light');
+const I = await idx().catch(e => {
+  $('#fallo').hidden = false;
+  $('#fallo').textContent = 'No se pudo leer el índice. Recarga la página para volver a intentarlo.';
+  throw e;
+});
 
 const RECURSOS = [
   { g: 'Metales', items: [
@@ -42,16 +43,31 @@ const RECURSOS = [
     { r: 'agr:656', n: 'Café', d: 'café verde' },
     { r: 'agr:162', n: 'Azúcar', d: 'azúcar en bruto de caña o remolacha' },
     { r: 'agr:836', n: 'Caucho', d: 'caucho natural', hasta: 1960,
-      nota: 'Se para en 1960: desde 1961 la base registra casi todo el comercio de caucho en otra partida («caucho natural, comercio»), que no se empalma aquí.' },
+      nota: 'Se para en 1960 porque desde 1961 la base registra casi todo el comercio de caucho en otra partida («caucho natural, comercio»), que no se empalma aquí.' },
     { r: 'agr:661', n: 'Cacao', d: 'cacao en grano' },
-    { r: 'fam:biomasa', n: 'Toda', t: 'Toda la biomasa', d: 'cultivos primarios, toneladas' },
+    { r: 'fam:biomasa', n: 'Cultivos', t: 'Biomasa agraria', d: 'cultivos primarios, toneladas' },
   ] },
   { g: 'Todo', items: [
     { r: 'irp', n: 'Materiales (IRP)', t: 'Todos los materiales', d: 'cuentas de materiales del IRP (ONU), toneladas' },
   ] },
 ];
 const REC = new Map(RECURSOS.flatMap((g) => g.items.map((it) => [it.r, { ...it, grupo: g.g }])));
-const DEF = 'agr:656';
+const DEF = 'min:copper__refined';
+const MINA = new Map([['min:copper__refined','min:copper__mine_content'],['min:tin__refined','min:tin__mine_content'],['min:gold__metal','min:gold__mine_content']]);
+const LECTURAS = {
+  'min:copper__refined':'El cobre sale. Las escombreras se quedan. ¿Quién asume los costes que la balanza comercial deja fuera?',
+  'min:gold__metal':'¿Cuánta roca se mueve para que viaje un kilo de oro? El peso del metal que cruza la frontera oculta el de los residuos.',
+  'min:tin__refined':'Las fundiciones pueden importar la mena. ¿Dónde se acumula el valor y dónde quedan los residuos de la mina?',
+  'agr:656':'El café recorre miles de kilómetros. ¿Qué parte del precio de una taza vuelve a quienes cultivaron el grano?',
+  'agr:661':'¿Dónde se cultiva el cacao y dónde se vende el chocolate? ¿Quién fija el precio que recibe el productor?',
+  'agr:836':'Las fábricas demandaban caucho. ¿Qué formas de trabajo impusieron las empresas que controlaban la cosecha?',
+  'agr:162':'El azúcar viajaba en barcos. ¿Cómo cambiaron las plantaciones la propiedad de la tierra y las condiciones de trabajo?',
+  'fos:oil':'Los puertos y las refinerías también exportan petróleo. ¿Quién decide abrir un pozo y quién convive con sus vertidos?',
+  irp:'¿Qué economías dependen del suelo y del subsuelo de otros territorios? El peso de los materiales deja fuera el coste de extraerlos.',
+  Fósiles:'La energía alimenta industrias lejos del yacimiento. ¿Qué queda en las regiones de extracción cuando el combustible se agota?',
+  Biomasa:'La cosecha cruza la frontera. ¿Quién pierde acceso a la tierra y al agua cuando el campo se especializa en exportar?',
+  Minerales:'¿Quién se beneficia de la extracción? El peso que cruza la frontera deja fuera la roca descartada y el agua consumida.'
+};
 // sectores del círculo: una región del Banco Mundial cada uno (la base de población, como en CHE)
 const ORDEN_REG = ['Latin America & Caribbean', 'North America', 'Western Europe', 'Europe & Central Asia',
   'Middle East & North Africa', 'Sub-Saharan Africa', 'South Asia', 'East Asia & Pacific'];
@@ -63,9 +79,7 @@ const REG_CORTO = {
 };
 const IRP_FAM = [['biomasa', 'biomasa'], ['metales', 'metálicos'], ['minerales', 'no metálicos'], ['fosiles', 'fósiles']];
 
-const I = await idx();
-const $ = (s) => document.querySelector(s);
-const nombreT = (id) => I.terr.get(id)?.nombre || id;
+const nombreT = (id) => I.terr.get(id)?.nombre || ({MCO:'Mónaco',SMR:'San Marino'})[id] || id;
 const regionDe = (tid) => {
   const t = I.terr.get(tid);
   const r = t?.region_m || I.terr.get(t?.ancla)?.region_m;
@@ -74,10 +88,10 @@ const regionDe = (tid) => {
 const esAgregado = (tid) => I.terr.get(tid)?.tipo === 'agregado';
 
 // ───────── datos de un recurso ─────────
-// Por territorio y año: saldo (o la cifra bruta si solo hay una), estimado (0/1), una sola cifra (0/1), con cifra (0/1).
+// Por territorio y año: saldo con dos flujos, estimado (0/1), un solo flujo (0/1).
 async function preparar(r) {
   const rec = REC.get(r);
-  let unidad = 't', a0, a1, series, mundoX = null, irp = null;
+  let unidad = 't', a0, a1, series, mundoX = null, irp = null, produccion = {}, mina = null;
   if (r === 'irp') {
     const m = await mfaIrp();
     a0 = m.anios[0]; a1 = m.anios[m.anios.length - 1];
@@ -85,17 +99,24 @@ async function preparar(r) {
     series = {};
     for (const [iso, c] of Object.entries(m.paises)) {
       const suma = (f) => m.anios.map((_, i) => {
-        let s = null;
-        for (const [k] of IRP_FAM) { const v = c[k]?.[f]?.[i]; if (v != null) s = (s || 0) + v; }
-        return s;
+        const vs = IRP_FAM.map(([k]) => c[k]?.[f]?.[i]);
+        return vs.every(v => v != null) ? d3.sum(vs) : null;
       });
       // el último año del IRP es una proyección, no un dato (metodo.html): se trata como estimado
       const e = m.anios.map((a) => (a === a1 ? 'e' : 'o')).join('');
       series[iso] = { x: { a0, v: suma('exportaciones'), e }, m: { a0, v: suma('importaciones'), e } };
     }
-    mundoX = { a0, v: m.anios.map((_, i) => IRP_FAM.reduce((s, [k]) => s + (m.mundo[k]?.exportaciones?.[i] || 0), 0)) };
+    mundoX = { a0, v: m.anios.map((_, i) => {
+      const vs = IRP_FAM.map(([k]) => m.mundo[k]?.exportaciones?.[i]);
+      return vs.every(v => v != null) ? d3.sum(vs) : null;
+    }) };
   } else {
     const d = await producto(r);
+    produccion = d.flujos.produccion || {};
+    if (MINA.has(r)) {
+      try { mina = (await producto(MINA.get(r))).flujos.produccion; }
+      catch { mina = null; }
+    }
     const ficha = I.prod.get(r);
     unidad = ficha.unidad;
     const X = d.flujos.exportaciones || {}, M = d.flujos.importaciones || {};
@@ -103,11 +124,16 @@ async function preparar(r) {
     if (rec.hasta) a1 = Math.min(a1, rec.hasta);
     series = {};
     for (const tid of new Set([...Object.keys(X), ...Object.keys(M)])) if (!esAgregado(tid)) series[tid] = { x: X[tid], m: M[tid] };
-    // primer año con al menos dos exportadores y dos importadores con cifra positiva
+    // primer año con al menos dos exportadores netos y dos importadores netos
     a0 = null;
     for (let a = 1850; a <= a1 && a0 == null; a++) {
       let nx = 0, nm = 0;
-      for (const s of Object.values(series)) { if (valor(s.x, a) > 0) nx++; if (valor(s.m, a) > 0) nm++; }
+      for (const s of Object.values(series)) {
+        const x = valor(s.x,a), m = valor(s.m,a);
+        if (x == null || m == null) continue;
+        if (x > m) nx++;
+        if (m > x) nm++;
+      }
       if (nx >= 2 && nm >= 2) a0 = a;
     }
     a0 = a0 ?? a1;
@@ -123,11 +149,9 @@ async function preparar(r) {
       const a = a0 + i, x = valor(s.x, a), m = valor(s.m, a);
       if (x == null && m == null) continue;
       alguno = true;
-      net[i] = (x ?? 0) - (m ?? 0);
-      una[i] = x == null || m == null ? 1 : 0;
-      const ex = estado(s.x, a), em = estado(s.m, a), tot = (x || 0) + (m || 0);
-      const pe = (ex === 'e' ? x || 0 : 0) + (em === 'e' ? m || 0 : 0);
-      est[i] = tot > 0 ? (pe / tot >= 0.5 ? 1 : 0) : (ex === 'e' || em === 'e' ? 1 : 0);
+      if (x == null || m == null) { una[i] = 1; continue; }
+      net[i] = x - m;
+      est[i] = [estado(s.x,a), estado(s.m,a)].some(e => e === 'e' || e === 'z') ? 1 : 0;
     }
     return alguno ? { id, reg: regionDe(id), net, est, una, s } : null;
   }).filter(Boolean);
@@ -181,315 +205,419 @@ async function preparar(r) {
         if (x > 0) { s += x; if (t.est[i]) pe += x; if (t.una[i]) pu += x; }
       }
       val[i * nV + j] = s;
-      est[i * nV + j] = s > 0 && pe / s >= 0.5 ? 1 : 0;
+      est[i * nV + j] = pe > 0 ? 1 : 0;
       una[i * nV + j] = s > 0 && pu / s >= 0.5 ? 1 : 0;
     }
   });
   const usaOtras = venas.some((v) => v.reg === 'otras');
-  return { r, rec, unidad, a0, a1, nA, T, venas, val, est, una, totR, totM, nR, nM, mundoX, irp, nSect: usaOtras ? 9 : 8 };
+  return { r, rec, unidad, a0, a1, nA, T, venas, val, est, una, totR, totM, nR, nM, mundoX, irp, mina, produccion, nSect: usaOtras ? 9 : 8 };
 }
 
-// ───────── motor ─────────
-let encima = null, evUlt = null;
-const venas = crearVenas(document.getElementById('venas'), {
-  tema: TEMA,
-  alPasar: (inf, ev) => { encima = inf; evUlt = ev; pintarTip(); },
-  alPulsar: (inf) => {
-    if (!inf) return;
-    if (inf.tipo === 'tronco') { location.href = E.D.r === 'irp' ? 'series.html' : `producto.html?p=${encodeURIComponent(E.D.r)}&v=comercio`; return; }
-    const v = E.D.venas[inf.i];
-    if (v && !v.resto) location.href = `pais.html?id=${encodeURIComponent(v.id)}${E.D.r === 'irp' ? '' : `&r=${encodeURIComponent(E.D.r)}`}`;
-  },
-});
 
-const E = { r: null, D: null, t: 0, jugando: true, escala: param('escala') === 'anual' ? 'anual' : 'fija', anioPint: null };
-
-// ───────── panel de lectura ─────────
-const U = () => E.D.unidad;
-const cant = (x) => cantidad(x, U());
-function anioActual() { return Math.min(E.D.a1, Math.max(E.D.a0, Math.floor(E.t + 1e-6))); }
-function ranking(i, sg) {
-  return E.D.T.filter((t) => sg * t.net[i] > 0).map((t) => ({ t, v: sg * t.net[i] })).sort((p, q) => q.v - p.v);
+// El foco elegido persiste al cambiar de año, incluso si pasa al lado opuesto.
+const E = { r: null, D: null, t: 0, jugando: false, escala: param('escala') === 'anual' ? 'anual' : 'fija',
+  anioPint: null, fijo: null, sobre: null, enTabla: false };
+const anio = () => Math.min(E.D.a1, Math.max(E.D.a0, Math.floor(E.t)));
+const cant = x => cantidad(x, E.D.unidad);
+const corto = id => nombreT(id).replace(/\s*\(.*\)\s*$/, '');
+const actual = () => anio()-E.D.a0;
+const top = sg => E.D.T.filter(t => sg*t.net[actual()] > 0).sort((a,b) => sg*(b.net[actual()]-a.net[actual()]));
+const cuota = (x,total,n) => n >= 3 && total > 0 ? pct(x/total, 1) : '—';
+const neto = x => Number.isFinite(x) ? (x > 0 ? '+' : '') + cant(x) : '—';
+const serieURL = (t='') => E.r === 'irp' ? `series.html?tema=mfa&f=saldo&modo=lineas&ter=${url(t||'@hoy')}&a=${anio()}` :
+  `series.html?p=${url(E.r)}&f=saldo&a=${anio()}&ter=${url(t || '@hoy')}`;
+const paisURL = id => `pais.html?id=${url(id)}` + (E.r === 'irp' ? '#f-mfa' : '&r='+url(E.r)+'&f=exportaciones');
+const metodoURL = id => `metodo.html?pais=${url(id)}&base=${({Metales:'min',Minerales:'min',Fósiles:'fos',Biomasa:'agr'})[E.D.rec.grupo] || ''}`;
+const enfoque = () => E.sobre || E.fijo;
+function resaltar() {
+  const id = enfoque(), i = actual();
+  const j = id ? E.D.venas.findIndex((v,j) => E.D.val[i*E.D.venas.length+j] > 0 &&
+    (v.id === id || (v.resto && v.miembros.some(t => t.id === id && (v.lado==='raiz'?1:-1)*t.net[i]>0)))) : -1;
+  venas?.señalar(j >= 0 ? j : null);
 }
-function pintarRecurso() {
-  const D = E.D, rec = D.rec;
-  $('#rec-grupo').textContent = rec.grupo === 'Todo' ? 'Todos los materiales' : rec.grupo;
-  $('#rec-nombre').textContent = rec.t || rec.n;
-  $('#rec-detalle').textContent = `${rec.d} · comercio ${D.a0}-${D.a1}`;
-  $('#rec-nota').textContent = rec.nota || (D.r === 'irp'
-    ? 'Suma de las cuatro categorías del IRP (biomasa, metálicos, no metálicos y fósiles), todas en toneladas de mercancía. 2019 es una proyección del IRP.'
-    : '');
-  document.querySelectorAll('#recursos button').forEach((b) => b.classList.toggle('activo', b.dataset.r === D.r));
-  pintarLinea();
+function elegir(id) {
+  E.sobre = null;
+  E.fijo = id;
+  ponerParam('pais',id);
+  tip(null);
+  if (id) pausar();
+  resaltar();
+  mostrarSeleccion();
 }
-function filaLista(f, tot, sg, i) {
-  const t = f.t, marca = (t.una[i] ? '<i title="La base solo trae una de las dos cifras: es la cifra bruta">†</i>' : '')
-    + (t.est[i] ? '<i class="e" title="Cifra estimada por la base">e</i>' : '');
-  return `<li data-id="${esc(t.id)}"><a href="pais.html?id=${encodeURIComponent(t.id)}${E.D.r === 'irp' ? '' : `&r=${encodeURIComponent(E.D.r)}`}">
-    <span class="nom">${esc(nombreT(t.id))}${marca}</span><span class="v mono">${cant(f.v)}</span>
-    <span class="c mono">${pct(f.v / tot, 0)}</span>
-    <span class="b"><i style="width:${Math.max(1.5, 100 * f.v / tot).toFixed(1)}%;background:${sg > 0 ? COLOR_RAIZ : COLOR_RAMA}"></i></span></a></li>`;
+function terminos(t, flujo) {
+  const s = t.s[flujo], a = anio(), v = valor(s,a);
+  const nombre = flujo==='x' ? 'Exporta' : 'Importa';
+  const info = E.r === 'irp' ? (a===2019?'proyección del IRP':'IRP') : estadoDato(I.prod.get(E.r), estado(s,a));
+  return `${nombre} <b>${cant(v)}</b> ${esc(v == null ? 'sin cifra' : info)} ${esc(aviso(s,a) || '')}`;
 }
-function pintarAnio() {
-  const D = E.D, a = anioActual(), i = a - D.a0;
-  if (E.anioPint === a) return;
-  E.anioPint = a;
-  $('#anio').textContent = a;
-  $('#sale-v').textContent = cant(D.totR[i]);
-  $('#sale-n').textContent = `${num(D.nR[i])} exportador${D.nR[i] === 1 ? '' : 'es'} neto${D.nR[i] === 1 ? '' : 's'}`;
-  $('#llega-v').textContent = cant(D.totM[i]);
-  $('#llega-n').textContent = `${num(D.nM[i])} importador${D.nM[i] === 1 ? '' : 'es'} neto${D.nM[i] === 1 ? '' : 's'}`;
-  const mx = D.mundoX ? valor(D.mundoX, a) : null;
-  $('#mundo-v').textContent = mx != null ? cant(mx) : '—';
-  $('#mundo-n').textContent = 'exportaciones mundiales, brutas';
-  $('#mundo-n').title = D.r === 'irp' ? 'Total mundial del IRP' : D.r.startsWith('min:') ? 'Total mundial que publica la base de minerales'
-    : D.r.startsWith('agr:') || D.r === 'fam:biomasa' ? 'Suma de los países (la base agraria no publica total mundial)'
-      : 'Suma de los países más lo que la base no asigna a ningún país';
-  const rx = ranking(i, 1), rm = ranking(i, -1);
-  $('#top-x').innerHTML = rx.slice(0, 5).map((f) => filaLista(f, D.totR[i], 1, i)).join('') || '<li class="vacia">—</li>';
-  $('#top-m').innerHTML = rm.slice(0, 5).map((f) => filaLista(f, D.totM[i], -1, i)).join('') || '<li class="vacia">—</li>';
-  $('#top-x-t').textContent = `Raíces · lo que sale en ${a}`;
-  $('#top-m-t').textContent = `Tuberías · lo que llega en ${a}`;
-  moverCursor();
-  if (encima) pintarTip();
-}
-// pasar por una fila de la lista señala su vena
-for (const sel of ['#top-x', '#top-m']) {
-  $(sel).addEventListener('pointerover', (ev) => {
-    const li = ev.target.closest('li[data-id]');
-    if (!li) return;
-    const j = E.D.venas.findIndex((v) => v.id === li.dataset.id && !v.resto);
-    venas.señalar(j >= 0 ? j : null);
-  });
-  $(sel).addEventListener('pointerleave', () => venas.señalar(null));
-}
-
-// ───────── ventana emergente ─────────
-function lineaFlujo(nom, s, a) {
-  const v = valor(s, a);
-  if (v == null) return `${nom}: <span class="gris">sin cifra en la base</span>`;
-  const e = estado(s, a);
-  return `${nom}: <span class="n">${cant(v)}</span> <span class="gris">${ESTADO[e]?.t || ''}</span>`;
-}
-function pintarTip() {
-  if (!encima || !evUlt || !E.D) { tip(null); return; }
-  const D = E.D, a = anioActual(), i = a - D.a0;
-  if (encima.tipo === 'tronco') {
-    const mx = D.mundoX ? valor(D.mundoX, a) : null;
-    tip(`<b>El tronco y el corazón</b> <span class="gris">· ${a}</span><br><span class="gris">Forma simbólica del mercado mundial; su grosor es la suma de las venas.</span><br>
-      Sale de ${num(D.nR[i])} exportadores netos: <span class="n">${cant(D.totR[i])}</span><br>
-      Llega a ${num(D.nM[i])} importadores netos: <span class="n">${cant(D.totM[i])}</span>
-      ${mx != null ? `<br>Exportaciones mundiales brutas: <span class="n">${cant(mx)}</span>` : ''}
-      <br><span class="gris">${D.r === 'irp' ? 'Pulsa para abrir las series' : 'Pulsa para abrir el estudio del producto'}</span>`, evUlt);
-    return;
-  }
-  const v = D.venas[encima.i];
-  if (!v) { tip(null); return; }
-  const sg = v.lado === 'raiz' ? 1 : -1, tot = sg > 0 ? D.totR[i] : D.totM[i];
-  const qué = sg > 0 ? 'Exportación neta' : 'Importación neta', deTot = sg > 0 ? 'de lo que sale' : 'de lo que llega';
-  if (v.resto) {
-    const fs = v.miembros.map((t) => ({ t, x: sg * t.net[i] })).filter((f) => f.x > 0).sort((p, q) => q.x - p.x);
-    const s = fs.reduce((p, f) => p + f.x, 0);
-    tip(`<b>Resto de ${esc(REGION_ES[v.reg] || REG_CORTO[v.reg])}</b> <span class="gris">· ${a}</span><br>
-      ${fs.length} territorio${fs.length === 1 ? '' : 's'} pequeño${fs.length === 1 ? '' : 's'} sumados: <span class="n">${cant(s)}</span> · ${pct(s / tot, 1)} ${deTot}<br>
-      ${fs.slice(0, 4).map((f) => `<span class="gris">${esc(nombreT(f.t.id))}</span> ${cant(f.x)}`).join('<br>')}`, evUlt);
-    return;
-  }
-  const t = v.miembros[0], x = sg * t.net[i];
-  let cuerpo;
-  if (D.r === 'irp') {
-    const c = D.irp.paises[t.id], k = a - D.a0;
-    cuerpo = `${IRP_FAM.map(([f, n]) => {
-      const xx = c?.[f]?.exportaciones?.[k], mm = c?.[f]?.importaciones?.[k];
-      return xx == null && mm == null ? '' : `<span class="gris">${n}:</span> ${cant((xx || 0) - (mm || 0))}`;
-    }).filter(Boolean).join(' · ')}<br>`;
-  } else cuerpo = `${lineaFlujo('Exportaciones', t.s.x, a)}<br>${lineaFlujo('Importaciones', t.s.m, a)}<br>`;
-  const aviso = !(x > 0) ? `<span class="gris">En ${a} no es ${sg > 0 ? 'exportador' : 'importador'} neto.</span><br>`
-    : t.una[i] ? `<span class="gris">La base solo trae una de las dos cifras: la vena lleva la bruta (a trazos).</span><br>` : '';
-  tip(`<b>${esc(nombreT(t.id))}</b> <span class="gris">· ${a} · ${esc(REGION_ES[v.reg] || REG_CORTO[v.reg])}</span><br>${cuerpo}
-    ${x > 0 ? `${qué}: <span class="n">${cant(x)}</span> · ${pct(x / tot, 1)} ${deTot}${t.est[i] ? ' <span class="gris">(estimada por la base)</span>' : ''}<br>` : ''}${aviso}
-    <span class="gris">Pulsa para abrir su ficha</span>`, evUlt);
-}
-
-// ───────── rótulos sobre la escena ─────────
-const rotEl = document.getElementById('rotulos');
-const estrecha = matchMedia('(max-width: 760px)');
-const ocupan = ['.lema', '.sublema', '.recurso', '#anio', '.cifras', '#rec-nota', '.hud-izq .sombra', '#lectura', '.hud-abajo'].map((s) => document.querySelector(s));
-venas.alCuadro(() => {
-  const D = E.D;
-  if (!D) return;
-  const i = anioActual() - D.a0;
-  const html = [], cajas = [];
-  const libre = (x, y, w, h) => {
-    for (const c of cajas) if (x < c.x + c.w && x + w > c.x && y < c.y + c.h && y + h > c.y) return false;
-    cajas.push({ x, y, w, h });
-    return true;
+function actividad(t) {
+  const {mina,produccion,irp} = E.D;
+  if (irp) return '';
+  const mostrar = (s,pid,titulo) => {
+    const v=valor(s,anio());
+    if(v==null) return `<p>${titulo} · sin cifra</p>`;
+    return `<p>${titulo} <b>${cant(v)}</b> ${esc(estadoDato(I.prod.get(pid),estado(s,anio())))} ${esc(aviso(s,anio()) || '')}</p>`;
   };
-  const W = rotEl.clientWidth, H = rotEl.clientHeight;
-  // lo que tapan los paneles no se rotula
-  const r0 = rotEl.getBoundingClientRect();
-  for (const el of ocupan) {
-    if (!el.offsetParent) continue;
-    const r = el.getBoundingClientRect();
-    if (r.width && r.height) cajas.push({ x: r.left - r0.left - 6, y: r.top - r0.top - 6, w: r.width + 12, h: r.height + 12 });
+  const texto = MINA.has(E.r) ? (mina ? mostrar(mina[t.id],MINA.get(E.r),'Extracción en mina · metal contenido') : '<p>La serie minera no se pudo cargar.</p>') : '';
+  const pr = I.prod.get(E.r).flujos.includes('produccion') ?
+    mostrar(produccion[t.id],E.r,MINA.has(E.r)?'Producción de refinado':'Producción en el territorio') : '';
+  return `<div class="actividad">${texto}${pr}${MINA.has(E.r)?'<p>La mina y la fundición pueden estar en países distintos.</p>':''}</div>`;
+}
+function mostrarSeleccion() {
+  const t = E.D.T.find(t => t.id === E.fijo);
+  $('#inspector').hidden = !t;
+  document.querySelectorAll('.lado button').forEach(b => b.setAttribute('aria-pressed',String(b.dataset.id === E.fijo)));
+  if (!t) return;
+  const x = t.net[actual()];
+  const signo = x>0?'Exportación neta':x<0?'Importación neta':Number.isFinite(x)?'Equilibrio':'Saldo desconocido';
+  const grupo = E.D.venas.some(v => v.resto && v.miembros.includes(t) && (v.lado==='raiz'?1:-1)*x>0);
+  $('#detalle').innerHTML = `<small>${esc(E.D.rec.t || E.D.rec.n)} · ${anio()}</small>
+    <h2>${esc(nombreT(t.id))}</h2><p>${terminos(t,'x')}</p><p>${terminos(t,'m')}</p>
+    <p>${signo} <b>${cant(Math.abs(x))}</b>${grupo?'Incluido en el resto de su región.':''}</p>
+    ${actividad(t)}
+    ${I.terr.has(t.id) ? `<a href="${paisURL(t.id)}">Ficha del país ↗</a>` : ''}
+    <a href="${serieURL(t.id)}">${E.r==='irp'?'Series por categoría':'Series'} ↗</a>
+    <a href="${fuente(t.id)}">Fuentes ↗</a>`;
+}
+function sobreVena(info, ev) {
+  if (!info || !E.D) { tip(null); E.sobre = null; if (E.D) resaltar(); return; }
+  if (info.tipo === 'tronco') {
+    E.sobre='__tronco';
+    tip(`<b>Mercado mundial · ${anio()}</b><br>Exportación bruta mundial · ${cant(valor(E.D.mundoX,anio()))}<br>Los saldos nacionales no identifican rutas bilaterales.`,ev);
+    return;
   }
-  // regiones, sobre el anillo del suelo
-  for (let s = 0; s < D.nSect; s++) {
-    const reg = s < 8 ? ORDEN_REG[s] : 'otras';
-    if (reg === 'otras' || !D.venas.some((v) => v.reg === reg)) continue;
-    const c = venas.centroSector(s, 7.4);
-    // solo la mitad del anillo que queda delante (la de detrás cae tras el tronco)
-    const cam = venas.camara.position;
-    if (Math.hypot(cam.x - c.x, cam.z - c.z) > Math.hypot(cam.x, cam.z)) continue;
-    const p = venas.aPantalla(c.x, 0.02, c.z);
-    if (!p.delante || p.x < 0 || p.x > W) continue;
-    const nom = REG_CORTO[reg];
-    const w = nom.length * 6.4 + 8;
-    if (!libre(p.x - w / 2, p.y - 8, w, 16)) continue;
-    html.push(`<div class="reg" style="left:${p.x.toFixed(0)}px;top:${p.y.toFixed(0)}px">${esc(nom)}</div>`);
+  const v=E.D.venas[info.i];
+  if (!v) return;
+  E.sobre=v.id;
+  const raiz=v.lado==='raiz', sg=raiz?1:-1, t=v.miembros[0];
+  const xs=v.miembros.filter(m=>sg*m.net[actual()]>0);
+  const x=d3.sum(xs,m=>sg*m.net[actual()]);
+  const titulo=v.resto?'Resto · '+(REGION_ES[v.reg] || REG_CORTO[v.reg]):nombreT(t.id);
+  tip(`<b>${esc(titulo)} · ${anio()}</b><br>${raiz?'Exportación':'Importación'} neta · ${cant(x)}
+    <br>${v.resto ? num(xs.length)+' territorios' : terminos(t,'x')+'<br>'+terminos(t,'m')}`,ev);
+}
+let venas;
+try {
+  if (document.createElement('canvas').getContext('webgl2')) {
+    venas = crearVenas($('#venas'), {tema:TEMA, alPasar:sobreVena, alPulsar(inf) {
+      if (!inf) return elegir(null);
+      if (inf.tipo === 'tronco') return $('#clave').showModal();
+      const v = E.D.venas[inf.i];
+      if (!v.resto) elegir(v.id === E.fijo ? null : v.id);
+      else {
+        const ids = v.miembros.filter(t => (v.lado==='raiz'?1:-1)*t.net[actual()]>0);
+        if (ids.length) elegir(d3.greatest(ids, t => Math.abs(t.net[actual()])).id);
+      }
+    }});
+    venas.controles.addEventListener('start',()=>{ giro(false); pausar(); });
+    venas.renderer.domElement.addEventListener('webglcontextlost',()=> fallo('Se ha interrumpido la vista 3D. La tabla y los saldos siguen disponibles.'));
+    venas.renderer.domElement.addEventListener('webglcontextrestored',()=> { $('#fallo').hidden=true; });
   }
-  // los mayores de cada lado, en la punta de su vena
-  const n = estrecha.matches ? 3 : 6;
-  for (const lado of ['raiz', 'rama']) {
-    const cand = D.venas.map((v, j) => ({ v, j, x: venas.valor(j) })).filter((c) => c.v.lado === lado && !c.v.resto && c.x > 0)
-      .sort((p, q) => q.x - p.x).slice(0, n);
-    for (const { v, j, x } of cand) {
-      const pt = venas.punta(j);
-      if (!pt) continue;
-      const p = venas.aPantalla(pt.x, pt.y, pt.z);
-      if (!p.delante) continue;
-      const nom = nombreT(v.id).replace(/\s*\(.*\)\s*$/, ''), val = cant(x);   // sin el paréntesis aclaratorio
-      const w = Math.max(nom.length * 7, val.length * 6.6) + 10, h = 30;
-      const y = lado === 'raiz' ? p.y + 8 : p.y - h - 8;
-      if (p.x - w / 2 < 4 || p.x + w / 2 > W - 4 || y < 60 || y + h > H - 4) continue;
-      if (!libre(p.x - w / 2, y, w, h)) continue;
-      html.push(`<div class="rot ${lado}" style="left:${p.x.toFixed(0)}px;top:${y.toFixed(0)}px">${esc(nom)}<small>${val}</small></div>`);
+} catch (e) { console.warn('Vista 3D no disponible.', e); }
+function fallo(msg) { $('#fallo').hidden = false; $('#fallo').textContent = msg; }
+if (!venas) {
+  fallo('Para ver la escultura hace falta WebGL 2. Puedes explorar los saldos con la línea temporal y la tabla.');
+  $('.herramientas').hidden = true;
+  $('.escala').hidden = true;
+}
+function giro(si) {
+  if (venas) venas.controles.autoRotate = si;
+  $('#girar').setAttribute('aria-pressed',String(si));
+}
+$('#girar').onclick = () => giro(!venas.controles.autoRotate);
+$('#mas').onclick = () => venas.mover(.84);
+$('#menos').onclick = () => venas.mover(1.19);
+$('#centrar').onclick = () => {giro(false);venas.centrar();elegir(null);};
+$('#venas').onkeydown = ev => {
+  const op = {ArrowUp:[1,0,-.12],ArrowDown:[1,0,.12],ArrowLeft:[1,-.22],ArrowRight:[1,.22],'+':[.84],'-':[1.19]}[ev.key];
+  if (op && venas) {ev.preventDefault();giro(false);venas.mover(...op);}
+};
+$('#inspector .cerrar').onclick=()=>elegir(null);
+document.addEventListener('keydown', ev=>{if(ev.key==='Escape' && E.fijo) elegir(null);});
+$('#ayuda').onclick=()=>{pausar();$('#clave').showModal();};
+$('#clave .cerrar').onclick=()=>$('#clave').close();
+$('#clave').onclick=e=>{if(e.target===$('#clave') && !e.target.matches(':hover')) e.target.close();};
+for(const b of document.querySelectorAll('[data-s]')) {
+  b.setAttribute('aria-pressed',String(b.dataset.s===ESTILO));
+  b.onclick=()=>{ponerParam('estilo',b.dataset.s);ponerParam('anio',anio());location.reload();};
+}
+function escala(tipo) {
+  E.escala=tipo;
+  venas?.escala(tipo);
+  for (const b of document.querySelectorAll('[data-e]')) b.setAttribute('aria-pressed',String(b.dataset.e===tipo));
+}
+for (const b of document.querySelectorAll('[data-e]')) b.onclick=()=>{
+  escala(b.dataset.e);ponerParam('escala',E.escala==='anual'?'anual':null);
+};
+
+// Rótulos con líneas guía ancladas a la geometría, sin confundir los tubos con sus fábricas.
+const rot = $('#rotulos');
+let anteriorRot = '';
+venas?.alCuadro(()=>{
+  if(!E.D) return;
+  const W=rot.clientWidth, H=rot.clientHeight, mini=W<500, i=actual();
+  const pCam = venas.camara.position;
+  const key=[W,H,E.r,i,enfoque(),...pCam.toArray().map(x=>x.toFixed(3))].join(':');
+  if(key===anteriorRot) return;
+  anteriorRot=key;
+  const tags = [], rects = [];
+  for(const l of ['rama','raiz']) {
+    const sg = l==='raiz'?1:-1;
+    const mayores=E.D.venas.map((v,j)=>({v,j,valor:sg*v.miembros[0].net[i]}))
+      .filter(c=>c.v.lado===l && !c.v.resto && c.valor>0)
+      .sort((a,b)=>Number(b.v.id===enfoque())-Number(a.v.id===enfoque()) || b.valor-a.valor);
+    const posiciones = mayores.slice(0,mini?2:3).filter(({v})=>!enfoque() || v.id===enfoque())
+      .map(m=>{
+        const pt=venas.punta(m.j);
+        return {...m,p:venas.aPantalla(pt.x,pt.y,pt.z)};
+      }).filter(({p})=>p.delante && p.x>=0 && p.x<=W && p.y>=0 && p.y<=H)
+      .sort((a,b)=>a.p.x-b.p.x);
+    for(const [k,{v,valor:x,p}] of posiciones.entries()) {
+      const nom=corto(v.id);
+      // Repartir los rótulos por abscisa evita que las líneas se crucen al cambiar la cámara.
+      const dir=posiciones.length===1 ? (p.x<W/2?-1:1) : k===0?-1:k===posiciones.length-1?1:(p.x<W/2?-1:1);
+      const w=Math.min(W*.39,Math.max(nom.length*(mini?5.8:6.8),52));
+      const dy=l==='raiz'?1:-1;
+      const left=dir<0 ? 6 : W-w-6;
+      const primero=rects.filter(c=>c.l===l && c.dir===dir).length===0;
+      const exterior=dy===1 ? H-30 : 35;
+      const y=primero?exterior:exterior-dy*45;
+      rects.push({l,dir});
+      const tx=dir<0?left:left+w, end=dir<0?left+w+5:left-5;
+      const bend=end-dir*Math.min(22,Math.abs(p.x-end)*.4);
+      const color=l==='raiz'?COLOR_RAIZ:COLOR_RAMA;
+      tags.push(`<g style="color:${color}"><path d="M${p.x},${p.y}L${bend},${y}H${end}"/><circle cx="${p.x}" cy="${p.y}" r="2.7"/>
+        <text x="${tx}" y="${y-2}" text-anchor="${dir<0?'start':'end'}">${esc(nom)}<tspan x="${tx}" dy="14" class="cantidad">${esc(cant(x))}</tspan></text></g>`);
     }
   }
-  rotEl.innerHTML = html.join('');
+  rot.innerHTML=tags.join('');
+});
+function lista(sg,arr) {
+  const i=actual(), total=sg>0?E.D.totR[i]:E.D.totM[i];
+  const k=sg>0?'sale':'llega';
+  $('#'+k+'-n').textContent=num(arr.length)+' '+(arr.length===1?'territorio':'territorios');
+  $('#'+k+'-v').textContent=arr.length?cant(total):'—';
+  const ol=$(sg>0?'#top-x':'#top-m');
+  ol.innerHTML=arr.slice(0,5).map((t,j)=>{
+    const x=sg*t.net[i];
+    return `<li><button data-id="${esc(t.id)}" aria-pressed="${t.id===E.fijo}" title="${esc(nombreT(t.id))} · ${cant(x)}${t.est[i]?' · incluye estimación':''}">
+      <span class="ordinal">0${j+1}</span><span class="nom">${esc(corto(t.id))}${t.est[i]?'<sup>e</sup>':''}</span>
+      <span class="v">${cant(x)}</span><span class="c">${cuota(x,total,arr.length)}</span>
+      ${arr.length>=3?`<span class="b" style="width:${100*x/total}%"></span>`:''}</button></li>`;
+  }).join('') || '<li class="vacia">Sin saldos de este signo</li>';
+}
+$('#lectura').addEventListener('pointerover', e=>{
+  const b=e.target.closest('button[data-id]'); if(b && E.D){E.sobre=b.dataset.id;resaltar();}
+});
+$('#lectura').addEventListener('pointerout',e=>{if(E.sobre && !e.relatedTarget?.closest?.('button[data-id]')){E.sobre=null;resaltar();}});
+$('#lectura').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-id]'); if(b)elegir(b.dataset.id===E.fijo?null:b.dataset.id);
 });
 
-// ───────── línea de tiempo: lo que sale cada año ─────────
-const svg = d3.select('#linea');
-let x;
-function pintarLinea() {
-  const D = E.D;
-  const W = svg.node().clientWidth || 600, Hh = 56;
-  svg.attr('viewBox', `0 0 ${W} ${Hh}`).selectAll('*').remove();
-  x = d3.scaleLinear([D.a0, D.a1 + 1], [0, W]);
-  const y = d3.scaleLinear([0, d3.max([...D.totR, ...D.totM]) || 1], [40, 3]);
-  const anios = d3.range(D.nA);
-  svg.append('path').attr('d', d3.area().x((i) => x(D.a0 + i + 0.5)).y0(40).y1((i) => y(D.totR[i]))(anios))
-    .attr('fill', COLOR_RAIZ).attr('opacity', 0.55);
-  svg.append('path').attr('d', d3.line().x((i) => x(D.a0 + i + 0.5)).y((i) => y(D.totR[i]))(anios))
-    .attr('fill', 'none').attr('stroke', TEMA.raizT).attr('stroke-width', 0.8);
-  svg.append('path').attr('d', d3.line().x((i) => x(D.a0 + i + 0.5)).y((i) => y(D.totM[i]))(anios))
-    .attr('fill', 'none').attr('stroke', TEMA.rama).attr('stroke-width', 1.6);
-  svg.append('line').attr('x1', 0).attr('x2', W).attr('y1', 40.5).attr('y2', 40.5).attr('class', 'eje-l');
-  // el primer y el último año, siempre; en medio, los redondos que no choquen con ellos
-  const pxAnio = W / (D.nA + 1);
-  const paso = [5, 10, 25, 50].find((p) => p * pxAnio >= 80) || 50;
-  const marcas = [D.a0];
-  for (let d = Math.ceil((D.a0 + 1) / paso) * paso; d < D.a1; d += paso) {
-    if (x(d) - x(D.a0) > 58 && x(D.a1 + 1) - x(d) > 58) marcas.push(d);
+// El eje usa una sola escala para los dos lados. Un hueco de cobertura interrumpe el trazo.
+const barra = $('#barra');
+let xTiempo, cursor;
+function linea() {
+  if (!E.D) return;
+  const {a0,a1,totR,totM,nR,nM} = E.D;
+  const w = Math.max(100, $('#linea').clientWidth), alto = $('#linea').clientHeight;
+  const svg = d3.select('#linea').attr('viewBox', [0,0,w,alto].join(' '));
+  svg.selectAll('*').remove();
+  const x = xTiempo = d3.scaleLinear().domain([a0,a1]).range([1,w-1]);
+  const y = d3.scaleLinear().domain([0,Math.max(...totR,...totM)||1]).range([alto-22,5]);
+  const ticks = x.ticks(Math.max(2,Math.floor(w/86))).filter(a => x(a)>46 && x(a)<w-46 && Number.isInteger(a));
+  for (const a of new Set([a0,...ticks,a1])) {
+    svg.append('line').attr('x1',x(a)).attr('x2',x(a)).attr('y1',4).attr('y2',alto-18).attr('stroke','var(--line)');
+    svg.append('text').attr('x',x(a)).attr('y',alto-3).attr('text-anchor',a===a0?'start':a===a1?'end':'middle')
+      .attr('class',a===a0||a===a1?'extremo':null).text(a);
   }
-  marcas.push(D.a1);
-  for (const d of marcas) {
-    const ext = d === D.a0 || d === D.a1, xx = d === D.a1 ? x(d + 1) : x(d);
-    svg.append('line').attr('x1', xx).attr('x2', xx).attr('y1', 40).attr('y2', ext ? 46 : 44).attr('class', 'eje-l');
-    svg.append('text').attr('x', xx).attr('y', 56).attr('class', ext ? 'extremo' : null)
-      .attr('text-anchor', d === D.a0 ? 'start' : d === D.a1 ? 'end' : 'middle').text(d);
+  for(const [vs,ns,color] of [[totR,nR,COLOR_RAIZ],[totM,nM,COLOR_RAMA]]){
+    const trazo = g => g.defined((_,i)=>ns[i]>0).x((_,i)=>x(i+a0));
+    svg.append('path').attr('d',trazo(d3.area()).y0(y(0)).y1(y)(vs)).attr('fill',color).attr('opacity',.12);
+    svg.append('path').attr('d',trazo(d3.line()).y(y)(vs)).attr('stroke',color).attr('stroke-width',1.65).attr('fill','none');
   }
-  svg.append('line').attr('id', 'cursor').attr('y1', 0).attr('y2', 44).attr('stroke-width', 1.5);
+  cursor=svg.append('g');
+  cursor.append('line').attr('y1',0).attr('y2',alto-19).attr('stroke','var(--fg)').attr('stroke-width',1.5);
+  cursor.append('circle').attr('cy',alto-22).attr('r',4.7).attr('fill','var(--fg)');
   moverCursor();
 }
-function moverCursor() { if (x) svg.select('#cursor').attr('x1', x(E.t + 0.5)).attr('x2', x(E.t + 0.5)); }
-let arrastre = false;
-const anioEn = (ev) => {
-  const r = svg.node().getBoundingClientRect();
-  return Math.min(E.D.a1, Math.max(E.D.a0, Math.round(x.invert(((ev.clientX - r.left) / r.width) * x.range()[1]) - 0.5)));
+function moverCursor(){cursor?.attr('transform',`translate(${xTiempo(E.t)},0)`);}
+new ResizeObserver(linea).observe($('#linea'));
+function fuente(id='') {
+  if(E.r==='irp')return 'metodo.html#comparar-irp';
+  const fam=I.prod.get(E.r).base;
+  return id && I.terr.has(id)?metodoURL(id):'metodo.html?familia='+(fam==='agricultura'?'biomasa':fam);
+}
+function balance() {
+  const {D,r}=E, i=actual(), a=anio();
+  $('#titulo-balance').textContent=(D.rec.t || D.rec.n)+' · '+a;
+  $('#ver-series').href=serieURL();
+  $('#ver-series').textContent=r==='irp'?'Series de las cuatro categorías ↗':'Ver en Series ↗';
+  const origen=origenDato(I,r==='irp'?'irp:total':r,'saldo');
+  const cuenta=sg=>{
+    const ts=top(sg), total=sg>0?D.totR[i]:D.totM[i];
+    if(ts.length<4) return '—';
+    return cuota(d3.sum(ts.slice(0,3),t=>sg*t.net[i]),total,ts.length);
+  };
+  $('#concentracion').innerHTML = D.nR[i]>3 && D.nM[i]>3 ?
+    `Los tres mayores exportadores concentran el <b>${cuenta(1)}</b> de las salidas netas registradas. Del otro lado, tres importadores reúnen el <b>${cuenta(-1)}</b> de las entradas netas.`
+    : 'La cobertura es demasiado reducida para comparar los tres primeros territorios de cada lado.';
+  const ambos = D.T.filter(t=>Number.isFinite(t.net[i])).length;
+  const uno = d3.sum(D.T,t=>t.una[i]);
+  $('#cobertura').innerHTML = `Se conocen ambos flujos para <b>${num(ambos)}</b> territorios. Con un solo flujo hay <b>${num(uno)}</b>. Las diferencias de registro y cobertura impiden interpretar el desfase como una pérdida física.`;
+  $('#version').innerHTML = `<a href="${fuente()}">${esc(origen.proyecto)} ↗</a> · ${esc(origen.entrada)} · ${esc(origen.version)} · ${esc(D.unidad)} <details><summary>Identificación del dato</summary>Recurso ${esc(r)} · Año ${a} · Exportaciones e importaciones por código de territorio. Huella SHA-256 de la entrada <code>${esc(origen.sha256)}</code></details>`;
+  tabla();
+}
+function tabla() {
+  if(!E.D) return;
+  const term=normal($('#buscar').value), tipo=$('#lado').value, i=actual(), a=anio();
+  const filas=E.D.T.filter(t=>{
+    const x=t.net[i];
+    if (!Number.isFinite(x) && !t.una[i]) return false;
+    return normal(nombreT(t.id)+' '+t.id).includes(term) &&
+      (tipo==='todos' || (tipo==='sin' && !Number.isFinite(x)) || (tipo==='sale' && x>0) || (tipo==='entra' && x<0));
+  }).sort((a,b)=>(Math.abs(b.net[i])||0)-(Math.abs(a.net[i])||0) || nombreT(a.id).localeCompare(nombreT(b.id),'es'));
+  $('#conteo').textContent=num(filas.length)+(filas.length===1?' territorio':' territorios');
+  const celda=s=>{
+    const v=valor(s,a), av=aviso(s,a);
+    const e=estado(s,a);
+    const info = E.r==='irp'?(a===2019?'Proyección IRP':'IRP'):estadoDato(I.prod.get(E.r),e);
+    return v==null ? '<td>—</td>' : `<td title="${esc([v,E.D.unidad,info,av].filter(x=>x!=null).join(' '))}">${cant(v)}${e==='e'?'<sup>e</sup>':''}${av?' ⚠':''}</td>`;
+  };
+  $('#filas').innerHTML=filas.map(t=>{
+    const id=t.id, x=t.net[i], pais=esc(nombreT(id));
+    return `<tr data-id="${esc(id)}"><td><button type="button" class="enfocar" title="Ver en la escena">${pais}</button> <small>${esc(id)}</small></td>
+      ${celda(t.s.x)}${celda(t.s.m)}<td class="${x>0?'positivo':x<0?'negativo':''}">${neto(x)}</td>
+      <td><a href="${fuente(id)}">${E.r==='irp'?'IRP':'Metodología'} ↗</a> · <a href="${serieURL(id)}">${E.r==='irp'?'Categorías':'Serie'} ↗</a></td></tr>`;
+  }).join('') || '<tr><td colspan="5">Sin coincidencias para este año y filtro.</td></tr>';
+}
+$('#filas').onclick=e=>{
+  const b=e.target.closest('.enfocar');
+  if(!b)return;
+  elegir(b.closest('tr').dataset.id);
+  $('#hero').scrollIntoView({block:'start'});
+  $('#inspector .cerrar').focus({preventScroll:true});
 };
-svg.on('pointerdown', (ev) => { arrastre = true; pausar(true); E.t = anioEn(ev); svg.node().setPointerCapture(ev.pointerId); venas.tiempo(E.t); pintarAnio(); })
-  .on('pointermove', (ev) => { if (arrastre) { E.t = anioEn(ev); venas.tiempo(E.t); pintarAnio(); moverCursor(); } })
-  .on('pointerup', () => { arrastre = false; });
+$('#buscar').oninput=tabla;
+$('#lado').onchange=tabla;
+new IntersectionObserver(([entry])=>{
+  E.enTabla=entry.isIntersecting;
+  if (E.D && E.enTabla) { pausar(); balance(); }
+}).observe($('#balance'));
 
-// ───────── recursos, escala y reproducción ─────────
-$('#recursos').innerHTML = RECURSOS.map((g) => `<div class="grupo"><span class="g">${esc(g.g)}</span>${g.items.map((it) =>
-  `<button class="btn" data-r="${esc(it.r)}" title="${esc(it.d)}">${esc(it.n)}</button>`).join('')}</div>`).join('');
-$('#recursos').addEventListener('click', async (ev) => {
-  const b = ev.target.closest('button[data-r]');
-  if (!b || b.dataset.r === E.r) return;
-  ponerParam('r', b.dataset.r === DEF ? null : b.dataset.r);
-  ponerParam('anio', null);
-  await cargar(b.dataset.r);
-  pausar(false);
-});
-document.querySelectorAll('#escala button').forEach((b) => b.classList.toggle('activo', b.dataset.e === E.escala));
-// selector de estética (para elegir entre las tres; recarga la página con ?estilo=)
-document.querySelectorAll('#estilo button').forEach((b) => b.classList.toggle('activo', b.dataset.s === ESTILO));
-$('#estilo').addEventListener('click', (ev) => {
-  const b = ev.target.closest('button[data-s]');
-  if (!b || b.dataset.s === ESTILO) return;
-  ponerParam('estilo', b.dataset.s);
-  location.reload();
-});
-$('#escala').addEventListener('click', (ev) => {
-  const b = ev.target.closest('button[data-e]');
-  if (!b) return;
-  E.escala = b.dataset.e;
-  ponerParam('escala', E.escala === 'anual' ? 'anual' : null);
-  document.querySelectorAll('#escala button').forEach((q) => q.classList.toggle('activo', q === b));
-  venas.escala(E.escala);
-});
-function pausar(si) {
-  E.jugando = !si;
-  const fin = E.D && E.t >= E.D.a1;
-  $('#play').textContent = E.jugando ? '❚❚' : fin ? '↺' : '▶';
-  $('#play').setAttribute('aria-label', E.jugando ? 'Pausa' : fin ? 'Volver a empezar' : 'Reproducir');
-}
-$('#play').addEventListener('click', () => {
-  if (!E.jugando && E.t >= E.D.a1) E.t = E.D.a0;
-  pausar(E.jugando);
-});
-async function cargar(r) {
-  E.r = r;
-  document.body.classList.add('cargando');
-  const D = await preparar(r);
-  if (E.r !== r) return;
-  E.D = D; E.t = D.a0; E.anioPint = null;
-  venas.montar({ venas: D.venas, sectores: D.nSect, a0: D.a0, nA: D.nA, val: D.val, est: D.est, una: D.una });
-  venas.escala(E.escala);
-  venas.tiempo(E.t);
-  pintarRecurso(); pintarAnio();
-  document.body.classList.remove('cargando');
-}
-let ult = performance.now();
-function bucle(ahora) {
-  const dt = Math.min(0.1, (ahora - ult) / 1000); ult = ahora;
-  const D = E.D;
-  if (D && E.jugando && !arrastre) {
-    const vel = Math.max(4, Math.min(8.5, D.nA / 19));   // años por segundo
-    E.t = Math.min(D.a1, E.t + dt * vel);
-    venas.tiempo(E.t);
-    moverCursor();
-    if (Math.floor(E.t) !== E.anioPint) pintarAnio();
-    if (E.t >= D.a1) pausar(true);   // se para en el último año con cobertura suficiente
+function pintar() {
+  const a=anio();
+  venas?.tiempo(E.t);
+  moverCursor();
+  if (E.anioPint===a)return;
+  E.anioPint=a;
+  barra.value=a;
+  $('#anio').value=a;
+  const enlace=$('#ir-focos');
+  if(enlace) {
+    const consumo=I.prod.get(E.r)?.a1_bueno?.consumo;
+    const comparar=consumo && a>consumo?consumo:a;
+    enlace.href=E.r==='agr:162'?'focos.html':'focos.html?r='+url(E.r)+'&anio='+comparar;
+    enlace.textContent=E.r==='agr:162'?'Ver otros recursos en Focos ↗':
+      'Extracción y consumo'+(comparar!==a?' · '+comparar:'')+' ↗';
   }
-  requestAnimationFrame(bucle);
+  $('#anterior').disabled=a<=E.D.a0;
+  $('#siguiente').disabled=a>=E.D.a1;
+  lista(1,top(1)); lista(-1,top(-1));
+  mostrarSeleccion(); resaltar();
+  if (E.enTabla || !E.jugando) balance();
+  if (E.jugando) tip(null);
+  const notas=[E.D.rec.nota];
+  if (!E.D.nR[actual()] && !E.D.nM[actual()]) notas.push('Sin saldos distintos de cero para este año.');
+  if(E.r==='irp' && a===2019) notas.push('2019 es una proyección del IRP.');
+  if(E.r.startsWith('fam:')) notas.push('Suma de partidas disponibles. La cobertura puede variar entre flujos.');
+  if((E.r.startsWith('fos:')||E.r==='fam:fosiles')&&a>=2023)notas.push('Cifras provisionales.');
+  $('#rec-nota').textContent=notas.filter(Boolean).join(' ');
 }
-
-const rIni = param('r');
-await cargar(REC.has(rIni) ? rIni : DEF);
-if (param('anio')) { E.t = Math.min(E.D.a1, Math.max(E.D.a0, +param('anio'))); venas.tiempo(E.t); pausar(true); pintarAnio(); }
-requestAnimationFrame(bucle);
-window.addEventListener('resize', () => pintarLinea());
-// en escritorio el centro de la escena queda entre los dos paneles y por encima de la barra de abajo
-const ajustar = () => venas.desplazar(0, estrecha.matches ? -0.07 : -0.035);
-estrecha.addEventListener('change', ajustar);
-ajustar();
-
-const nHist = I.territorios.filter((t) => t.tipo !== 'pais').length;
-$('#cifras-dentro').textContent = `${num(I.productos.length)} series (productos, grupos y categorías) de tres bases históricas,
-  ${num(I.territorios.length - nHist)} países y ${num(nHist)} entidades históricas, de 1850 a hoy, con la procedencia de cada cifra.`;
-window.__veta.portada = { venas, E };   // para las pruebas
-window.__veta.listo = true;
+function boton() {
+  $('#play').setAttribute('aria-pressed',String(E.jugando));
+  $('#play').title=E.jugando?'Pausar':'Reproducir la historia';
+  $('#play').setAttribute('aria-label', $('#play').title);
+  $('#play path').setAttribute('d',E.jugando?'M4 3h5v16H4zm9 0h5v16h-5z':'M5 2l14 9-14 9Z');
+}
+let frame, ultimo;
+function pausar() {
+  if (!E.D || !E.jugando) return;
+  E.jugando=false;
+  cancelAnimationFrame(frame);
+  E.t=anio();
+  boton(); pintar(); balance(); ponerParam('anio',anio());
+}
+function avanzar(t) {
+  if (!E.jugando) return;
+  E.t=Math.min(E.D.a1,E.t+Math.min(250,t-ultimo)*.004);
+  ultimo=t;
+  pintar();
+  if(E.t===E.D.a1) pausar();
+  else frame=requestAnimationFrame(avanzar);
+}
+function ir(a) {
+  if(!E.D)return;
+  pausar();tip(null);
+  E.t=Math.max(E.D.a0,Math.min(E.D.a1,a));
+  pintar();ponerParam('anio',anio());
+}
+barra.oninput=()=>ir(+barra.value);
+$('#anterior').onclick=()=>ir(anio()-1);
+$('#siguiente').onclick=()=>ir(anio()+1);
+$('#play').onclick=()=>{
+  if (!E.D)return;
+  if(E.jugando)return pausar();
+  if(E.t>=E.D.a1) ir(E.D.a0);
+  E.jugando=true; boton();ultimo=performance.now();frame=requestAnimationFrame(avanzar);
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pausar();});
+const selector=$('#recurso');
+selector.innerHTML=RECURSOS.map(g=>`<optgroup label="${esc(g.g)}">${g.items.map(it=>`<option value="${it.r}">${esc(it.t||it.n)}</option>`).join('')}</optgroup>`).join('');
+let peticion=0;
+async function cargar(r,a) {
+  const n=++peticion;
+  pausar();tip(null);
+  selector.value=r;
+  window.__veta.listo=false;
+  $('#tiempo').inert=true;
+  let D;
+  try { D=await preparar(r); }
+  catch(e) {
+    if(n===peticion) {
+      selector.value=E.r||'';
+      fallo('Error al cargar este recurso. Prueba otra vez o elige otro recurso.');
+      $('#tiempo').inert=!E.D;
+      window.__veta.listo=!!E.D;
+      console.error(e);
+    }
+    return;
+  }
+  if(n!==peticion)return;
+  if(venas)$('#fallo').hidden=true;
+  E.D=D;E.r=r;E.sobre=null;E.anioPint=null;
+  E.t=Number.isInteger(a) && a>0?Math.max(D.a0,Math.min(D.a1,a)):D.a1;
+  barra.min=D.a0;barra.max=D.a1;
+  $('#icono').innerHTML=iconoSVG(I.prod.get(r)||'biomasa',{px:23,color:'var(--light)'});
+  $('.lede').textContent=LECTURAS[r]||LECTURAS[D.rec.grupo]||LECTURAS.Minerales;
+  $('#rec-detalle').textContent=D.rec.d+' · '+D.a0+'–'+D.a1;
+  $('#fuentes').href=fuente();
+  if (n===1) E.fijo=param('pais');
+  if(!D.T.some(t=>t.id===E.fijo)) {E.fijo=null;ponerParam('pais',null);}
+  venas?.montar({venas:D.venas,sectores:D.nSect,a0:D.a0,nA:D.nA,val:D.val,est:D.est,una:D.una});
+  escala(E.escala);
+  anteriorRot='';
+  linea(); pintar(); boton();
+  ponerParam('r',r===DEF?null:r);
+  ponerParam('anio',anio()===D.a1?null:anio());
+  $('#tiempo').inert=false;
+  window.__veta.listo=true;
+}
+selector.onchange=()=>cargar(selector.value,E.D?anio():null);
+function movimiento(){venas?.animar(!reducido.matches);}
+movimiento();
+reducido.addEventListener('change',movimiento);
+const contar=tipo=>num(I.territorios.filter(t=>t.tipo===tipo).length);
+$('#cifras-dentro').textContent=`${num(I.productos.length)} productos y agrupaciones. ${contar('pais')} territorios actuales, ${contar('historica')} históricos y ${contar('agregado')} agregados.`;
+window.__veta.portada={venas,E};
+await cargar(REC.has(param('r'))?param('r'):DEF, Number(param('anio')));

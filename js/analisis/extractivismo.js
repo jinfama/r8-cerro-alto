@@ -18,6 +18,19 @@ import {
 } from '../comun.js';
 import { claveIcono, fichaSVG, pintarFicha, esMetal } from '../iconos.js';
 
+// Se aplica al numerador que realmente interviene en ese indicador.
+// El código 2 corresponde al cero por regla, como en la vista de Series.
+export function usaEstimacion(par, k, balance, neto) {
+  const estimado = e => e === 1 || e === 2;
+  return estimado(par.eP[k]) || (balance ? estimado(par.eC?.[k]) :
+    estimado(par.eX?.[k]) || (neto && estimado(par.eM?.[k])));
+}
+export function denominador(mundo, anio, suma, n) {
+  if (n < 3) return 0;
+  const solape = mundo?.solape?.[anio - mundo.a0] || 0;
+  return Math.max(valor(mundo, anio) || 0, suma - solape);
+}
+
 export const meta = {
   id: 'extractivismo', titulo: 'Focos y países extractivistas',
   resumen: 'criterios de Gudynas y otros: volumen, destino exportador y procesado', grupo: 'Extractivismo',
@@ -202,21 +215,21 @@ export async function montar(ctx) {
     // total mundial: el de la base (o la suma de países que hace el visor en agricultura); si la suma de territorios lo
     // supera (total parcial, fronteras que se solapan), la suma; solo con tres o más territorios con cifra
     const den = new Float64Array(NA);
-    for (let k = 0; k < NA; k++) den[k] = N[k] >= 3 ? Math.max(valor(Wm, A0 + k) || 0, S[k]) : 0;
+    for (let k = 0; k < NA; k++) den[k] = denominador(Wm, A0 + k, S[k], N[k]);
     const pares = [];
     for (const [t, sp] of Object.entries(prod)) {
       if (AGREG.has(t) || !I.terr.has(t)) continue;
       const sx = ex[t], sc = ca?.[t];
       if (!sx && !sc) continue;
       const Ps = serie(sp), Xs = sx ? serie(sx) : null, Ms = im[t] ? serie(im[t]) : null;
-      let XB = null;
+      let XB = null, eC = null;
       if (sc) {
-        const C = serie(sc); XB = new Float32Array(NA).fill(NaN);
+        const C = serie(sc); eC = C.e; XB = new Float32Array(NA).fill(NaN);
         for (let k = 0; k < NA; k++) if (Ps.v[k] > 0 && fin(C.v[k])) XB[k] = Ps.v[k] - C.v[k];
       }
       let alguno = false;
       for (let k = 0; k < NA && !alguno; k++) if (Ps.v[k] > 0 && den[k] > 0 && ((Xs && fin(Xs.v[k])) || (XB && fin(XB[k])))) alguno = true;
-      if (alguno) pares.push({ t, P: Ps.v, eP: Ps.e, X: Xs?.v || null, eX: Xs?.e || null, M: Ms?.v || null, XB });
+      if (alguno) pares.push({ t, P: Ps.v, eP: Ps.e, X: Xs?.v || null, eX: Xs?.e || null, M: Ms?.v || null, eM: Ms?.e || null, eC, XB });
     }
     return { p, fam: p.familia, den, pares, unidad: p.unidad };
   }
@@ -246,14 +259,15 @@ export async function montar(ctx) {
     for (let k = Math.max(0, a - A0); k <= Math.min(NA - 1, b - A0); k++) {
       const p = par.P[k];
       if (!(p > 0)) continue;
-      if (O.obs && (par.eP[k] === 1 || par.eX?.[k] === 1)) continue;   // solo años sin cifra estimada por la base
+      const estimado = usaEstimacion(par, k, usaB, O.neto || d.fam === 'fosiles');
+      if (O.obs && estimado) continue;
       if (d.den[k] > 0) { sP += p; sW += d.den[k]; nP++; }
       let x = NaN;
       if (usaB) x = par.XB[k];
       // En fósiles, siempre neta: la exportación de la base lleva derivados y la reexportación de los centros de refino y
       // de puerto (nota de la base de fósiles); en bruto, Países Bajos o Singapur saldrían como extractivistas.
       else if (par.X) { x = par.X[k]; if (O.neto || d.fam === 'fosiles') x = par.M ? x - par.M[k] : NaN; }
-      if (fin(x)) { sx += x; sp += p; nS++; if (par.eP[k] === 1 || par.eX?.[k] === 1) est++; }
+      if (fin(x)) { sx += x; sp += p; nS++; if (estimado) est++; }
       if (par.X && fin(par.X[k])) { sX += par.X[k]; nX++; }
     }
     if (nS < minN || !nP) return null;
@@ -405,7 +419,7 @@ export async function montar(ctx) {
   function tipUnidad(u, cab) {
     const p = u.d.p, un = u.d.unidad, O = opc();
     const per = u.a === u.b ? `${u.a}` : `${u.a}-${u.b}`;
-    const cociente = u.bal ? 'sale del país (balance de masas)' : E.neto ? 'exportación neta ÷ extracción' : 'exportado ÷ extraído';
+    const cociente = u.bal ? 'sale del país (balance de masas)' : (E.neto || u.d.fam === 'fosiles') ? 'exportación neta ÷ extracción' : 'exportado ÷ extraído';
     const granel = u.d.fam === 'biomasa' && O.granel
       ? `<br>exporta ${u.xm != null ? cantidad(u.xm, un) : '—'} al año (≥ ${num(O.granel, 1)} Mt): ${si(u.volG)}` : '';
     const grado = E.modo === 'grados' ? `<br><span class="n">grado ${u.g}</span> de 6 <span class="gris">(puntuación ${num(u.sc, 2)}: volumen ${num(u.v, 2)} · destino ${num(u.e, 2)})</span>` : '';
@@ -413,7 +427,7 @@ export async function montar(ctx) {
       <br>cuota mundial <span class="n">${pc(u.w)}</span> (≥ ${num(E.w, 1)} %): ${si(u.volW)}${granel}
       <br>${cociente} <span class="n">${u.s > 1.5 ? 'más del 150 %' : pc(u.s)}</span> (≥ ${E.s} %): ${si(u.exp)}
       <br>en bruto o casi: ${si(true)}${grado}
-      <br><span class="gris">extracción media ${cantidad(u.pm, un)} al año · ${u.nS} año${u.nS === 1 ? '' : 's'} con las dos cifras${u.fe > 0 ? ` · ${pc(u.fe)} con cifra estimada por la base` : ''}</span>`;
+      <br><span class="gris">extracción media ${cantidad(u.pm, un)} al año · ${u.nS} año${u.nS === 1 ? '' : 's'} con las dos cifras${u.fe > 0 ? ` · ${pc(u.fe)} con estimación o cero por regla` : ''}</span>`;
   }
 
   // ═════════════════════ geometría (mapa de focos y mapa pequeño de países) ═════════════════════
@@ -762,7 +776,7 @@ export async function montar(ctx) {
       for (let k = Math.max(0, u.a - A0); k <= Math.min(NA - 1, u.b - A0); k++) {
         const pv = par.P[k], x = par.X[k], m = par.M[k];
         if (!(pv > 0) || !fin(x) || !fin(m)) continue;
-        if (E.obs && (par.eP[k] === 1 || par.eX?.[k] === 1)) continue;
+        if (E.obs && usaEstimacion(par,k,false,true)) continue;
         sP += pv; sX += x; sM += m; n++;
       }
       if (n >= Math.min(3, u.b - u.a + 1)) {
@@ -855,7 +869,7 @@ export async function montar(ctx) {
       for (let k = Math.max(0, u.a - A0); k <= Math.min(NA - 1, u.b - A0); k++) {
         const p = u.par.P[k];
         if (!(p > 0) || !(u.d.den[k] > 0) || !(pop[k] > 0) || !(POBW[k] > 0)) continue;
-        if (E.obs && (u.par.eP[k] === 1 || u.par.eX?.[k] === 1)) continue;
+        if (E.obs && usaEstimacion(u.par,k,u.bal,E.neto || u.d.fam === 'fosiles')) continue;
         sp += p; sq += pop[k]; sw += u.d.den[k]; sQ += POBW[k];
       }
       if (sq > 0 && sw > 0) { u._pha = sp / sq; u._phw = sw / sQ; r = u._pha / u._phw; }
@@ -1691,7 +1705,7 @@ export async function montar(ctx) {
           <br>cuota mundial media <span class="n">${pc(e.w)}</span> · ${E.neto ? 'exportación neta' : 'exportado'} medio <span class="n">${pc(d3.mean(e.us, (u) => Math.min(u.s, 1.5)))}</span>
           ${e.censura ? '<br><span class="gris">no se ve el comienzo: la década anterior no tiene las dos cifras</span>' : ''}
           ${e.abierto ? '<br><span class="gris">sigue en la última década medida</span>' : ''}
-          ${e.fe > 0.5 ? '<br><span class="gris">más de la mitad de los años con cifra estimada por la base</span>' : ''}<br><span class="gris">pulsa para ver el país</span>`, ev);
+          ${e.fe > 0.5 ? '<br><span class="gris">más de la mitad de los años con estimación o cero por regla</span>' : ''}<br><span class="gris">pulsa para ver el país</span>`, ev);
       })
       .on('pointerleave', () => { tip(null); hl.style('display', 'none'); })
       .on('click', (ev) => {
@@ -2219,8 +2233,8 @@ export async function montar(ctx) {
         <datalist id="xv-lista">${TERR_CON().map((t) => `<option value="${esc(nomT(t))}"></option>`).join('')}</datalist>
         <div class="xv-chips">${SUGERIDOS.filter((t) => I.terr.has(t)).map((t) => `<button type="button" class="btn" data-k="pais" data-v="${t}" aria-pressed="${t === E.pais}">${esc(etqT(t))}</button>`).join('')}</div>`;
     }
-    h += paso('Procedencia') + casilla('est', E.est, 'señalar lo estimado por la base (rayado)')
-      + casilla('obs', E.obs, 'contar solo los años sin cifras estimadas por la base');
+    h += paso('Procedencia') + casilla('est', E.est, 'señalar estimaciones y ceros por regla (rayado)')
+      + casilla('obs', E.obs, 'excluir años con estimaciones o ceros por regla en los componentes territoriales utilizados');
     h += `<div class="xv-falta"><b>Lo que estos datos no miden</b>La materia removida, la intensidad, la renta, los impactos y los conflictos, el lugar exacto, el destino y los dueños.
       <button type="button" class="btn xv-critbtn2" data-crit="1">Criterios y límites</button></div>`;
     ctx.opciones.innerHTML = `<div class="xv-op">${h}</div>`;
