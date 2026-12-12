@@ -54,20 +54,6 @@ const RECURSOS = [
 const REC = new Map(RECURSOS.flatMap((g) => g.items.map((it) => [it.r, { ...it, grupo: g.g }])));
 const DEF = 'min:copper__refined';
 const MINA = new Map([['min:copper__refined','min:copper__mine_content'],['min:tin__refined','min:tin__mine_content'],['min:gold__metal','min:gold__mine_content']]);
-const LECTURAS = {
-  'min:copper__refined':'El cobre sale. Las escombreras se quedan. ¿Quién asume los costes que la balanza comercial deja fuera?',
-  'min:gold__metal':'¿Cuánta roca se mueve para que viaje un kilo de oro? El peso del metal que cruza la frontera oculta el de los residuos.',
-  'min:tin__refined':'Las fundiciones pueden importar la mena. ¿Dónde se acumula el valor y dónde quedan los residuos de la mina?',
-  'agr:656':'El café recorre miles de kilómetros. ¿Qué parte del precio de una taza vuelve a quienes cultivaron el grano?',
-  'agr:661':'¿Dónde se cultiva el cacao y dónde se vende el chocolate? ¿Quién fija el precio que recibe el productor?',
-  'agr:836':'Las fábricas demandaban caucho. ¿Qué formas de trabajo impusieron las empresas que controlaban la cosecha?',
-  'agr:162':'El azúcar viajaba en barcos. ¿Cómo cambiaron las plantaciones la propiedad de la tierra y las condiciones de trabajo?',
-  'fos:oil':'Los puertos y las refinerías también exportan petróleo. ¿Quién decide abrir un pozo y quién convive con sus vertidos?',
-  irp:'¿Qué economías dependen del suelo y del subsuelo de otros territorios? El peso de los materiales deja fuera el coste de extraerlos.',
-  Fósiles:'La energía alimenta industrias lejos del yacimiento. ¿Qué queda en las regiones de extracción cuando el combustible se agota?',
-  Biomasa:'La cosecha cruza la frontera. ¿Quién pierde acceso a la tierra y al agua cuando el campo se especializa en exportar?',
-  Minerales:'¿Quién se beneficia de la extracción? El peso que cruza la frontera deja fuera la roca descartada y el agua consumida.'
-};
 // sectores del círculo: una región del Banco Mundial cada uno (la base de población, como en CHE)
 const ORDEN_REG = ['Latin America & Caribbean', 'North America', 'Western Europe', 'Europe & Central Asia',
   'Middle East & North Africa', 'Sub-Saharan Africa', 'South Asia', 'East Asia & Pacific'];
@@ -239,6 +225,7 @@ function elegir(id) {
   E.sobre = null;
   E.fijo = id;
   ponerParam('pais',id);
+  if(E.D)enlaceIntercambios(anio());
   tip(null);
   if (id) pausar();
   resaltar();
@@ -275,6 +262,7 @@ function mostrarSeleccion() {
     <h2>${esc(nombreT(t.id))}</h2><p>${terminos(t,'x')}</p><p>${terminos(t,'m')}</p>
     <p>${signo} <b>${cant(Math.abs(x))}</b>${grupo?'Incluido en el resto de su región.':''}</p>
     ${actividad(t)}
+    <a href="analisis.html?a=intercambios&modo=saldo&vista=evolucion&r=${url(E.r==='irp'?'irp:total':E.r)}&anio=${anio()}&pais=${url(t.id)}">Evolución del saldo ↗</a>
     ${I.terr.has(t.id) ? `<a href="${paisURL(t.id)}">Ficha del país ↗</a>` : ''}
     <a href="${serieURL(t.id)}">${E.r==='irp'?'Series por categoría':'Series'} ↗</a>
     <a href="${fuente(t.id)}">Fuentes ↗</a>`;
@@ -505,6 +493,17 @@ new IntersectionObserver(([entry])=>{
   if (E.D && E.enTabla) { pausar(); balance(); }
 }).observe($('#balance'));
 
+function enlaceIntercambios(a){
+  const enlace=$('#ir-focos');
+  if(enlace) {
+    const consumo=I.prod.get(E.r)?.a1_bueno?.consumo;
+    const comparar=consumo && a>consumo?consumo:a;
+    const soloSaldo=E.r==='agr:162';
+    enlace.href='analisis.html?a=intercambios&r='+url(E.r)+'&anio='+(soloSaldo?a:comparar)+
+      (soloSaldo?'&modo=saldo':'')+(E.fijo?'&pais='+url(E.fijo):'');
+    enlace.textContent='Intercambios ↗';
+  }
+}
 function pintar() {
   const a=anio();
   venas?.tiempo(E.t);
@@ -513,14 +512,7 @@ function pintar() {
   E.anioPint=a;
   barra.value=a;
   $('#anio').value=a;
-  const enlace=$('#ir-focos');
-  if(enlace) {
-    const consumo=I.prod.get(E.r)?.a1_bueno?.consumo;
-    const comparar=consumo && a>consumo?consumo:a;
-    enlace.href=E.r==='agr:162'?'focos.html':'focos.html?r='+url(E.r)+'&anio='+comparar;
-    enlace.textContent=E.r==='agr:162'?'Ver otros recursos en Focos ↗':
-      'Extracción y consumo'+(comparar!==a?' · '+comparar:'')+' ↗';
-  }
+  enlaceIntercambios(a);
   $('#anterior').disabled=a<=E.D.a0;
   $('#siguiente').disabled=a>=E.D.a1;
   lista(1,top(1)); lista(-1,top(-1));
@@ -599,7 +591,6 @@ async function cargar(r,a) {
   E.t=Number.isInteger(a) && a>0?Math.max(D.a0,Math.min(D.a1,a)):D.a1;
   barra.min=D.a0;barra.max=D.a1;
   $('#icono').innerHTML=iconoSVG(I.prod.get(r)||'biomasa',{px:23,color:'var(--light)'});
-  $('.lede').textContent=LECTURAS[r]||LECTURAS[D.rec.grupo]||LECTURAS.Minerales;
   $('#rec-detalle').textContent=D.rec.d+' · '+D.a0+'–'+D.a1;
   $('#fuentes').href=fuente();
   if (n===1) E.fijo=param('pais');

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
   <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Las venas abiertas · VETA</title>
+<title>VETA · Atlas histórico de la extracción y el extractivismo</title>
 <meta name="description" content="Un atlas interactivo de la extracción y el intercambio desigual de recursos. Explora las exportaciones e importaciones netas de cada territorio a lo largo del tiempo.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="css/veta.css">
@@ -19,10 +19,7 @@
 <section class="hero" id="hero" aria-label="Comercio mundial en tres dimensiones">
   <div class="escena">
     <article class="texto">
-      <p class="folio">Geografía del extractivismo</p>
-      <h1>Las venas<br><i>abiertas</i></h1>
-      <p class="pregunta">¿Quién alimenta a quién?</p>
-      <p class="lede">El cobre sale. Las escombreras se quedan. ¿Qué costes del extractivismo quedan fuera de la balanza comercial?</p>
+      <h1><span>Atlas histórico</span> <span>de la <i>extracción</i></span> <span>y el <i>extractivismo</i></span></h1>
       <div class="selector">
         <label for="recurso">Recurso</label>
         <div class="elegir">
@@ -33,6 +30,7 @@
         <p id="rec-detalle"></p>
         <p id="rec-nota"></p>
       </div>
+      <a class="enlace ir-focos" id="ir-focos" href="analisis.html?a=intercambios">Intercambios ↗</a>
       <button id="ayuda" class="enlace"><span aria-hidden="true">?</span> Cómo leer la escena</button>
     </article>
     <div class="lienzo">
@@ -62,7 +60,6 @@
         <ol id="top-x"></ol>
       </div>
       <a class="enlace" href="#balance">Comparar territorios <span aria-hidden="true">↓</span></a>
-      <a class="enlace ir-focos" id="ir-focos" href="focos.html">Extracción y consumo <span aria-hidden="true">↗</span></a>
     </aside>
     <div id="tiempo">
       <div class="reloj">
@@ -86,7 +83,7 @@
 </section>
 <section id="balance">
   <div class="bloque">
-    <p class="folio">La distribución del comercio</p>
+
     <div class="titulo-balance"><h2 id="titulo-balance">El saldo físico</h2><a id="ver-series" href="series.html">Ver en Series ↗</a></div>
     <div class="intro-balance">
       <p id="concentracion"></p>
@@ -107,14 +104,13 @@
   <div class="bloque rutas">
     <h2>Explorar el atlas</h2>
     <p id="cifras-dentro"></p>
-    <div><a href="focos.html">Focos de extracción y consumo</a><a href="series.html">Series</a><a href="pais.html">Países</a><a href="producto.html">Productos</a><a href="analisis.html">Extractivismo</a><a href="metodo.html">Metodología</a></div>
+    <div><a href="analisis.html?a=intercambios">Intercambios</a><a href="series.html">Series</a><a href="pais.html">Países</a><a href="producto.html">Productos</a><a href="analisis.html?a=extractivismo">Extractivismo</a><a href="metodo.html">Metodología</a></div>
   </div>
 </section>
 </main>
 <dialog id="clave" aria-labelledby="clave-titulo">
   <button class="cerrar" aria-label="Cerrar ayuda">×</button>
-  <p class="folio">Guía de lectura</p>
-  <h2 id="clave-titulo">Las venas abiertas</h2>
+  <h2 id="clave-titulo">Cómo leer los saldos</h2>
   <p><b class="sale">Las raíces rojas</b> representan a los territorios que exportan más de lo que importan. <b class="entra">Las tuberías</b> alimentan a los importadores netos. El corazón representa el mercado mundial. Solo se calcula el saldo si se conocen ambos flujos. El comercio sin pareja aparece en la tabla.</p>
   <p>La sección de cada vena crece en proporción al saldo. «Fijo» mantiene la referencia del periodo y «Por año» ajusta la escala al mayor total de los dos lados en ese año. El eje temporal dibuja ambos totales en una escala común. Con la reproducción en marcha, la forma cambia de manera continua entre años. Las cifras de los rótulos son anuales.</p>
   <p>Cada porcentaje se calcula sobre la suma de su lado, con al menos tres participantes. Los saldos pueden no compensarse por diferencias de cobertura y registro. Se excluyen los agregados territoriales. Los territorios menores se agrupan por región en la escena. En la clasificación, <b>e</b> indica que interviene una estimación o un cero por regla. En las sumas se aplica la marca de la serie agregada. Los colores atenuados señalan venas con estimaciones.</p>

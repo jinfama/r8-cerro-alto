@@ -156,7 +156,7 @@ export function etiquetaBase(b) {
 
 // ───────── cabecera y pie ─────────
 const PAGINAS = [
-  ['index.html', 'Portada'], ['focos.html', 'Focos'], ['series.html', 'Series'], ['pais.html', 'Países'], ['producto.html', 'Productos'],
+  ['index.html', 'Portada'], ['series.html', 'Series'], ['pais.html', 'Países'], ['producto.html', 'Productos'],
   ['analisis.html', 'Análisis'], ['metodo.html', 'Metodología'], ['acerca.html', 'Acerca de'],
 ];
 export function cabecera(activa, { flotante = false } = {}) {
@@ -164,7 +164,7 @@ export function cabecera(activa, { flotante = false } = {}) {
   h.className = 'cab' + (flotante ? ' flotante' : '');
   h.innerHTML = `<a class="marca" href="index.html"><b>VETA</b><span>atlas histórico de la extracción</span></a>
     <nav aria-label="Atlas">${PAGINAS.map(([u, t]) => `<a href="${u}" class="${u === activa ? 'activa' : ''}" ${u === activa ? 'aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
-    <span class="provisional" title="Cifras de trabajo de bases sin publicar. No citar ni redistribuir.">Provisional</span>`;
+    <span class="provisional" title="Cifras de trabajo de bases sin publicar. No citar ni redistribuir.">${activa==='index.html'?'Beta':'Provisional'}</span>`;
   document.body.prepend(h);
   const a = h.querySelector('.activa');
   if (a) h.querySelector('nav').scrollLeft = Math.max(0, a.offsetLeft - h.clientWidth / 2);

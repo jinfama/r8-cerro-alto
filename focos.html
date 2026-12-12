@@ -4,100 +4,16 @@
   <meta charset="utf-8">
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Focos de extracción y consumo · VETA</title>
-  <meta name="description" content="Mapa, venas en tres dimensiones y diagrama de Sankey de los principales territorios extractores y consumidores por año y por habitante.">
+  <title>Intercambios · VETA</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="css/veta.css">
-  <link rel="stylesheet" href="css/focos.css">
-  <script src="vendor/d3.v7.min.js"></script>
-  <script src="vendor/topojson-client.min.js"></script>
-  <script type="importmap">
-    {"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/jsm/"}}
+  <script>
+    // Conserva los enlaces enviados antes de integrar Focos en Análisis.
+    const destino = new URL('analisis.html', location.href);
+    destino.search = location.search;
+    destino.searchParams.set('a', 'intercambios');
+    if (['#numeros', '#origen'].includes(location.hash)) destino.hash = location.hash;
+    location.replace(destino);
   </script>
 </head>
-<body class="focos">
-<main>
-  <section id="lamina" aria-label="Focos por año">
-    <div class="tit">
-      <div>
-        <div class="kicker">Geografía del extractivismo <span>/</span> Focos</div>
-        <h1>¿Quién extrae? <em>¿Quién consume?</em></h1>
-      </div>
-      <div class="recurso"><label for="recurso" class="kicker">Recurso</label><select id="recurso"></select></div>
-    </div>
-    <div class="mandos">
-      <div class="grupo" id="vistas" role="group" aria-label="Visualización">
-        <button data-v="mapa"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>Mapa</button>
-        <button data-v="venas"><svg viewBox="0 0 24 24"><path d="M3 3v3l9 5 9-5V3M12 2v13l7 5M12 15l-6 7M7 11l-5 4M17 11l5 4"/></svg>Venas 3D</button>
-        <button data-v="sankey"><svg viewBox="0 0 24 24"><path d="M2 4c6 0 4 6 9 6m-9 2h9m-9 8c6 0 4-6 9-6M14 9c5 0 3-4 8-4m-8 9c5 0 3 4 8 4M14 12h8" stroke-width="2.7"/></svg>Sankey</button>
-      </div>
-      <div class="grupo" id="medidas" role="group" aria-label="Medida">
-        <button data-m="total">Total</button><button data-m="pc">Por habitante</button>
-      </div>
-      <button class="met" id="ayuda" aria-haspopup="dialog">Cómo leerlo <b>?</b></button>
-    </div>
-    <div id="carga" role="status">Cargando las series…</div>
-    <div id="contenido" hidden>
-      <div id="subtitulo">
-        <div id="leyenda" role="group" aria-label="Capas del mapa">
-          <button data-k="x"><i class="x"></i><span>Extracción</span></button>
-          <button data-k="c"><i class="c"></i><span>Consumo aparente</span></button>
-        </div>
-        <span id="base"></span>
-      </div>
-      <div id="figura">
-        <div id="escena">
-          <svg id="mapa" role="group" aria-label="Distribución territorial"></svg>
-          <svg id="sankey" role="group" aria-label="Dos conjuntos independientes de bandas" hidden></svg>
-          <div id="venas" tabindex="0" role="group" aria-label="Venas en tres dimensiones. Arrastra para girar o usa las flechas." hidden><svg id="etiquetas" aria-hidden="true"></svg></div>
-          <div id="zoom" class="grupo">
-            <button id="menos" aria-label="Alejar">−</button><button id="mas" aria-label="Acercar">+</button><button id="reset" aria-label="Centrar vista" title="Centrar vista">⤢</button>
-          </div>
-          <div id="vacio" role="status" hidden></div>
-          <article id="ficha" hidden aria-label="Territorio seleccionado"><button id="cerrar" aria-label="Cerrar selección">×</button><div id="detalle"></div></article>
-          <p id="pie"></p>
-        </div>
-        <aside aria-label="Focos del año">
-          <div id="ranking-x" class="x ranking"></div>
-          <div id="ranking-c" class="c ranking"></div>
-        </aside>
-        <div id="tiempo">
-          <button id="play" aria-label="Reproducir años" title="Reproducir años">▶</button>
-          <div class="fecha"><button id="anterior" aria-label="Año anterior">‹</button><input id="anio" type="number" aria-label="Año seleccionado"><button id="siguiente" aria-label="Año siguiente">›</button></div>
-          <div class="periodo"><input id="barra" type="range" aria-label="Año"><div id="marcas"></div></div>
-          <button id="ultimo" title="Ir al último año de cobertura común">Último común</button>
-        </div>
-      </div>
-      <div class="sumario"><div><p id="contraste"></p><p id="nota"></p></div><a href="#numeros">Consultar cifras ↓</a></div>
-    </div>
-  </section>
-  <section id="numeros" hidden>
-    <div class="tit"><div><div class="kicker">Territorios y procedencia</div><h2 id="titulo"></h2></div>
-      <button id="descargar">Descargar CSV ↓</button></div>
-    <p id="cobertura"></p>
-    <div class="filtros">
-      <input id="buscar" type="search" aria-label="Buscar territorio" placeholder="Buscar territorio o código…">
-      <select id="orden" aria-label="Ordenar por"><option value="x">Mayor extracción</option><option value="c">Mayor consumo</option><option value="nombre">Nombre</option></select>
-      <label><input id="solo" type="checkbox"> Solo focos</label><span id="conteo"></span>
-    </div>
-    <div class="tabla"><table><thead><tr><th>Territorio</th><th id="tx"></th><th id="tc"></th><th>Población</th><th>Estado y avisos</th></tr></thead><tbody id="filas"></tbody></table></div>
-    <p class="aclara">Pulsa un territorio para localizarlo arriba. Una raya indica que falta la cifra o que queda fuera de cobertura. Los valores negativos se conservan. Los puestos se calculan sobre cifras positivas.</p>
-    <details id="origen"><summary>Fuentes, versiones y huellas SHA-256</summary><div id="fuentes"></div></details>
-    <a class="volver" href="#lamina">Volver a la infografía ↑</a>
-  </section>
-</main>
-<dialog id="guia" aria-labelledby="tg">
-  <button id="cerrar-guia" aria-label="Cerrar ayuda">×</button>
-  <p class="kicker">Guía de lectura</p><h2 id="tg">Dos geografías</h2>
-  <p>La extracción indica dónde se obtiene el recurso. El consumo aparente mide la disponibilidad interior según la base. Puede incluir insumos de fábricas que vuelven a exportar. No equivale al uso final de los hogares.</p>
-  <p><b>Focos.</b> Los cinco primeros puestos de cada serie anual, incluidos los empates. Las cifras positivas determinan el orden. Esta clasificación por volumen o intensidad difiere de los <a href="analisis.html?a=extractivismo">criterios de extractivismo</a>.</p>
-  <p><b>Mapa.</b> Compara las áreas de los dos semicírculos. Cada mitad crece en proporción a su cifra, con una escala común para el año. El contorno marca los focos. Selecciona una leyenda para aislar una capa. Las fronteras son actuales. El punto de una entidad histórica solo indica su posición de referencia.</p>
-  <p><b>Venas.</b> La sección de cada raíz representa la extracción y la de cada tubería el consumo. Las diez mayores cifras de cada lado se muestran en la escultura. El tronco es simbólico. El color atenuado indica una estimación. Arrastra para girar y pulsa una vena para leer su cifra.</p>
-  <p><b>Sankey.</b> La anchura se mide en la misma escala a ambos lados. El centro separa las dos contabilidades. No se asignan destinos ni se ajustan las cifras para que coincidan. Las diferencias pueden reflejar cobertura, transformaciones o existencias. En total, «Otros» agrupa las restantes cifras positivas salvo si consta un solapamiento. Las tasas se muestran individualmente.</p>
-  <p><b>Por habitante.</b> Se divide el total por la población del mismo territorio y año. Una tonelada equivale a mil kilos y un PJ a un millón de GJ. Sin población positiva no se calcula el cociente. Cada año se reescala para localizar focos, por lo que para comparar años hay que leer los valores.</p>
-  <p><b>Procedencia.</b> La marca «e» indica una estimación en el recurso o, por habitante, en el denominador. «!» señala un aviso. El último año de cada serie respeta el umbral de cobertura de VETA. Los vacíos se conservan. La tabla y el CSV distinguen los dos componentes.</p>
-  <a href="metodo.html">Metodología del atlas ↗</a>
-</dialog>
-<script type="module" src="js/focos.js"></script>
-</body>
+<body><a href="analisis.html?a=intercambios">Abrir Intercambios en Análisis</a></body>
 </html>

@@ -15,6 +15,7 @@ import { cabecera, idx, param, ponerParam } from './comun.js';
 cabecera('analisis.html');
 const I = await idx();
 const MODULOS = [
+  ['intercambios', 'Intercambios', 'extracción, consumo y saldo físico por territorio desde 1850', 'Intercambios'],
   ['extractivismo', 'Focos y países extractivistas', 'criterios de Gudynas y otros: volumen, destino exportador y procesado', 'Extractivismo'],
   ['criticos', 'Materiales críticos', 'qué es crítico, según quién, y siglo y medio de concentración del suministro', 'Materiales críticos'],
   ['desacoplamiento', 'Desacoplamiento', 'extracción y consumo frente al PIB: intensidad, clases de Tapio y periodos', 'Economía'],
@@ -33,7 +34,7 @@ const actual = MODULOS.some(([k]) => k === param('a')) ? param('a') : 'extractiv
 // cada encabezamiento. En el móvil»)
 const ICO = {
   extractivismo: '<path d="M4 20l7-7M9 6l9 9M13 3l8 8-3 3-8-8z"/>',
-  focos: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-6 4-6 14 0 18M12 3c6 4 6 14 0 18"/>',
+  intercambios: '<path d="M2 7h19l-5-5M22 17H3l5 5"/>',
   criticos: '<path d="M12 3l8 5v8l-8 5-8-5V8z"/><path d="M12 8l4 2.5v3L12 16l-4-2.5v-3z"/>',
   desacoplamiento: '<path d="M3 18c5-1 8-5 18-12M3 18c6 0 10-1 18-3"/>',
   comparar: '<circle cx="8" cy="15" r="4"/><circle cx="16" cy="8" r="3"/><circle cx="18" cy="17" r="2"/>',
@@ -42,7 +43,6 @@ const ICO = {
 const ico = (id) => `<svg class="ap-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICO[id] || ''}</svg>`;
 menu.innerHTML = MODULOS.map(([id, t, r]) =>
   `<a href="analisis.html?a=${id}" class="${id === actual ? 'activo' : ''}" title="${r}"><b>${ico(id)}${t}</b><span>${r}</span></a>`).join('');
-menu.insertAdjacentHTML('afterbegin','<a href="focos.html"><b>'+ico('focos')+'Extracción y consumo ↗</b><span>mapa, venas y Sankey por año, en total o por habitante</span></a>');
 if (window.matchMedia('(max-width: 860px)').matches) menu.querySelector('.activo')?.scrollIntoView({ block: 'nearest', inline: 'center' });
 
 const ctx = {
@@ -77,7 +77,7 @@ if (ctx.opciones.innerHTML.trim()) {
   const hoja = (si) => {
     document.body.classList.toggle('ap-opc-abierta', si);
     bt.setAttribute('aria-expanded', String(si));
-    if (!si && ESTRECHA.matches) bt.scrollIntoView({ block: 'start' });
+    if (!si && actual!=='intercambios' && ESTRECHA.matches) bt.scrollIntoView({ block: 'start' });
   };
   bt.addEventListener('click', () => hoja(!document.body.classList.contains('ap-opc-abierta')));
   ok.addEventListener('click', () => hoja(false));
