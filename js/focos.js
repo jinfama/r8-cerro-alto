@@ -1,4 +1,4 @@
-import { $, cargar, producto, mfaIrp, param, esc, cantidad, num, tip, origenDato, usoCSV, sinDescargaTxt } from './comun.js';
+import { $, cargar, producto, mfaIrp, param, esc, cantidad, num, tip, origenDato, usoCSV, enRevision, sinDescargaTxt } from './comun.js';
 import { catalogo, comercio, desdePortada, preparar, prepararSaldo, corte, motivo, CLAVES, METALES } from './focos-datos.js';
 import { graficos } from './focos-graficos.js';
 
@@ -196,7 +196,9 @@ function tabla(){
   if(!c)return;
   const list=filas();
   $('#conteo').textContent=`${list.length} territorios`;
-  $('#descargar').disabled=!list.length;
+  const rev=enRevision([d.rec.id,d.rec.x,d.rec.c]);
+  $('#descargar').disabled=rev||!list.length;
+  $('#descargar').textContent=rev?'Descarga en revisión':'Descargar CSV ↓';
   const celda=b=>`<td class="num">${formato(b.v,d.rec.unidad)}${marca(b)}</td>`;
   const celdas=t=>c.saldo?`${celda(t.exp)}${celda(t.imp)}<td class="num ${t.balance.v<0?'c':'x'}">${firmado(t.balance.v)}${marca(t.balance)}</td>${celda(t.uso)}`:
     CLAVES.map(k=>`<td class="num ${k}" title="${esc(etiqueta(t[k]))}">${t[k].puesto?`<span class="puesto">${t[k].puesto}º</span>`:''}${dato(t[k])}</td>`).join('');
@@ -216,6 +218,7 @@ function abrirTabla(fuente=false){
   else $('#numeros').scrollTop=0;
 }
 function descargar(){
+  if($('#descargar').disabled||enRevision([d.rec.id,d.rec.x,d.rec.c]))return;
   const cab=['anio','recurso','territorio','nombre','tipo','medida','unidad','unidad_total','poblacion','estado_poblacion','sha256_poblacion',
     ...(c.saldo?['saldo','saldo_total','saldo_pct_consumo','puesto_exportador','puesto_importador',
       ...['exp','imp','consumo'].flatMap(k=>['valor','estado','procedencia','aviso','entrada','version','sha256'].map(v=>k+'_'+v))]:

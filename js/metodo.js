@@ -414,7 +414,7 @@ async function descargarDatos(I, t, boton) {
   boton.disabled = true; boton.textContent = 'Preparando…';
   try {
     const filas = [['territorio_id', 'territorio', 'base', 'producto_id', 'producto', 'detalle', 'unidad', 'flujo', 'anio', 'valor', 'estado', 'estado_texto', 'origen','aviso','proyecto','entrada','version','sha256']];
-    for (const lote of t.lotes || []) {
+    for (const lote of (t.lotes || []).filter((l) => l !== 'fosiles')) {
       const L = await lotePais(t.id, lote);
       if (!L?.productos) throw new Error('No se pudo leer el lote ' + lote);
       for (const [pid, fl] of Object.entries(L?.productos || {})) {
@@ -434,7 +434,7 @@ async function descargarDatos(I, t, boton) {
         }
       }
     }
-    const bases = Object.keys(LOTE_NOM).filter((l) => (t.lotes || []).includes(l)).map((l) => l.split('_')[0]);
+    const bases = Object.keys(LOTE_NOM).filter((l) => l !== 'fosiles' && (t.lotes || []).includes(l)).map((l) => l.split('_')[0]);
     const csv = [...usoCSV(bases), ...filas.map((r) => r.map(celdaCSV).join(','))].join('\r\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
@@ -535,7 +535,7 @@ async function montarMetodologia(I) {
     el.innerHTML = `<header class="wk-cab"><div><p class="antetitulo">Metodología · ${tipo}${t.region_m ? ` · ${esc(REGION_ES[t.region_m] || t.region_m)}` : ''}</p>
         <h1 class="wk-nombre">${esc(t.nombre)}</h1><p class="wk-bases">Series en ${listaY(bases.map((b) => `la ${etiquetaBase(b)}`))} · ${plural(t.n_productos, 'producto', 'productos')}</p></div>
       <div class="wk-cab-enl"><button type="button" class="btn wk-bajar">↓ Descargar sus datos (CSV)</button><a class="btn" href="pais.html?id=${encodeURIComponent(id)}">Ficha de ${esc(corto(t))} en Países →</a></div>
-      <p class="wk-bajar-x">El fichero trae todas sus series en las bases (producto, flujo, año, cifra y su estado: de fuente, derivada, estimada, cero por regla). ${avisoDescarga}</p></header>
+      <p class="wk-bajar-x">La descarga de la energía fósil está en revisión y no va en el fichero. Trae sus demás series en las bases (producto, flujo, año, cifra y su estado: de fuente, derivada, estimada, cero por regla). ${avisoDescarga}</p></header>
       <div class="wk-wiki"><p class="nota">Cargando…</p></div>`;
     el.querySelector('.wk-bajar').addEventListener('click', (ev) => descargarDatos(I, t, ev.currentTarget));
     marcar();

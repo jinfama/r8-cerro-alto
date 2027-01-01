@@ -69,6 +69,7 @@ export const sinDescarga = (s, a) => (Array.isArray(s?.sd) ? s.sd.find(([x, y]) 
 export const sinDescargaTxt = (fuente) => `sin cifra en la descarga · ${fuente}: ${fuente.startsWith('Recopilación') ? 'sin descarga hasta saber de qué libros salen sus cifras' : 'esta fuente no permite la descarga sin su permiso'}`;
 export const avisoDescarga = 'La descarga lleva nuestras series. Las cifras de algunas fuentes salen vacías, con el motivo. Cite esta web y la fuente de cada cifra.';
 const CONDICIONES = 'https://jinfama.github.io/r8-cerro-alto/acerca.html#licencias';
+export const enRevision = (ids) => ids.some((p) => /^(fos:|fam:fosiles$|irp:(total|fos))/.test(p || ''));
 export function usoCSV(bases) {
   const b = new Set(bases), l = [];
   if (['fosiles', 'minerales', 'agricultura'].some((k) => b.has(k))) {

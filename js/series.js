@@ -1,6 +1,6 @@
 import {
   idx, producto, resumenPais, cantidad, escalaUnidad, num, tip, geoMundo, centroidePrincipal, PUNTOS_EXTRA,
-  REGION_ES, mfaIrp, HEX, ESTADO, AVISO, cabecera, esc, origenDato, motivo, sinCifraTxt, usoCSV, avisoDescarga,
+  REGION_ES, mfaIrp, HEX, ESTADO, AVISO, cabecera, esc, origenDato, motivo, sinCifraTxt, usoCSV, enRevision, avisoDescarga,
   sinDescarga, sinDescargaTxt,
 } from './comun.js';
 import { anosEje } from './graficas.js';
@@ -1647,7 +1647,7 @@ function pintarPie() {
   const anc = E.tema === 'mfa' ? '#familias' : E.flujo === 'consumo' || E.flujo === 'saldo' ? '#consumo' : E.ter.some((t) => tipoT(t) === 'historica') ? '#fronteras' : '#estados';
   const img = E.vista !== 'tabla';
   pieOpc.innerHTML = `<button type="button" class="vs-q ayuda-btn vs-q-pie" data-ayuda="pie" aria-expanded="false" aria-label="Qué se descarga">?</button>
-    <div class="vs-pie-bt"><button class="boton" type="button" data-bajar="csv" title="Lo que se ve, año a año, con el estado de cada cifra">↓ Descargar CSV</button><a class="boton" href="metodo.html${anc}">Metodología →</a>
+    <div class="vs-pie-bt">${enRevision(E.prod) ? '<button class="boton" type="button" disabled>Descarga en revisión</button>' : '<button class="boton" type="button" data-bajar="csv" title="Lo que se ve, año a año, con el estado de cada cifra">↓ Descargar CSV</button>'}<a class="boton" href="metodo.html${anc}">Metodología →</a>
     <button class="boton" type="button" data-bajar="png" ${img ? 'title="La gráfica con su título y su fuente"' : 'disabled title="La tabla se descarga en CSV"'}>↓ Imagen PNG</button><button class="boton" type="button" data-bajar="svg" ${img ? 'title="La gráfica con su título y su fuente, en vectores"' : 'disabled title="La tabla se descarga en CSV"'}>↓ Imagen SVG</button></div>
     <p class="vs-pie-x">${avisoDescarga}</p>`;
   refrescarAyuda();
@@ -2298,7 +2298,7 @@ function operaciones() {
   return ops;
 }
 function descargarCSV() {
-  if (!CSV.length) return;
+  if (!CSV.length || enRevision([...E.prod, ...CSV.flatMap((r) => String(r.producto_id || '').split('|'))])) return;
   const cols = [...new Set(CSV.flatMap((r) => Object.keys(r)))];
   const ps = E.vista === 'evolucion' ? prodsFlujo() : pidsMapa();
   const ops = operaciones();

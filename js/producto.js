@@ -1,6 +1,6 @@
 import {
   cabecera, idx, producto, cargar, valor, estado, cantidad, pct, num, tip, esc, param, ponerParam, geoMundo,
-  centroidePrincipal, PUNTOS_EXTRA, HEX, ESTADO, FLUJO_NOMBRE, FLUJO_CORTO, escalaUnidad, ranking, slug, estadoYAviso, origenDato, estadoDato, aviso, motivo, sinCifraTxt, huecos, usoCSV, avisoDescarga,
+  centroidePrincipal, PUNTOS_EXTRA, HEX, ESTADO, FLUJO_NOMBRE, FLUJO_CORTO, escalaUnidad, ranking, slug, estadoYAviso, origenDato, estadoDato, aviso, motivo, sinCifraTxt, huecos, usoCSV, enRevision, avisoDescarga,
   sinDescarga, sinDescargaTxt,
 } from './comun.js';
 import { iconoSVG, claveIcono, fichaSVG, pintarFicha } from './iconos.js';
@@ -2165,7 +2165,7 @@ async function estudio(P, M) {
     const f = V.flujo, o = calc(f);
     if (!o) { el.innerHTML = cabPanel(7, 'Datos', 'Sin cifras de este flujo', segCtl('Flujo', 'flujo', optFlujos(), f)); return; }
     const herr = segCtl('Flujo', 'flujo', optFlujos(), f) + segCtl('Años', 'cada', [[10, 'Cada 10'], [5, 'Cada 5'], [1, 'Todos']], V.cada)
-      + `<button type="button" class="btn" id="csv1">↓ CSV de este flujo</button>${FL.length > 1 ? '<button type="button" class="btn" id="csv2">↓ CSV de todos los flujos</button>' : ''}`;
+      + (enRevision([P.id]) ? '<button type="button" class="btn" disabled>Descarga en revisión</button>' : `<button type="button" class="btn" id="csv1">↓ CSV de este flujo</button>${FL.length > 1 ? '<button type="button" class="btn" id="csv2">↓ CSV de todos los flujos</button>' : ''}`);
     const anios = [];
     for (let a = o.a0; a <= o.ultimo; a++) if (V.cada === 1 || a % V.cada === 0 || a === o.a0 || a === o.a1 || a === o.ultimo) anios.push(a);
     let mx = 0; for (const a of anios) mx = Math.max(mx, o.mundo(a) || 0);
@@ -2192,10 +2192,11 @@ async function estudio(P, M) {
       const id = td.parentElement.dataset.id; tip(tipTerr(o, id, +td.dataset.a), ev);
     });
     tabla.addEventListener('pointerleave', () => tip(null));
-    document.getElementById('csv1').addEventListener('click', () => descargar([f]));
+    document.getElementById('csv1')?.addEventListener('click', () => descargar([f]));
     document.getElementById('csv2')?.addEventListener('click', () => descargar(FL));
   }
   function descargar(flujos) {
+    if (enRevision([P.id])) return;
     const q = (s) => { const t = String(s ?? ''); return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
     const L = [...usoCSV([P.base]), 'producto_id,producto,detalle,base_fisica,unidad,flujo,territorio_id,territorio,tipo_territorio,anio,valor,estado,estado_texto,aviso,proyecto,entrada,version,sha256'];
     const pre = [P.id, P.nombre, P.detalle, P.base_fisica, P.unidad].map(q).join(',');
