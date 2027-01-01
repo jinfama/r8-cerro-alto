@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Intercambios · VETA</title>
+  <link rel="icon" href="data:,">
+  <script>
+    const destino = new URL('analisis.html', location.href);
+    destino.search = location.search;
+    destino.searchParams.set('a', 'intercambios');
+    if (['#numeros', '#origen'].includes(location.hash)) destino.hash = location.hash;
+    location.replace(destino);
+  </script>
+</head>
+<body><a href="analisis.html?a=intercambios">Abrir Intercambios en Análisis</a></body>
+</html>
